@@ -1,112 +1,112 @@
-name: "Planning PRP Template - PRD Generation with Diagrams"
+name: "Template de PRP de Planejamento - Geração de PRD com Diagramas"
 description: |
 
-## Purpose
-Generate comprehensive Product Requirements Documents (PRDs) with visual diagrams, turning rough ideas into detailed specifications ready for implementation PRPs.
+## Propósito
+Gerar Documentos de Requisitos de Produto (PRDs) abrangentes com diagramas visuais, transformando ideias brutas em especificações detalhadas prontas para PRPs de implementação.
 
-## Philosophy
-1. **Research First**: Gather context before planning
-2. **Visual Thinking**: Use diagrams to clarify concepts
-3. **Validation Built-in**: Include challenges and edge cases
-4. **Implementation Ready**: Output feeds directly into other PRPs
+## Filosofia
+1. **Pesquisa Primeiro**: Colete contexto antes de planejar
+2. **Pensamento Visual**: Use diagramas para esclarecer conceitos
+3. **Validação Embutida**: Inclua desafios e casos extremos
+4. **Pronto para Implementação**: A saída alimenta diretamente outros PRPs
 
 ---
 
-## Initial Concept
+## Conceito Inicial
 $ARGUMENTS
 
-## Planning Process
+## Processo de Planejamento
 
-### Phase 1: Idea Expansion & Research
+### Fase 1: Expansão da Ideia e Pesquisa
 
-#### Context Gathering
+#### Coleta de Contexto
 ```yaml
-research_areas:
-  market_analysis:
-    - competitors: [Research similar solutions]
-    - user_needs: [Identify pain points]
-    - trends: [Current industry directions]
+areas_de_pesquisa:
+  analise_de_mercado:
+    - concorrentes: [Pesquisar soluções similares]
+    - necessidades_do_usuario: [Identificar pontos de dor]
+    - tendencias: [Direções atuais da indústria]
   
-  technical_research:
-    - existing_solutions: [How others solve this]
-    - libraries: [Available tools/frameworks]
-    - patterns: [Common implementation approaches]
+  pesquisa_tecnica:
+    - solucoes_existentes: [Como outros resolvem isso]
+    - bibliotecas: [Ferramentas/frameworks disponíveis]
+    - padroes: [Abordagens de implementação comuns]
   
-  internal_context:
-    - current_system: [How it works today]
-    - constraints: [Technical/business limitations]
-    - integration_points: [What it must work with]
+  contexto_interno:
+    - sistema_atual: [Como funciona hoje]
+    - restricoes: [Limitações técnicas/de negócio]
+    - pontos_de_integracao: [Com o que deve funcionar]
 ```
 
-#### Initial Exploration
+#### Exploração Inicial
 ```
-RESEARCH similar solutions:
-  - WEB_SEARCH: "{concept} implementation examples"
-  - WEB_SEARCH: "{concept} best practices"
-  - WEB_SEARCH: "{concept} architecture patterns"
+PESQUISAR soluções similares:
+  - WEB_SEARCH: "exemplos de implementação de {conceito}"
+  - WEB_SEARCH: "melhores práticas de {conceito}"
+  - WEB_SEARCH: "padrões de arquitetura de {conceito}"
 
-ANALYZE existing codebase:
-  - FIND: Similar features already implemented
-  - IDENTIFY: Patterns to follow
-  - NOTE: Technical constraints
+ANALISAR base de código existente:
+  - ENCONTRAR: Features similares já implementadas
+  - IDENTIFICAR: Padrões a seguir
+  - NOTAR: Restrições técnicas
 ```
 
-### Phase 2: PRD Structure Generation
+### Fase 2: Geração da Estrutura do PRD
 
-#### 1. Executive Summary
+#### 1. Resumo Executivo
 ```markdown
-## Problem Statement
-[Clear articulation of the problem being solved]
+## Declaração do Problema
+[Articulação clara do problema a ser resolvido]
 
-## Solution Overview
-[High-level description of proposed solution]
+## Visão Geral da Solução
+[Descrição de alto nível da solução proposta]
 
-## Success Metrics
-- Metric 1: [Measurable outcome]
-- Metric 2: [Measurable outcome]
-- KPI: [Key performance indicator]
+## Métricas de Sucesso
+- Métrica 1: [Resultado mensurável]
+- Métrica 2: [Resultado mensurável]
+- KPI: [Indicador chave de desempenho]
 ```
 
-#### 2. User Stories & Scenarios
+#### 2. Histórias de Usuário e Cenários
 ```markdown
-## Primary User Flow
+## Fluxo de Usuário Principal
 \```mermaid
 graph LR
-    A[User Action] --> B{Decision Point}
-    B -->|Path 1| C[Outcome 1]
-    B -->|Path 2| D[Outcome 2]
-    D --> E[Final State]
+    A[Ação do Usuário] --> B{Ponto de Decisão}
+    B -->|Caminho 1| C[Resultado 1]
+    B -->|Caminho 2| D[Resultado 2]
+    D --> E[Estado Final]
     C --> E
 \```
 
-## User Stories
-1. **As a [user type]**, I want to [action] so that [benefit]
-   - Acceptance Criteria:
-     - [ ] Criterion 1
-     - [ ] Criterion 2
-   - Edge Cases:
-     - [Edge case 1]
-     - [Edge case 2]
+## Histórias de Usuário
+1. **Como um [tipo de usuário]**, eu quero [ação] para que [benefício]
+   - Critérios de Aceite:
+     - [ ] Critério 1
+     - [ ] Critério 2
+   - Casos Extremos:
+     - [Caso extremo 1]
+     - [Caso extremo 2]
 ```
 
-#### 3. System Architecture
+#### 3. Arquitetura do Sistema
 ```markdown
-## High-Level Architecture
+## Arquitetura de Alto Nível
 \```mermaid
 graph TB
     subgraph "Frontend"
-        UI[User Interface]
-        State[State Management]
+        UI[Interface do Usuário]
+        State[Gerenciamento de Estado]
     end
     
     subgraph "Backend"
-        API[API Layer]
-        BL[Business Logic]
-        DB[(Database)]
+        API[Camada de API]
+        BL[Lógica de Negócio]
+        DB[(Banco de Dados)]
     end
     
-    subgraph "External"
-        EXT[External Services]
+    subgraph "Externo"
+        EXT[Serviços Externos]
     end
     
     UI --> API
@@ -116,192 +116,192 @@ graph TB
     State --> UI
 \```
 
-## Component Breakdown
-- **Frontend Components**:
-  - [Component 1]: [Purpose]
-  - [Component 2]: [Purpose]
+## Detalhamento de Componentes
+- **Componentes do Frontend**:
+  - [Componente 1]: [Propósito]
+  - [Componente 2]: [Propósito]
 
-- **Backend Services**:
-  - [Service 1]: [Purpose]
-  - [Service 2]: [Purpose]
+- **Serviços do Backend**:
+  - [Serviço 1]: [Propósito]
+  - [Serviço 2]: [Propósito]
 
-- **Data Models**:
-  - [Model 1]: [Fields and relationships]
-  - [Model 2]: [Fields and relationships]
+- **Modelos de Dados**:
+  - [Modelo 1]: [Campos e relacionamentos]
+  - [Modelo 2]: [Campos e relacionamentos]
 ```
 
-#### 4. Technical Specifications
+#### 4. Especificações Técnicas
 ```markdown
-## API Design
+## Design da API
 \```mermaid
 sequenceDiagram
-    participant U as User
+    participant U as Usuário
     participant F as Frontend
     participant A as API
-    participant D as Database
-    participant E as External Service
+    participant D as Banco de Dados
+    participant E as Serviço Externo
     
-    U->>F: Initiates Action
+    U->>F: Inicia Ação
     F->>A: POST /api/endpoint
-    A->>D: Query Data
-    D-->>A: Return Data
-    A->>E: Call External API
-    E-->>A: Response
-    A-->>F: Processed Result
-    F-->>U: Display Result
+    A->>D: Consulta Dados
+    D-->>A: Retorna Dados
+    A->>E: Chama API Externa
+    E-->>A: Resposta
+    A-->>F: Resultado Processado
+    F-->>U: Exibe Resultado
 \```
 
 ## Endpoints
-- **POST /api/[resource]**
-  - Request: `{field1: type, field2: type}`
-  - Response: `{status: string, data: {...}}`
-  - Errors: `400 Bad Request`, `401 Unauthorized`
+- **POST /api/[recurso]**
+  - Requisição: `{campo1: tipo, campo2: tipo}`
+  - Resposta: `{status: string, data: {...}}`
+  - Erros: `400 Bad Request`, `401 Unauthorized`
 
-## Data Flow
+## Fluxo de Dados
 \```mermaid
 flowchart TD
-    A[Input Data] --> B{Validation}
-    B -->|Valid| C[Processing]
-    B -->|Invalid| D[Error Response]
-    C --> E[Transform]
-    E --> F[Store]
-    F --> G[Return Success]
+    A[Dados de Entrada] --> B{Validação}
+    B -->|Válido| C[Processamento]
+    B -->|Inválido| D[Resposta de Erro]
+    C --> E[Transformação]
+    E --> F[Armazenamento]
+    F --> G[Retorno de Sucesso]
 \```
 ```
 
-#### 5. Implementation Strategy
+#### 5. Estratégia de Implementação
 ```markdown
-## Development Phases
+## Fases de Desenvolvimento
 \```mermaid
 graph LR
-    A[Foundation] --> B[Core Features]
-    B --> C[Integration]
-    C --> D[Testing]
-    D --> E[Deployment]
+    A[Fundação] --> B[Features Principais]
+    B --> C[Integração]
+    C --> D[Testes]
+    D --> E[Implantação]
     
-    A -.- F[Database Schema<br/>API Framework<br/>Authentication]
-    B -.- G[Business Logic<br/>API Endpoints<br/>Basic UI]
-    C -.- H[External Services<br/>Full UI Integration<br/>Error Handling]
-    D -.- I[Unit Tests<br/>Integration Tests<br/>Performance Tests]
-    E -.- J[Documentation<br/>Monitoring<br/>Launch]
+    A -.- F[Esquema do Banco de Dados<br/>Framework da API<br/>Autenticação]
+    B -.- G[Lógica de Negócio<br/>Endpoints da API<br/>UI Básica]
+    C -.- H[Serviços Externos<br/>Integração Completa da UI<br/>Tratamento de Erros]
+    D -.- I[Testes Unitários<br/>Testes de Integração<br/>Testes de Desempenho]
+    E -.- J[Documentação<br/>Monitoramento<br/>Lançamento]
 \```
 
-## Implementation Priority
-1. **Foundation**: Core infrastructure and setup
-2. **MVP Features**: Minimum viable functionality
-3. **Enhanced Features**: Additional capabilities
-4. **Polish**: Performance, UX improvements
-5. **Production Ready**: Full testing and deployment
+## Prioridade de Implementação
+1. **Fundação**: Infraestrutura principal e configuração
+2. **Features MVP**: Funcionalidade mínima viável
+3. **Features Aprimoradas**: Capacidades adicionais
+4. **Polimento**: Melhorias de desempenho e UX
+5. **Pronto para Produção**: Testes completos e implantação
 ```
 
-### Phase 3: Challenge & Validation
+### Fase 3: Desafio e Validação
 
-#### Devil's Advocate Analysis
+#### Análise do Advogado do Diabo
 ```yaml
-challenges:
-  technical_risks:
-    - risk: "Performance at scale"
-      mitigation: "Implement caching layer"
+desafios:
+  riscos_tecnicos:
+    - risco: "Desempenho em escala"
+      mitigacao: "Implementar camada de cache"
     
-    - risk: "Third-party API reliability"
-      mitigation: "Build fallback mechanisms"
+    - risco: "Confiabilidade da API de terceiros"
+      mitigacao: "Construir mecanismos de fallback"
   
-  business_risks:
-    - risk: "User adoption"
-      mitigation: "Phased rollout with feedback loops"
+  riscos_de_negocio:
+    - risco: "Adoção pelo usuário"
+      mitigacao: "Lançamento em fases com ciclos de feedback"
     
-    - risk: "Scope creep"
-      mitigation: "Strict MVP definition"
+    - risco: "Escopo crescente"
+      mitigacao: "Definição estrita de MVP"
   
-  edge_cases:
-    - scenario: "No network connectivity"
-      handling: "Offline mode with sync"
+  casos_extremos:
+    - cenario: "Sem conectividade de rede"
+      tratamento: "Modo offline com sincronização"
     
-    - scenario: "Concurrent updates"
-      handling: "Optimistic locking"
+    - cenario: "Atualizações concorrentes"
+      tratamento: "Bloqueio otimista"
 ```
 
-#### Success Criteria
+#### Critérios de Aceite
 ```markdown
-## Definition of Done
-- [ ] All user stories implemented
-- [ ] Test coverage > 80%
-- [ ] Performance benchmarks met
-- [ ] Security review passed
-- [ ] Documentation complete
+## Definição de Pronto
+- [ ] Todas as histórias de usuário implementadas
+- [ ] Cobertura de testes > 80%
+- [ ] Benchmarks de desempenho atingidos
+- [ ] Revisão de segurança aprovada
+- [ ] Documentação completa
 
-## Measurable Outcomes
-- Metric 1: [Target value]
-- Metric 2: [Target value]
-- User satisfaction: [Target score]
+## Resultados Mensuráveis
+- Métrica 1: [Valor alvo]
+- Métrica 2: [Valor alvo]
+- Satisfação do usuário: [Pontuação alvo]
 ```
 
-### Phase 4: Validation & Output
+### Fase 4: Validação e Saída
 
-#### Pre-Implementation Checklist
+#### Checklist de Pré-Implementação
 ```
-VALIDATE assumptions:
-  - Technical feasibility confirmed
-  - Resource availability verified
-  - Dependencies identified
-  - Risks documented with mitigations
+VALIDAR suposições:
+  - Viabilidade técnica confirmada
+  - Disponibilidade de recursos verificada
+  - Dependências identificadas
+  - Riscos documentados com mitigações
 
-REVIEW with stakeholders:
-  - Business alignment confirmed
-  - Technical approach approved
-  - Timeline acceptable
-  - Success metrics agreed
+REVISAR com as partes interessadas:
+  - Alinhamento de negócio confirmado
+  - Abordagem técnica aprovada
+  - Cronograma aceitável
+  - Métricas de sucesso acordadas
 ```
 
-#### Output Format
-The final PRD should be structured as:
+#### Formato de Saída
+O PRD final deve ser estruturado como:
 
-1. **Executive Summary** (1 page)
-2. **Detailed Requirements** (with diagrams)
-3. **Technical Architecture** (with diagrams)
-4. **Implementation Plan** (with timeline)
-5. **Appendices** (research, alternatives considered)
+1. **Resumo Executivo** (1 página)
+2. **Requisitos Detalhados** (com diagramas)
+3. **Arquitetura Técnica** (com diagramas)
+4. **Plano de Implementação** (com cronograma)
+5. **Apêndices** (pesquisa, alternativas consideradas)
 
-### Validation Commands
+### Comandos de Validação
 
 ```bash
-# Verify PRD completeness
-grep -E "(TODO|TBD|FIXME)" generated_prd.md
+# Verificar a completude do PRD
+grep -E "(TODO|TBD|FIXME)" prd_gerado.md
 
-# Check diagram syntax
-mermaid-cli -i generated_prd.md -o prd_diagrams.pdf
+# Verificar a sintaxe do diagrama
+mermaid-cli -i prd_gerado.md -o diagramas_prd.pdf
 
-# Validate structure
-python validate_prd_structure.py generated_prd.md
+# Validar a estrutura
+python validar_estrutura_prd.py prd_gerado.md
 ```
 
-## Anti-Patterns to Avoid
-- ❌ Vague requirements without acceptance criteria
-- ❌ Missing edge cases and error scenarios
-- ❌ Diagrams that don't match the text
-- ❌ Technical jargon without explanation
-- ❌ Unrealistic timelines
-- ❌ No success metrics
+## Anti-Padrões a Evitar
+- ❌ Requisitos vagos sem critérios de aceite
+- ❌ Omissão de casos extremos e cenários de erro
+- ❌ Diagramas que não correspondem ao texto
+- ❌ Jargão técnico sem explicação
+- ❌ Cronogramas irrealistas
+- ❌ Sem métricas de sucesso
 
-## Success Indicators
-- ✅ Another developer could implement from this PRD alone
-- ✅ All stakeholders understand the plan
-- ✅ Risks are identified with mitigations
-- ✅ Clear path from current state to desired state
-- ✅ Diagrams clarify rather than confuse
+## Indicadores de Sucesso
+- ✅ Outro desenvolvedor poderia implementar a partir apenas deste PRD
+- ✅ Todas as partes interessadas entendem o plano
+- ✅ Riscos são identificados com mitigações
+- ✅ Caminho claro do estado atual para o estado desejado
+- ✅ Diagramas esclarecem em vez de confundir
 
-## Template Usage Example
+## Exemplo de Uso do Template
 
-Input: "Build a notification system for our app"
+Entrada: "Construir um sistema de notificação para nosso aplicativo"
 
-Output would include:
-- User flow diagrams for different notification types
-- System architecture showing pub/sub patterns
-- Sequence diagrams for real-time delivery
-- Database schema for notification preferences
-- API specifications for notification endpoints
-- Implementation phases and priorities
-- Edge cases like offline users, rate limiting
-- Success metrics like delivery rate, user engagement
+A saída incluiria:
+- Diagramas de fluxo de usuário para diferentes tipos de notificação
+- Arquitetura do sistema mostrando padrões pub/sub
+- Diagramas de sequência para entrega em tempo real
+- Esquema de banco de dados para preferências de notificação
+- Especificações de API para endpoints de notificação
+- Fases e prioridades de implementação
+- Casos extremos como usuários offline, limitação de taxa
+- Métricas de sucesso como taxa de entrega, engajamento do usuário
 
-The resulting PRD becomes the `$ARGUMENTS` input for implementation PRPs like BASE_PRP or SPEC_PRP.
+O PRD resultante se torna a entrada de `$ARGUMENTS` para PRPs de implementação como BASE_PRP ou SPEC_PRP.

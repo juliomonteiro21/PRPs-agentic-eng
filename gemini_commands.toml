@@ -1,0 +1,1141 @@
+[[commands]]
+name = "refatorar-simples"
+description = "Realiza uma verificação rápida de refatoração em código Python com foco em complexidade, responsabilidade única e segurança de tipos."
+prompt = '''
+Realize uma verificação rápida de refatoração para código Python com foco em:
+- Limites de fatias verticais (Vertical Slices)
+- Complexidade de funções
+- Segurança de tipos com Pydantic v2
+- Responsabilidade única
+
+Procure por:
+1. Funções com mais de 20 linhas que precisam ser decompostas
+2. Arquivos longos que precisam ser decompostos
+3. Modelos Pydantic ausentes para I/O (entrada/saída)
+4. Imports entre features que violam os limites das fatias verticais
+5. Classes com múltiplas responsabilidades
+6. Anotações de tipo (type hints) ausentes
+
+Arquitetura desejada:
+- Limites de fatias verticais
+- Responsabilidade única
+- Segurança de tipos com Pydantic v2
+
+Para cada problema encontrado, forneça:
+- Localização
+- Por que é um problema
+- Correção específica com exemplo de código
+- Local específico onde a correção deve ser implementada
+- Prioridade (alta/média/baixa)
+
+Concentre-se em itens acionáveis que podem ser corrigidos em menos de 1 hora cada.
+
+Salve um arquivo `plano_de_refatoracao.md` na pasta `PRPs/ai_docs`, garantindo que você não sobrescreva nenhum arquivo existente. Responda sempre em português.
+'''
+
+[[commands]]
+name = "revisar-codigo-geral"
+description = "Realiza uma revisão de código abrangente nas alterações atuais ou em arquivos especificados."
+prompt = '''
+# Revisão de Código
+
+Por favor, realize uma revisão de código abrangente das alterações atuais ou dos arquivos especificados.
+
+## Escopo da Revisão
+Escopo para revisão: {{input1}}
+Link para o arquivo PRP de leitura obrigatória se o PRP foi usado para a implementação (pule se estiver vazio): {{input2}}
+
+## Processo de Revisão
+
+1. **Entender as Alterações**
+   - Se estiver revisando alterações em staging: `git diff --staged`
+   - Se estiver revisando arquivos específicos: Leia os arquivos especificados
+   - Se estiver revisando um PR: `gh pr view --json files,additions,deletions`
+   - Se estiver revisando um diretório local: `git diff`
+   - Se estiver revisando toda a base de código: `git diff origin/main`
+
+## Áreas de Foco da Revisão
+
+1. **Qualidade do Código**
+   - Anotações de tipo (type hints) em todas as funções e classes
+   - Modelos Pydantic v2 para validação de dados
+   - Sem declarações `print()` (use logging)
+   - Tratamento de erros adequado
+   - Seguindo o PEP 8
+   - Docstrings seguindo o estilo de docstrings Python do Google
+
+2. **Padrões do Pydantic v2**
+   - Usando `ConfigDict` e não `class Config`
+   - `field_validator` e não `@validator`
+   - `model_dump()` e não `dict()`
+   - Uso adequado de tipos `Annotated`
+
+3. **Segurança**
+   - Validação de entrada em todos os endpoints
+   - Sem vulnerabilidades de injeção de SQL
+   - Senhas devidamente hasheadas
+   - Sem segredos fixados no código (hardcoded)
+
+4. **Estrutura**
+   - Testes unitários estão localizados junto com o código que testam nas pastas `tests/`
+   - Cada feature é autocontida com seus próprios modelos, serviço e ferramentas
+   - Componentes compartilhados são apenas coisas usadas por múltiplas features
+   - Melhorias futuras (como múltiplos provedores de IA) iriam em `src/shared/ai_providers/` quando implementadas
+   - Testes de integração permanecem no nível raiz em `tests/integration/`
+
+5. **Linting**
+   - `ruff check --fix`
+   - `mypy`
+
+6. **Testes**
+   - Código novo tem testes
+   - Casos extremos (edge cases) cobertos
+   - Mock de dependências externas
+
+7. **Desempenho**
+   - Sem queries N+1
+   - Algoritmos eficientes
+   - Uso adequado de `async`
+
+8. **Documentação**
+   - `README` claro com instruções de configuração
+   - `GEMINI.md` está atualizado com quaisquer novas ferramentas, dependências importantes etc. para futuras instâncias do Gemini.
+
+## Saída da Revisão
+
+Crie um relatório de revisão conciso com:
+
+```markdown
+# Revisão de Código #[número]
+
+## Resumo
+[Visão geral de 2-3 frases]
+
+## Problemas Encontrados
+
+### 🔴 Crítico (Obrigatório Corrigir)
+- [Problema com arquivo:linha e correção sugerida]
+
+### 🟡 Importante (Deve ser Corrigido)
+- [Problema com arquivo:linha e correção sugerida]
+
+### 🟢 Menor (Considerar)
+- [Sugestões de melhoria]
+
+## Boas Práticas
+- [O que foi bem feito]
+
+## Cobertura de Testes
+Atual: X% | Necessário: 80%
+Testes ausentes: [lista]
+
+Salve o relatório em `PRPs/code_reviews/review[#].md` (verifique os arquivos existentes primeiro). Responda sempre em português.
+```
+'''
+
+[[commands]]
+name = "revisar-alteracoes-git"
+description = "Lista e revisa todos os arquivos na área de staging do Git, tanto os preparados (staged) quanto os não preparados (unstaged)."
+prompt = '''
+Liste e revise quaisquer arquivos na área de staging, tanto os preparados (staged) quanto os não preparados (unstaged).
+Certifique-se de olhar tanto os arquivos novos quanto os modificados.
+
+Verifique o diff de cada arquivo para ver o que mudou.
+
+Relatório de revisão anterior: {{input}}
+
+Pode ou não ser adicionado, ignore a revisão anterior se não for especificada.
+
+## Áreas de Foco da Revisão
+
+1. **Qualidade do Código**
+   - Anotações de tipo (type hints) em todas as funções e classes
+   - Modelos Pydantic v2 para validação de dados
+   - Sem declarações `print()` (use logging)
+   - Tratamento de erros adequado
+   - Seguindo o PEP 8
+   - Docstrings seguindo o estilo de docstrings Python do Google
+
+2. **Padrões do Pydantic v2**
+   - Usando `ConfigDict` e não `class Config`
+   - `field_validator` e não `@validator`
+   - `model_dump()` e não `dict()`
+   - Uso adequado de tipos `Annotated`
+
+3. **Segurança**
+   - Validação de entrada em todos os endpoints
+   - Sem vulnerabilidades de injeção de SQL
+   - Senhas devidamente hasheadas
+   - Sem segredos fixados no código (hardcoded)
+
+4. **Estrutura**
+   - Testes unitários estão localizados junto com o código que testam nas pastas `tests/`
+   - Cada feature é autocontida com seus próprios modelos, serviço e ferramentas
+   - Componentes compartilhados são apenas coisas usadas por múltiplas features
+   - Melhorias futuras (como múltiplos provedores de IA) iriam em `src/shared/ai_providers/` quando implementadas
+   - Testes de integração permanecem no nível raiz em `tests/integration/`
+
+5. **Linting**
+   - `ruff check --fix`
+   - `mypy`
+
+6. **Testes**
+   - Código novo tem testes
+   - Casos extremos (edge cases) cobertos
+   - Mock de dependências externas
+
+7. **Desempenho**
+   - Sem queries N+1
+   - Algoritmos eficientes
+   - Uso adequado de `async`
+
+8. **Documentação**
+   - `README` claro com instruções de configuração
+   - `GEMINI.md` está atualizado com quaisquer novas ferramentas, dependências importantes etc. para futuras instâncias do Gemini.
+
+## Saída da Revisão
+
+Crie um relatório de revisão conciso com:
+
+```markdown
+# Revisão de Código #[número]
+
+## Resumo
+[Visão geral de 2-3 frases]
+
+## Problemas Encontrados
+
+### 🔴 Crítico (Obrigatório Corrigir)
+- [Problema com arquivo:linha e correção sugerida]
+
+### 🟡 Importante (Deve ser Corrigido)
+- [Problema com arquivo:linha e correção sugerida]
+
+### 🟢 Menor (Considerar)
+- [Sugestões de melhoria]
+
+## Boas Práticas
+- [O que foi bem feito]
+
+## Cobertura de Testes
+Atual: X% | Necessário: 80%
+Testes ausentes: [lista]
+
+Salve o relatório em `PRPs/code_reviews/review[#].md` (verifique os arquivos existentes primeiro). Responda sempre em português.
+```
+'''
+
+[[commands]]
+name = "criar-pull-request"
+description = "Cria um pull request bem estruturado com descrição e contexto adequados."
+prompt = '''
+# Criar Pull Request
+
+Crie um pull request bem estruturado com descrição e contexto adequados.
+
+## Título do PR (se fornecido)
+{{input}}
+
+## Processo
+
+1. **Preparar a Branch**
+   ```bash
+   # Verificar a branch atual
+   git branch --show-current
+
+   # Garantir que não estamos na main
+   # Se estiver na main, crie uma feature branch
+   ```
+
+2. **Revisar as Alterações**
+   ```bash
+   # Ver o que será incluído
+   git status
+   git diff main...HEAD
+   ```
+
+3. **Criar Commits**
+   - Adicione os arquivos relevantes ao stage
+   - Crie commits lógicos e atômicos, se ainda não tiver feito
+   - Escreva mensagens de commit claras seguindo o padrão de commits convencionais, não inclua nenhuma referência a claude, escrito por claude etc:
+     - `feat:` para novas features
+     - `fix:` para correções de bugs
+     - `docs:` para documentação
+     - `test:` para testes
+     - `refactor:` para refatoração
+
+4. **Enviar para o Remoto**
+   ```bash
+   git push -u origin HEAD
+   ```
+
+5. **Criar o PR**
+   ```bash
+   gh pr create --title "{{input}}" --body "$(cat <<'EOF'
+   ## Resumo
+   [Breve descrição do que este PR faz]
+
+   ## Alterações
+   - [Liste as principais alterações]
+   - [Seja específico]
+
+   ## Tipo de Alteração
+   - [ ] Correção de bug
+   - [ ] Nova feature
+   - [ ] Alteração que quebra a compatibilidade (breaking change)
+   - [ ] Atualização da documentação
+
+   ## Testes
+   - [ ] Testes passam localmente
+   - [ ] Adicionados novos testes
+   - [ ] Teste manual concluído
+
+   ## Checklist
+   - [ ] O código segue o estilo do projeto
+   - [ ] Auto-revisado
+   - [ ] Documentação atualizada
+   - [ ] Sem console.logs ou código de depuração
+
+   ## Screenshots (se aplicável)
+   [Adicione screenshots para alterações de UI]
+
+   ## Contexto Adicional
+   [Qualquer informação extra que os revisores devam saber]
+   EOF
+   )"
+   ```
+
+6. **Pós-Criação**
+   - Adicione labels se necessário: `gh pr edit --add-label "feature,needs-review"`
+   - Solicite revisores se souber quem são
+   - Vincule a issues relacionadas
+
+Lembre-se de:
+- Manter os PRs focados e pequenos
+- Fornecer contexto para os revisores
+- Testar exaustivamente antes de criar o PR
+
+Responda sempre em português.
+'''
+
+[[commands]]
+name = "depurar-problema-rca"
+description = "Realiza a depuração e diagnóstico sistemático de um problema relatado, com foco na Análise de Causa Raiz (RCA)."
+prompt = '''
+# Depurar Problema
+
+Depure e diagnostique sistematicamente o problema relatado.
+
+## Descrição do Problema
+
+{{input}}
+
+## Processo de Depuração
+
+1. **Reproduzir o Problema**
+   - Obtenha os passos exatos para reproduzir
+   - Verifique se você consegue ver o mesmo problema
+   - Anote quaisquer mensagens de erro ou logs
+   - Documente o comportamento esperado vs. o real
+
+2. **Coletar Informações**
+
+   ```bash
+   # Verificar alterações recentes
+   git log --oneline -10
+
+   # Procurar por padrões de erro nos logs
+   # Pesquisar por mensagens de erro relacionadas
+   ```
+
+3. **Isolar o Problema**
+   - **Busca Binária**: Comente seções de código para delimitar
+   - **Git Bisect**: Encontre quando o bug foi introduzido
+   - **Logging**: Adicione declarações de log estratégicas
+   - **Debugger**: Defina breakpoints se aplicável
+
+4. **Estratégias Comuns de Depuração**
+
+   ### Para Erros de Tempo de Execução
+   - Leia o stack trace completo
+   - Identifique a linha exata que está causando o erro
+   - Verifique os valores das variáveis naquele ponto
+   - Verifique as suposições sobre os tipos de dados
+
+   ### Para Erros de Lógica
+   - Adicione declarações `print`/log para rastrear a execução
+   - Verifique se cada passo produz os resultados esperados
+   - Verifique as condições de contorno
+   - Teste com um exemplo mínimo reproduzível
+
+   ### Para Problemas de Desempenho
+   - Adicione medições de tempo
+   - Verifique se há queries N+1
+   - Procure por algoritmos ineficientes
+   - Use um profiler se necessário
+
+   ### Para Problemas de Integração
+   - Verifique se o serviço externo está acessível
+   - Verifique a autenticação/credenciais
+   - Valide os formatos de requisição/resposta
+   - Teste com curl/Postman primeiro
+
+5. **Análise de Causa Raiz (RCA)**
+   - Por que isso aconteceu?
+   - Por que não foi pego antes?
+   - Existem problemas semelhantes em outros lugares?
+   - Como podemos prevenir essa classe de bugs?
+
+6. **Implementar a Correção**
+   - Corrija a causa raiz, não apenas os sintomas
+   - Adicione programação defensiva se necessário
+   - Considere os casos extremos
+   - Mantenha a correção mínima e focada, siga o KISS
+
+7. **Verificar a Resolução**
+   - Confirme que o problema original foi corrigido
+   - Verifique se não há regressões
+   - Teste funcionalidades relacionadas
+   - Adicione um teste para prevenir recorrência
+
+8. **Documentar as Descobertas**
+
+   ```markdown
+   ## Resumo da Depuração
+
+   ### Problema
+
+   [O que estava quebrado]
+
+   ### Causa Raiz
+
+   [Por que estava quebrado]
+
+   ### Correção
+
+   [O que foi alterado]
+
+   ### Prevenção
+
+   [Como evitar problemas semelhantes]
+   ```
+
+## Checklist de Depuração
+
+- [ ] Problema reproduzido localmente
+- [ ] Causa raiz identificada
+- [ ] Correção implementada
+- [ ] Testes adicionados/atualizados
+- [ ] Nenhuma regressão introduzida
+- [ ] Documentação atualizada se necessário
+
+Lembre-se: O objetivo não é apenas corrigir o bug, mas entender por que ele aconteceu e prevenir problemas semelhantes no futuro. Responda sempre em português.
+'''
+
+[[commands]]
+name = "iniciar-nova-branch"
+description = "Inicia o trabalho em uma nova branch a partir da 'develop'."
+prompt = '''
+Vamos começar a trabalhar em uma nova branch a partir da 'develop'.
+
+## Instruções
+
+1. Mude para a branch 'develop' e certifique-se de puxar as últimas atualizações (pull latest).
+2. Crie uma nova branch a partir da 'develop' para {{input}}.
+3. Prepare-se para começar a trabalhar na nova branch.
+
+Responda sempre em português.
+'''
+
+[[commands]]
+name = "analise-onboarding"
+description = "Realiza uma análise completa do projeto para orientar um novo desenvolvedor (onboarding)."
+prompt = '''
+Por favor, realize uma análise de onboarding abrangente para um novo desenvolvedor que está se juntando a este projeto. Execute os seguintes passos:
+
+## 1. Visão Geral do Projeto
+Primeiro, analise a estrutura do repositório e forneça:
+- Nome do projeto, propósito e funcionalidade principal
+- Stack de tecnologia (linguagens, frameworks, bancos de dados, ferramentas)
+- Padrão de arquitetura (MVC, microsserviços, etc.)
+- Dependências chave e seus propósitos
+
+## 2. Estrutura do Repositório
+Mapeie a organização da base de código:
+- Liste todos os diretórios de nível superior com seus propósitos
+- Identifique onde diferentes tipos de código residem (modelos, controladores, utilitários, testes)
+- Destaque quaisquer padrões organizacionais não padrão ou únicos
+- Note quaisquer estruturas de monorepo ou submódulos
+
+## 3. Começando
+Crie instruções de configuração passo a passo:
+- Pré-requisitos (software necessário, versões)
+- Comandos de configuração do ambiente
+- Como instalar as dependências
+- Arquivos de configuração que precisam ser criados/modificados
+- Como rodar o projeto localmente
+- Como rodar os testes
+- Como compilar para produção
+
+## 4. Componentes Chave
+Identifique e explique os arquivos/módulos mais importantes:
+- Pontos de entrada (main.js, index.py, app.tsx, etc.)
+- Locais da lógica de negócio principal
+- Modelos/esquemas do banco de dados
+- Endpoints ou rotas da API
+- Gerenciamento de configuração
+- Implementação de autenticação/autorização
+
+## 5. Fluxo de Trabalho de Desenvolvimento
+Documente o processo de desenvolvimento:
+- Convenções de nomenclatura de branches do Git
+- Como criar uma nova feature
+- Requisitos de teste
+- Regras de estilo de código/linting
+- Processo de PR e diretrizes de revisão
+- Visão geral do pipeline de CI/CD
+
+## 6. Decisões de Arquitetura
+Identifique padrões e decisões importantes:
+- Padrões de design usados e por quê
+- Abordagem de gerenciamento de estado
+- Estratégia de tratamento de erros
+- Configuração de logging e monitoramento
+- Medidas de segurança
+- Otimizações de desempenho
+
+## 7. Tarefas Comuns
+Forneça exemplos para tarefas de desenvolvimento frequentes:
+- Como adicionar um novo endpoint de API
+- Como criar um novo modelo de banco de dados
+- Como adicionar um novo teste
+- Como depurar problemas comuns
+- Como atualizar as dependências
+
+## 8. Possíveis Armadilhas
+Liste coisas que podem confundir novos desenvolvedores:
+- Configurações não óbvias
+- Variáveis de ambiente necessárias
+- Dependências de serviços externos
+- Problemas conhecidos ou soluções alternativas
+- Gargalos de desempenho
+- Áreas de débito técnico
+
+## 9. Documentação e Recursos
+- Localize a documentação existente (README, wikis, docs/)
+- Documentação da API
+- Esquemas do banco de dados
+- Guias de implantação
+- Convenções da equipe ou guias de estilo
+
+## 10. Próximos Passos
+Crie um checklist de onboarding para o novo desenvolvedor:
+1. Configurar o ambiente de desenvolvimento
+2. Rodar o projeto com sucesso
+3. Fazer uma pequena alteração de teste
+4. Rodar a suíte de testes
+5. Entender o fluxo de usuário principal
+6. Identificar a área para começar a contribuir
+
+## Formato de Saída
+Por favor, crie:
+1. Um arquivo `ONBOARDING.md` abrangente na raiz do repositório com todas as informações acima
+2. Um arquivo `QUICKSTART.md` apenas com os passos essenciais de configuração
+3. Sugira atualizações para o `README.md` se ele estiver com falta de informações críticas (não atualize o readme diretamente)
+
+Foque na clareza e na acionabilidade. Assuma que o desenvolvedor é experiente, mas completamente novo nesta base de código. Responda sempre em português.
+'''
+
+[[commands]]
+name = "preparar-contexto-central"
+description = "Prepara o Gemini com o conhecimento central sobre o seu projeto."
+prompt = '''
+> Comando para preparar o Gemini com o conhecimento central sobre o seu projeto
+
+# Preparar Contexto para o Gemini
+
+Use o comando `tree` para obter um entendimento da estrutura do projeto.
+
+Comece lendo o arquivo `GEMINI.md`, se ele existir, para entender o projeto.
+
+Leia o arquivo `README.md` para entender o projeto.
+
+Leia os arquivos chave no diretório `src/`.
+
+> Liste quaisquer arquivos adicionais que sejam importantes para entender o projeto.
+
+Explique de volta para mim:
+- Estrutura do projeto
+- Propósito e objetivos do projeto
+- Arquivos chave e seus propósitos
+- Quaisquer dependências importantes
+- Quaisquer arquivos de configuração importantes
+
+Responda sempre em português.
+'''
+
+[[commands]]
+name = "commit-inteligente"
+description = "Analisa as alterações e cria um commit Git inteligente e bem formatado."
+prompt = '''
+instruções adicionais = {{input}}
+
+tipo = "feat", "fix", "docs", "style", "refactor", "perf", "test", "chore"
+
+# Commit Git Inteligente
+
+Por favor, ajude-me a criar um commit git:
+
+1. Primeiro, verifique o status atual do git e analise o que mudou:
+
+```bash
+git status
+git diff --staged
+```
+
+2. Se nenhum arquivo estiver em stage, mostre-me as alterações e ajude-me a decidir o que colocar em stage:
+
+```bash
+git diff
+git status -s
+```
+
+3. Com base nas alterações, sugira:
+
+- O tipo de commit apropriado (feat/fix/docs/style/refactor/perf/test/chore)
+- Uma mensagem de commit concisa e descritiva seguindo o padrão de commits convencionais
+- Se as alterações forem complexas, sugira dividi-las em múltiplos commits
+
+4. O formato do commit deve ser:
+
+$tipo: descrição para commits simples
+Para alterações complexas, inclua um corpo explicando o quê e por quê.
+
+5. Após me mostrar a mensagem de commit sugerida, pergunte se eu quero:
+
+- Usá-la como está
+- Modificá-la
+- Adicionar mais detalhes ao corpo
+- Colocar arquivos diferentes em stage
+
+6. Uma vez aprovado, crie o commit e me mostre o resultado.
+
+7. Finalmente, pergunte se eu quero fazer push ou criar um PR.
+
+Responda sempre em português.
+'''
+
+# --- GIT OPERATIONS ---
+
+[[commands]]
+name = "resolver-conflito-geral"
+description = "Ajuda a resolver conflitos de merge do Git de forma sistemática."
+prompt = '''
+# Resolver Conflitos de Merge
+
+Ajude-me a resolver os conflitos de merge no meu branch atual.
+
+## Arquivos com Conflito
+{{input}}
+
+## Processo
+
+1. **Listar Arquivos em Conflito**
+   ```bash
+   git status --short | grep 'UU'
+   ```
+
+2. **Analisar Conflitos (Arquivo por Arquivo)**
+   - Abra cada arquivo em conflito.
+   - Explique as seções `<<<<<<< HEAD`, `=======`, e `>>>>>>> branch-name`.
+   - Descreva as alterações de ambos os lados.
+
+3. **Sugerir Resoluções**
+   - Para cada conflito, sugira uma resolução lógica.
+   - Explique por que a sua sugestão combina as intenções de ambas as branches.
+   - Se não for claro, peça mais contexto.
+
+4. **Aplicar a Resolução**
+   - Forneça o bloco de código exato para substituir a seção em conflito.
+
+5. **Finalizar**
+   - Após resolver um arquivo, instrua-me a usar `git add <arquivo>`
+   - Quando todos os conflitos estiverem resolvidos, diga-me para rodar `git commit`.
+
+Lembre-se: O objetivo é preservar as intenções de ambas as branches sempre que possível. Responda sempre em português.
+'''
+
+[[commands]]
+name = "resolver-conflito-especifico"
+description = "Ajuda a resolver conflitos de merge em arquivos específicos do Git."
+prompt = '''
+# Resolver Conflitos de Merge em Arquivo Específico
+
+Ajude-me a resolver os conflitos de merge no seguinte arquivo: `{{input}}`
+
+## Processo
+
+1. **Analisar o Arquivo**
+   - Leia o conteúdo de `{{input}}`.
+   - Identifique todas as seções de conflito (`<<<<<<<`, `=======`, `>>>>>>>`).
+
+2. **Analisar Conflitos (Conflito por Conflito)**
+   - Para cada conflito, explique as alterações de ambos os lados (`HEAD` vs. a outra branch).
+
+3. **Sugerir Resoluções**
+   - Forneça uma sugestão de resolução lógica que combine as intenções.
+   - Se for complexo, apresente algumas opções.
+
+4. **Aplicar a Resolução**
+   - Forneça o bloco de código exato e limpo para substituir a seção em conflito.
+
+5. **Finalizar**
+   - Após resolver todos os conflitos no arquivo, instrua-me a usar `git add {{input}}`.
+
+Responda sempre em português.
+'''
+
+[[commands]]
+name = "resolver-inteligente"
+description = "Tenta resolver conflitos de merge do Git automaticamente com uma estratégia inteligente."
+prompt = '''
+# Resolução Inteligente de Conflitos
+
+Tente resolver os conflitos de merge atuais automaticamente.
+
+## Estratégia
+
+1. **Analisar Conflitos**: Use `git diff --name-only --diff-filter=U` para listar os arquivos em conflito.
+2. **Revisão de Conteúdo**: Para cada arquivo, leia as seções em conflito.
+3. **Resolução Automática**: Se o conflito for simples (ex: importações, espaços em branco), resolva-o diretamente.
+4. **Resolução Assistida**: Se for complexo, use o `git mergetool` ou apresente as opções para mim.
+5. **Validação**: Após a resolução, execute testes relevantes se possível.
+6. **Finalização**: Adicione os arquivos resolvidos e prepare para o commit.
+
+Inicie o processo. Responda sempre em português.
+'''
+
+# --- PRP COMMANDS ---
+
+[[commands]]
+name = "definir-contrato-api"
+description = "Define um contrato de API usando especificações OpenAPI e gera modelos Pydantic."
+prompt = '''
+# Definir Contrato de API
+
+Crie uma especificação OpenAPI 3.0 para o seguinte serviço: `{{input}}`.
+
+## Requisitos
+
+1. **Definir Endpoints**: Detalhe todos os endpoints RESTful.
+2. **Definir Esquemas**: Crie esquemas de dados para requisições e respostas.
+3. **Gerar Modelos**: Gere modelos Pydantic v2 a partir dos esquemas.
+4. **Salvar Artefatos**: Salve a especificação como `openapi.yaml` e os modelos como `models.py`.
+
+Comece a análise. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-prp-base"
+description = "Gera um PRP completo para implementação de features com pesquisa aprofundada."
+prompt = '''
+# Criar PRP Base
+
+## Feature: {{input}}
+
+Gere um PRP completo para a implementação de uma feature com pesquisa aprofundada. Use o template `PRPs/templates/prp_base.md`. O objetivo é passar um contexto rico para a IA para permitir o sucesso na implementação em uma única passagem através de autovalidação e refinamento iterativo.
+
+Responda sempre em português.
+'''
+
+[[commands]]
+name = "executar-prp-base"
+description = "Executa um PRP base para implementar uma feature."
+prompt = '''
+# Executar PRP Base
+
+Execute o seguinte arquivo PRP: `{{input}}`.
+
+Siga estritamente as `Tarefas de Implementação` e use os `Loops de Validação` para garantir que o código esteja correto. O objetivo é entregar software funcional em uma única passagem. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-prp-planejamento"
+description = "Gera um PRD abrangente com diagramas visuais."
+prompt = '''
+# Criar PRP de Planejamento
+
+Use o template `PRPs/templates/prp_planning.md` para gerar um Documento de Requisitos de Produto (PRD) completo, incluindo diagramas, para a seguinte ideia:
+
+`{{input}}`
+
+Conduza a pesquisa necessária e preencha todas as seções para criar uma especificação detalhada. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-poc-paralelo"
+description = "Cria múltiplos POCs em paralelo para validar ideias rapidamente."
+prompt = '''
+# Criar POCs em Paralelo
+
+Para a seguinte lista de conceitos, crie Provas de Conceito (POCs) em paralelo. Use o template `PRPs/templates/prp_poc_react.md`.
+
+Conceitos:
+{{input}}
+
+Para cada conceito, crie um diretório separado e desenvolva um protótipo funcional focado na validação da ideia principal. Responda sempre em português.
+'''
+
+[[commands]]
+name = "executar-poc-paralelo"
+description = "Executa múltiplos POCs em paralelo."
+prompt = '''
+# Executar POCs em Paralelo
+
+Execute os seguintes PRPs de POC em paralelo:
+
+{{input}}
+
+Para cada um, siga as instruções de implementação e validação para demonstrar o conceito. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-prp-especificacao"
+description = "Cria uma especificação técnica detalhada a partir de um objetivo de alto nível."
+prompt = '''
+# Criar PRP de Especificação
+
+Use o template `PRPs/templates/prp_spec.md` para criar uma especificação técnica detalhada para o seguinte objetivo:
+
+`{{input}}`
+
+Divida o objetivo em tarefas de baixo nível e forneça todos os detalhes de implementação necessários. Responda sempre em português.
+'''
+
+[[commands]]
+name = "executar-prp-especificacao"
+description = "Executa uma especificação técnica para implementar código."
+prompt = '''
+# Executar PRP de Especificação
+
+Execute o seguinte PRP de especificação: `{{input}}`.
+
+Siga as tarefas de baixo nível e as notas de implementação para gerar o código que atenda aos objetivos. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-prp-historia"
+description = "Converte uma história de usuário em um PRP tático."
+prompt = '''
+# Criar PRP de História
+
+Converta a seguinte história de usuário em um PRP tático usando o template `PRPs/templates/prp_story_task.md`:
+
+`{{input}}`
+
+Analise a história, preencha os metadados e defina tarefas de implementação claras e executáveis. Responda sempre em português.
+'''
+
+[[commands]]
+name = "executar-prp-historia"
+description = "Executa um PRP de história para implementar uma tarefa."
+prompt = '''
+# Executar PRP de História
+
+Execute o seguinte PRP de história: `{{input}}`.
+
+Implemente o código seguindo as tarefas definidas e valide cada passo. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-prp-tarefa"
+description = "Cria um PRP detalhado para uma tarefa específica."
+prompt = '''
+# Criar PRP de Tarefa
+
+Crie um PRP de tarefa detalhado usando o template `PRPs/templates/prp_task.md` para a seguinte tarefa:
+
+`{{input}}`
+
+Forneça contexto crítico, divida em ações atômicas e inclua comandos de validação para cada passo. Responda sempre em português.
+'''
+
+[[commands]]
+name = "executar-prp-tarefa"
+description = "Executa um PRP de tarefa para implementar o código."
+prompt = '''
+# Executar PRP de Tarefa
+
+Execute o seguinte PRP de tarefa: `{{input}}`.
+
+Siga cada ação precisamente e use os comandos `VALIDATE` para garantir a correção em cada etapa. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-prp-typescript"
+description = "Cria um PRP base para projetos TypeScript/JavaScript."
+prompt = '''
+# Criar PRP Base TypeScript
+
+Gere um PRP completo para a implementação de uma feature em TypeScript/JavaScript usando o template `PRPs/templates/prp_base_typescript.md`. A feature é:
+
+`{{input}}`
+
+Conduza uma pesquisa aprofundada e inclua todo o contexto necessário para garantir o sucesso da implementação em uma única passagem. Responda sempre em português.
+'''
+
+[[commands]]
+name = "executar-prp-typescript"
+description = "Executa um PRP base para projetos TypeScript/JavaScript."
+prompt = '''
+# Executar PRP Base TypeScript
+
+Execute o seguinte PRP TypeScript: `{{input}}`.
+
+Siga o plano de implementação e os loops de validação para construir a feature. Responda sempre em português.
+'''
+
+[[commands]]
+name = "iniciar-lista-tarefas"
+description = "Cria uma lista de tarefas detalhada para implementar uma feature."
+prompt = '''
+# Iniciar Lista de Tarefas
+
+Para o objetivo a seguir, crie uma lista de tarefas detalhada e ordenada para a implementação:
+
+`{{input}}`
+
+Divida o trabalho em passos lógicos, do setup inicial à validação final. Responda sempre em português.
+'''
+
+# --- PRP CORE ---
+
+[[commands]]
+name = "prp-core-commit"
+description = "Cria um commit Git atômico e validado para as alterações de uma feature."
+prompt = '''
+# PRP Core: Commit
+
+Crie um commit Git atômico e validado. Analise as alterações em staging (`git diff --staged`), sugira uma mensagem de commit seguindo o padrão de commits convencionais e, após aprovação, execute o commit. Responda sempre em português.
+'''
+
+[[commands]]
+name = "prp-core-criar"
+description = "Cria um PRP de feature abrangente com análise profunda do código."
+prompt = '''
+# PRP Core: Criar
+
+Crie um PRP de feature abrangente para `{{input}}`. Realize uma análise profunda da base de código para encontrar padrões, contexto e exemplos relevantes. Use o template `prp_base.md` e preencha-o com o máximo de detalhes possível. Responda sempre em português.
+'''
+
+[[commands]]
+name = "prp-core-executar"
+description = "Executa um PRP de feature com validação sequencial."
+prompt = '''
+# PRP Core: Executar
+
+Execute o PRP de feature em `{{input}}`. Siga as tarefas de implementação em ordem e execute cada portão de validação sequencialmente para garantir a qualidade e a correção. Responda sempre em português.
+'''
+
+[[commands]]
+name = "prp-core-nova-branch"
+description = "Cria uma branch Git convencional para uma nova feature."
+prompt = '''
+# PRP Core: Nova Branch
+
+Crie uma nova branch Git para uma feature. O nome deve seguir as convenções do projeto (ex: `feat/nome-da-feature`). Mude para a nova branch após a criação. Responda sempre em português.
+'''
+
+[[commands]]
+name = "prp-core-pr"
+description = "Envia as alterações e cria um pull request com uma descrição abrangente."
+prompt = '''
+# PRP Core: Pull Request
+
+Crie um pull request. Envie a branch atual para a origem (`git push -u origin HEAD`) e, em seguida, use `gh pr create` para abrir um novo PR. Preencha o corpo do PR com um resumo das alterações, tipo de mudança e um checklist de validação. Responda sempre em português.
+'''
+
+[[commands]]
+name = "prp-core-revisar"
+description = "Realiza uma revisão de código completa das alterações da feature."
+prompt = '''
+# PRP Core: Revisar
+
+Realize uma revisão de código completa das alterações atuais em relação à branch `main`. Analise a qualidade do código, segurança, desempenho e conformidade com os padrões do projeto. Gere um relatório de revisão detalhado. Responda sempre em português.
+'''
+
+[[commands]]
+name = "prp-core-executar-tudo"
+description = "Executa o fluxo de trabalho completo do PRP, da criação da feature ao PR."
+prompt = '''
+# PRP Core: Executar Tudo
+
+Execute o fluxo de trabalho completo do PRP para a seguinte feature: `{{input}}`.
+
+Isso envolve:
+1. Criar uma nova branch.
+2. Criar um PRP detalhado.
+3. Executar o PRP para implementar o código.
+4. Validar as alterações.
+5. Criar um commit.
+6. Criar um pull request.
+
+Inicie o processo. Responda sempre em português.
+'''
+
+# --- RAPID DEVELOPMENT / EXPERIMENTAL ---
+
+[[commands]]
+name = "criar-prp-base-paralelo"
+description = "Cria múltiplos PRPs base em paralelo a partir de uma lista de features."
+prompt = '''
+# Criar PRP Base em Paralelo
+
+Para a seguinte lista de features, crie PRPs base em paralelo:
+
+{{input}}
+
+Para cada feature, execute o processo de pesquisa e geração do `criar-prp-base`. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criar-planejamento-paralelo"
+description = "Cria múltiplos documentos de planejamento em paralelo."
+prompt = '''
+# Criar Planejamento em Paralelo
+
+Para a seguinte lista de ideias, crie documentos de planejamento em paralelo usando o comando `criar-prp-planejamento`:
+
+{{input}}
+
+Responda sempre em português.
+'''
+
+[[commands]]
+name = "hackathon-prp-paralelo"
+description = "Framework para gerar e executar rapidamente múltiplos PRPs em um ambiente de hackathon."
+prompt = '''
+# Hackathon PRP em Paralelo
+
+Inicie um fluxo de trabalho de hackathon para as seguintes ideias:
+
+{{input}}
+
+Para cada ideia:
+1. Crie rapidamente um PRP de planejamento.
+2. Gere um PRP de implementação.
+3. Execute-o para criar um protótipo.
+
+Otimize para velocidade e prototipagem rápida. Responda sempre em português.
+'''
+
+[[commands]]
+name = "hackathon-pesquisa"
+description = "Realiza pesquisa rápida e focada para um protótipo de hackathon."
+prompt = '''
+# Pesquisa para Hackathon
+
+Realize uma pesquisa rápida e focada para a seguinte ideia de hackathon:
+
+`{{input}}`
+
+Concentre-se em encontrar bibliotecas chave, exemplos de implementação e APIs existentes para acelerar o desenvolvimento. O objetivo é a velocidade. Responda sempre em português.
+'''
+
+[[commands]]
+name = "criacao-prp-paralelo"
+description = "Cria PRPs para múltiplas features em paralelo, otimizando para velocidade."
+prompt = '''
+# Criação de PRP em Paralelo
+
+Crie PRPs para as seguintes features em paralelo, otimizando para velocidade:
+
+{{input}}
+
+Faça uma pesquisa mais leve do que o `criar-prp-base`, focando no essencial para começar a codificar. Responda sempre em português.
+'''
+
+[[commands]]
+name = "analisar-execucao-prp"
+description = "Analisa a execução de múltiplos PRPs e resume os resultados."
+prompt = '''
+# Analisar Execução de PRPs
+
+Analise os resultados da execução dos seguintes PRPs e forneça um resumo:
+
+{{input}}
+
+Para cada um, indique se foi bem-sucedido, quais foram os principais desafios e o estado final do código. Responda sempre em português.
+'''
+
+[[commands]]
+name = "validar-prp"
+description = "Valida um PRP para garantir que ele esteja completo e pronto para execução."
+prompt = '''
+# Validar PRP
+
+Valide o seguinte arquivo PRP para garantir que ele esteja pronto para execução: `{{input}}`.
+
+Verifique se:
+- O contexto é suficiente.
+- Os loops de validação são executáveis.
+- As tarefas de implementação são claras.
+- Não há anti-padrões.
+
+Forneça um feedback sobre a qualidade do PRP. Responda sempre em português.
+'''
+
+[[commands]]
+name = "historia-usuario-rapida"
+description = "Converte rapidamente uma história de usuário em uma lista de tarefas."
+prompt = '''
+# História de Usuário Rápida
+
+Converta a seguinte história de usuário em uma lista de tarefas de implementação de alto nível:
+
+`{{input}}`
+
+Foque em criar uma lista de verificação rápida para um desenvolvedor começar a trabalhar, em vez de um PRP completo. Responda sempre em português.
+'''
+
+# --- TYPESCRIPT ---
+
+[[commands]]
+name = "ts-revisar-geral"
+description = "Realiza uma revisão de código abrangente em uma base de código TypeScript/Astro."
+prompt = '''
+# Revisão Geral de Código TypeScript/Astro
+
+Realize uma revisão de código abrangente do projeto. Foque em:
+- Qualidade do código TypeScript (sem `any`, tipos estritos)
+- Padrões específicos do Astro (hidratação, ilhas)
+- Desempenho e otimização de bundle
+- Segurança e validação
+- Estrutura do código e testabilidade
+
+Gere um relatório detalhado com ações imediatas, melhorias de médio prazo e estratégia de longo prazo. Salve o relatório em `PRPs/code_reviews/general_review_[YYYY-MM-DD].md`. Responda sempre em português.
+'''
+
+[[commands]]
+name = "ts-revisar-alteracoes-git"
+description = "Revisa arquivos TypeScript/Astro na área de staging do Git."
+prompt = '''
+# Revisar Alterações Git (TypeScript/Astro)
+
+Liste e revise quaisquer arquivos na área de staging (staged e unstaged). Verifique o `diff` de cada arquivo.
+
+Relatório de revisão anterior: `{{input}}` (ignore se não especificado)
+
+Foque nas áreas de Qualidade de Código TypeScript, Padrões do Astro, Desempenho, Segurança e Testes. Crie um relatório de revisão conciso. Responda sempre em português.
+'''
+
+[[commands]]
+name = "ts-criar-prp-base"
+description = "Gera um PRP completo para implementação de features em TypeScript/JavaScript."
+prompt = '''
+# Criar PRP Base TS
+
+## Feature: {{input}}
+
+Gere um PRP completo para a implementação de uma feature em TypeScript/JavaScript com pesquisa aprofundada. Use o template `prp_base_typescript.md`. O objetivo é passar um contexto rico para a IA para permitir o sucesso na implementação em uma única passagem. Otimize para a chance de sucesso, não para a velocidade. Pense profundamente sobre o PRP e planeje sua abordagem em TODOs detalhados antes de começar a escrever. Responda sempre em português.
+'''
