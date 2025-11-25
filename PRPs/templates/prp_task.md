@@ -1,175 +1,175 @@
 ---
-Intended for Jira/GitHub tasks or other task management systems to break down and plan the implementation.
+Destinado a tarefas do Jira/GitHub ou outros sistemas de gerenciamento de tarefas para detalhar e planejar a implementação.
 ---
 
-# Task Template v2 - Information Dense with Validation Loops
+# Template de Tarefa v2 - Denso em Informação com Loops de Validação
 
-> Concise, executable tasks with embedded context and validation commands
+> Tarefas concisas e executáveis com contexto embutido e comandos de validação
 
-## Format
+## Formato
 
 ```
-[ACTION] path/to/file:
-  - [OPERATION]: [DETAILS]
-  - VALIDATE: [COMMAND]
-  - IF_FAIL: [DEBUG_HINT]
+[AÇÃO] caminho/para/o/arquivo:
+  - [OPERAÇÃO]: [DETALHES]
+  - VALIDAR: [COMANDO]
+  - SE_FALHAR: [DICA_DE_DEBUG]
 ```
 
-## Actions keywords to use when creating tasks for concise and meaningful descriptions
+## Palavras-chave de Ações a serem usadas ao criar tarefas para descrições concisas e significativas
 
-- **READ**: Understand existing patterns
-- **CREATE**: New file with specific content
-- **UPDATE**: Modify existing file
-- **DELETE**: Remove file/code
-- **FIND**: Search for patterns
-- **TEST**: Verify behavior
-- **FIX**: Debug and repair
+- **LER**: Entender padrões existentes
+- **CRIAR**: Novo arquivo com conteúdo específico
+- **ATUALIZAR**: Modificar arquivo existente
+- **DELETAR**: Remover arquivo/código
+- **ENCONTRAR**: Procurar por padrões
+- **TESTAR**: Verificar comportamento
+- **CORRIGIR**: Depurar e reparar
 
-## Critical Context Section
+## Seção de Contexto Crítico
 
 ```yaml
-# Include these BEFORE tasks when context is crucial
-context:
+# Inclua estes ANTES das tarefas quando o contexto for crucial
+contexto:
   docs:
-    - url: [API documentation]
-      focus: [specific method/section]
+    - url: [Documentação da API]
+      foco: [método/seção específico]
 
-  patterns:
-    - file: existing/example.py
-      copy: [pattern name]
+  padroes:
+    - arquivo: existente/exemplo.py
+      copiar: [nome do padrão]
 
-  gotchas:
-    - issue: "Library X requires Y"
-      fix: "Always do Z first"
+  armadilhas:
+    - problema: "A Biblioteca X requer Y"
+      correcao: "Sempre faça Z primeiro"
 ```
 
-## Task Examples with Validation
+## Exemplos de Tarefas com Validação
 
-### Setup Tasks
+### Tarefas de Configuração
 
 ```
-READ src/config/settings.py:
-  - UNDERSTAND: Current configuration structure
-  - FIND: Model configuration pattern
-  - NOTE: Config uses pydantic BaseSettings
+LER src/config/settings.py:
+  - ENTENDER: Estrutura de configuração atual
+  - ENCONTRAR: Padrão de configuração do modelo
+  - NOTAR: A configuração usa pydantic BaseSettings
 
-READ tests/test_models.py:
-  - UNDERSTAND: Test pattern for models
-  - FIND: Fixture setup approach
-  - NOTE: Uses pytest-asyncio for async tests
+LER tests/test_models.py:
+  - ENTENDER: Padrão de teste para modelos
+  - ENCONTRAR: Abordagem de configuração de fixtures
+  - NOTAR: Usa pytest-asyncio para testes assíncronos
 ```
 
-### Implementation Tasks
+### Tarefas de Implementação
 
 ````
-UPDATE path/to/file:
-  - FIND: MODEL_REGISTRY = {
-  - ADD: "new-model": NewModelClass,
-  - VALIDATE: python -c "from path/to/file import MODEL_REGISTRY; assert 'new-model' in MODEL_REGISTRY"
-  - IF_FAIL: Check import statement for NewModelClass
+ATUALIZAR caminho/para/o/arquivo:
+  - ENCONTRAR: MODEL_REGISTRY = {
+  - ADICIONAR: "novo-modelo": NovaClasseModelo,
+  - VALIDAR: python -c "from caminho/para/o/arquivo import MODEL_REGISTRY; assert 'novo-modelo' in MODEL_REGISTRY"
+  - SE_FALHAR: Verifique a declaração de importação para NovaClasseModelo
 
-CREATE path/to/file:
-  - COPY_PATTERN: path/to/other/file
-  - IMPLEMENT:
-   - [Detailed description of what needs to be implemented based on codebase intelligence]
-  - VALIDATE: uv run pytest path/to/file -v
+CRIAR caminho/para/o/arquivo:
+  - COPIAR_PADRÃO: caminho/para/outro/arquivo
+  - IMPLEMENTAR:
+   - [Descrição detalhada do que precisa ser implementado com base na inteligência da base de código]
+  - VALIDAR: uv run pytest caminho/para/o/arquivo -v
 
-UPDATE path/to/file:
-  - FIND: app.include_router(
-  - ADD_AFTER:
+ATUALIZAR caminho/para/o/arquivo:
+  - ENCONTRAR: app.include_router(
+  - ADICIONAR_DEPOIS:
     ```python
-    from .endpoints import new_model_router
-    app.include_router(new_model_router, prefix="/api/v1")
+    from .endpoints import novo_modelo_router
+    app.include_router(novo_modelo_router, prefix="/api/v1")
     ```
-  - VALIDATE: uv run pytest path/to/file -v
+  - VALIDAR: uv run pytest caminho/para/o/arquivo -v
 ````
 
-## Validation Checkpoints
+## Pontos de Verificação de Validação
 
 ```
-CHECKPOINT syntax:
-  - RUN: ruff check && mypy .
-  - FIX: Any reported issues
-  - CONTINUE: Only when clean
+CHECKPOINT sintaxe:
+  - RODAR: ruff check && mypy .
+  - CORRIGIR: Quaisquer problemas relatados
+  - CONTINUAR: Apenas quando estiver limpo
 
-CHECKPOINT tests:
-  - RUN: uv run pytest path/to/file -v
-  - REQUIRE: All passing
-  - DEBUG: uv run pytest -vvs path/to/file/failing_test.py
-  - CONTINUE: Only when all green
+CHECKPOINT testes:
+  - RODAR: uv run pytest caminho/para/o/arquivo -v
+  - EXIGIR: Todos passando
+  - DEBUGAR: uv run pytest -vvs caminho/para/o/arquivo/teste_com_falha.py
+  - CONTINUAR: Apenas quando tudo estiver verde
 
-CHECKPOINT integration:
-  - START: docker-compose up -d
-  - RUN: ./scripts/integration_test.sh
-  - EXPECT: "All tests passed"
-  - CLEANUP: docker-compose down
+CHECKPOINT integração:
+  - INICIAR: docker-compose up -d
+  - RODAR: ./scripts/teste_integracao.sh
+  - ESPERAR: "Todos os testes passaram"
+  - LIMPAR: docker-compose down
 ```
 
-## Debug Patterns
+## Padrões de Depuração
 
 ```
-DEBUG import_error:
-  - CHECK: File exists at path
-  - CHECK: __init__.py in all parent dirs
-  - TRY: python -c "import path/to/file"
-  - FIX: Add to PYTHONPATH or fix import
+DEBUGAR erro_de_importacao:
+  - VERIFICAR: O arquivo existe no caminho
+  - VERIFICAR: __init__.py em todos os diretórios pais
+  - TENTAR: python -c "import caminho/para/o/arquivo"
+  - CORRIGIR: Adicionar ao PYTHONPATH ou corrigir a importação
 
-DEBUG test_failure:
-  - RUN: uv run pytest -vvs path/to/test.py::test_name
-  - ADD: print(f"Debug: {variable}")
-  - IDENTIFY: Assertion vs implementation issue
-  - FIX: Update test or fix code
+DEBUGAR falha_de_teste:
+  - RODAR: uv run pytest -vvs caminho/para/o/teste.py::nome_do_teste
+  - ADICIONAR: print(f"Debug: {variavel}")
+  - IDENTIFICAR: Problema de asserção vs implementação
+  - CORRIGIR: Atualizar o teste ou corrigir o código
 
-DEBUG api_error:
-  - CHECK: Server running (ps aux | grep uvicorn)
-  - TEST: curl http://localhost:8000/health
-  - READ: Server logs for stack trace
-  - FIX: Based on specific error
+DEBUGAR erro_de_api:
+  - VERIFICAR: O servidor está rodando (ps aux | grep uvicorn)
+  - TESTAR: curl http://localhost:8000/health
+  - LER: Logs do servidor para o stack trace
+  - CORRIGIR: Com base no erro específico
 ```
 
-## Common Task examples
+## Exemplos de Tarefas Comuns
 
-### Add New Feature
-
-```
-1. READ existing similar feature
-2. CREATE new feature file (COPY pattern)
-3. UPDATE registry/router to include
-4. CREATE tests for feature
-5. TEST all tests pass
-6. FIX any linting/type issues
-7. TEST integration works
-```
-
-### Fix Bug
+### Adicionar Nova Feature
 
 ```
-1. CREATE failing test that reproduces bug
-2. TEST confirm test fails
-3. READ relevant code to understand
-4. UPDATE code with fix
-5. TEST confirm test now passes
-6. TEST no other tests broken
-7. UPDATE changelog
+1. LER feature similar existente
+2. CRIAR novo arquivo da feature (COPIAR padrão)
+3. ATUALIZAR registro/roteador para incluir
+4. CRIAR testes para a feature
+5. TESTAR todos os testes passam
+6. CORRIGIR quaisquer problemas de linting/tipagem
+7. TESTAR a integração funciona
 ```
 
-### Refactor Code
+### Corrigir Bug
 
 ```
-1. TEST current tests pass (baseline)
-2. CREATE new structure (don't delete old yet)
-3. UPDATE one usage to new structure
-4. TEST still passes
-5. UPDATE remaining usages incrementally
-6. DELETE old structure
-7. TEST full suite passes
+1. CRIAR teste que falha e reproduz o bug
+2. TESTAR e confirmar que o teste falha
+3. LER o código relevante para entender
+4. ATUALIZAR o código com a correção
+5. TESTAR e confirmar que o teste agora passa
+6. TESTAR que nenhum outro teste quebrou
+7. ATUALIZAR o changelog
 ```
 
-## Tips for Effective Tasks
+### Refatorar Código
 
-- Use VALIDATE after every change
-- Include IF_FAIL hints for common issues
-- Reference specific line numbers or patterns
-- Keep validation commands simple and fast
-- Chain related tasks with clear dependencies
-- Always include rollback/undo steps for risky changes
+```
+1. TESTAR que os testes atuais passam (linha de base)
+2. CRIAR nova estrutura (não deletar a antiga ainda)
+3. ATUALIZAR um uso para a nova estrutura
+4. TESTAR que ainda passa
+5. ATUALIZAR os usos restantes incrementalmente
+6. DELETAR a estrutura antiga
+7. TESTAR que a suíte completa de testes passa
+```
+
+## Dicas para Tarefas Eficazes
+
+- Use VALIDAR após cada mudança
+- Inclua dicas de SE_FALHAR para problemas comuns
+- Referencie números de linha ou padrões específicos
+- Mantenha os comandos de validação simples e rápidos
+- Encadear tarefas relacionadas com dependências claras
+- Sempre inclua passos de rollback/desfazer para mudanças arriscadas

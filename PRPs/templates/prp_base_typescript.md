@@ -1,346 +1,346 @@
-name: "TypeScript PRP Template v3 - Implementation-Focused with Precision Standards"
+name: "Template TypeScript de PRP v3 - Focado em Implementação com Padrões de Precisão"
 description: |
 
 ---
 
-## Goal
+## Objetivo
 
-**Feature Goal**: [Specific, measurable end state of what needs to be built]
+**Objetivo da Feature**: [Estado final específico e mensurável do que precisa ser construído]
 
-**Deliverable**: [Concrete artifact - React component, API route, integration, etc.]
+**Entregável**: [Artefato concreto - componente React, rota de API, integração, etc.]
 
-**Success Definition**: [How you'll know this is complete and working]
+**Definição de Sucesso**: [Como você saberá que isso está completo e funcionando]
 
-## User Persona (if applicable)
+## Persona do Usuário (se aplicável)
 
-**Target User**: [Specific user type - developer, end user, admin, etc.]
+**Usuário Alvo**: [Tipo de usuário específico - desenvolvedor, usuário final, administrador, etc.]
 
-**Use Case**: [Primary scenario when this feature will be used]
+**Caso de Uso**: [Cenário principal em que esta feature será usada]
 
-**User Journey**: [Step-by-step flow of how user interacts with this feature]
+**Jornada do Usuário**: [Fluxo passo a passo de como o usuário interage com esta feature]
 
-**Pain Points Addressed**: [Specific user frustrations this feature solves]
+**Pontos de Dor Abordados**: [Frustrações específicas do usuário que esta feature resolve]
 
-## Why
+## Por quê
 
-- [Business value and user impact]
-- [Integration with existing features]
-- [Problems this solves and for whom]
+- [Valor de negócio e impacto para o usuário]
+- [Integração com features existentes]
+- [Problemas que isso resolve e para quem]
 
-## What
+## O quê
 
-[User-visible behavior and technical requirements]
+[Comportamento visível ao usuário e requisitos técnicos]
 
-### Success Criteria
+### Critérios de Aceite
 
-- [ ] [Specific measurable outcomes]
+- [ ] [Resultados mensuráveis específicos]
 
-## All Needed Context
+## Todo o Contexto Necessário
 
-### Context Completeness Check
+### Verificação de Completude do Contexto
 
-_Before writing this PRP, validate: "If someone knew nothing about this codebase, would they have everything needed to implement this successfully?"_
+_Antes de escrever este PRP, valide: "Se alguém não soubesse nada sobre esta base de código, teria tudo o que precisa para implementar isso com sucesso?"_
 
-### Documentation & References
+### Documentação e Referências
 
 ```yaml
-# MUST READ - Include these in your context window
-- url: [Complete URL with section anchor]
-  why: [Specific methods/concepts needed for implementation]
-  critical: [Key insights that prevent common implementation errors]
+# LEITURA OBRIGATÓRIA - Inclua estes na sua janela de contexto
+- url: [URL completa com âncora de seção]
+  why: [Métodos/conceitos específicos necessários para a implementação]
+  critical: [Insights chave que previnem erros comuns de implementação]
 
-- file: [exact/path/to/pattern/file.tsx]
-  why: [Specific pattern to follow - component structure, hook usage, etc.]
-  pattern: [Brief description of what pattern to extract]
-  gotcha: [Known constraints or limitations to avoid]
+- file: [caminho/exato/para/arquivo/de/padrao.tsx]
+  why: [Padrão específico a ser seguido - estrutura de componente, uso de hook, etc.]
+  pattern: [Breve descrição do padrão a ser extraído]
+  gotcha: [Restrições ou limitações conhecidas a serem evitadas]
 
-- docfile: [PRPs/ai_docs/typescript_specific.md]
-  why: [Custom documentation for complex TypeScript/Next.js patterns]
-  section: [Specific section if document is large]
+- docfile: [PRPs/ai_docs/typescript_especifico.md]
+  why: [Documentação personalizada para padrões complexos de TypeScript/Next.js]
+  section: [Seção específica se o documento for grande]
 ```
 
-### Current Codebase tree (run `tree` in the root of the project) to get an overview of the codebase
+### Árvore da Base de Código Atual (rode `tree` na raiz do projeto) para obter uma visão geral da base de código
 
 ```bash
 
 ```
 
-### Desired Codebase tree with files to be added and responsibility of file
+### Árvore da Base de Código Desejada com arquivos a serem adicionados e responsabilidade do arquivo
 
 ```bash
 
 ```
 
-### Known Gotchas of our codebase & Library Quirks
+### Armadilhas Conhecidas da nossa base de código e Peculiaridades de Bibliotecas
 
 ```typescript
-// CRITICAL: [Library name] requires [specific setup]
-// Example: Next.js 15 App Router - Route handlers must export named functions
-// Example: 'use client' directive must be at top of file, affects entire component tree
-// Example: Server Components can't use browser APIs or event handlers
-// Example: We use TypeScript strict mode and require proper typing
+// CRÍTICO: [Nome da biblioteca] requer [configuração específica]
+// Exemplo: Next.js 15 App Router - Manipuladores de rota devem exportar funções nomeadas
+// Exemplo: a diretiva 'use client' deve estar no topo do arquivo e afeta toda a árvore de componentes
+// Exemplo: Componentes de Servidor não podem usar APIs de navegador ou manipuladores de eventos
+// Exemplo: Usamos o modo estrito do TypeScript e exigimos tipagem adequada
 ```
 
-## Implementation Blueprint
+## Plano de Implementação
 
-### Data models and structure
+### Modelos de dados e estrutura
 
-Create the core data models, we ensure type safety and consistency.
+Crie os modelos de dados principais, garantimos a segurança de tipos e a consistência.
 
 ```typescript
-Examples:
- - Zod schemas for validation
- - TypeScript interfaces/types
- - Database schema types
- - API response types
- - Component prop types
+Exemplos:
+ - Esquemas Zod para validação
+ - Interfaces/tipos TypeScript
+ - Tipos de esquema de banco de dados
+ - Tipos de resposta de API
+ - Tipos de props de componente
 
 ```
 
-### Implementation Tasks (ordered by dependencies)
+### Tarefas de Implementação (ordenadas por dependências)
 
 ```yaml
-Task 1: CREATE lib/types/{domain}.types.ts
-  - IMPLEMENT: TypeScript interfaces and types for domain models
-  - FOLLOW pattern: lib/types/existing.types.ts (interface structure, export patterns)
-  - NAMING: PascalCase for interfaces, camelCase for properties
-  - PLACEMENT: Type definitions in lib/types/
+Tarefa 1: CRIAR lib/types/{dominio}.types.ts
+  - IMPLEMENTAR: Interfaces e tipos TypeScript para modelos de domínio
+  - SEGUIR padrão: lib/types/existing.types.ts (estrutura de interface, padrões de exportação)
+  - NOMEAÇÃO: PascalCase para interfaces, camelCase para propriedades
+  - LOCALIZAÇÃO: Definições de tipo em lib/types/
 
-Task 2: CREATE components/{domain}/{ComponentName}.tsx
-  - IMPLEMENT: React component with proper TypeScript props interface
-  - FOLLOW pattern: components/existing/ExistingComponent.tsx (component structure, props typing)
-  - NAMING: PascalCase for components, camelCase for props, kebab-case for CSS classes
-  - DEPENDENCIES: Import types from Task 1
-  - PLACEMENT: Component layer in components/{domain}/
+Tarefa 2: CRIAR components/{dominio}/{ComponentName}.tsx
+  - IMPLEMENTAR: Componente React com interface de props TypeScript adequada
+  - SEGUIR padrão: components/existing/ExistingComponent.tsx (estrutura de componente, tipagem de props)
+  - NOMEAÇÃO: PascalCase para componentes, camelCase para props, kebab-case para classes CSS
+  - DEPENDÊNCIAS: Importar tipos da Tarefa 1
+  - LOCALIZAÇÃO: Camada de componente em components/{dominio}/
 
-Task 3: CREATE app/api/{resource}/route.ts
-  - IMPLEMENT: Next.js API route handlers (GET, POST, etc.)
-  - FOLLOW pattern: app/api/existing/route.ts (request/response handling, error patterns)
-  - NAMING: Named exports (GET, POST, PUT, DELETE), proper TypeScript typing
-  - DEPENDENCIES: Import types and components from previous tasks
-  - PLACEMENT: API routes in app/api/{resource}/
+Tarefa 3: CRIAR app/api/{recurso}/route.ts
+  - IMPLEMENTAR: Manipuladores de rota de API do Next.js (GET, POST, etc.)
+  - SEGUIR padrão: app/api/existing/route.ts (manipulação de requisição/resposta, padrões de erro)
+  - NOMEAÇÃO: Exportações nomeadas (GET, POST, PUT, DELETE), tipagem TypeScript adequada
+  - DEPENDÊNCIAS: Importar tipos e componentes das tarefas anteriores
+  - LOCALIZAÇÃO: Rotas de API em app/api/{recurso}/
 
-Task 4: CREATE app/{feature}/page.tsx
-  - IMPLEMENT: Next.js page component using domain components
-  - FOLLOW pattern: app/existing-page/page.tsx (page structure, metadata, error boundaries)
-  - NAMING: Default export, proper metadata export, TypeScript page props
-  - DEPENDENCIES: Import components from Task 2, types from Task 1
-  - PLACEMENT: Page routes in app/{feature}/
+Tarefa 4: CRIAR app/{feature}/page.tsx
+  - IMPLEMENTAR: Componente de página Next.js usando componentes de domínio
+  - SEGUIR padrão: app/existing-page/page.tsx (estrutura de página, metadados, limites de erro)
+  - NOMEAÇÃO: Exportação padrão, exportação de metadados adequada, props de página TypeScript
+  - DEPENDÊNCIAS: Importar componentes da Tarefa 2, tipos da Tarefa 1
+  - LOCALIZAÇÃO: Rotas de página em app/{feature}/
 
-Task 5: CREATE hooks/use{DomainAction}.ts
-  - IMPLEMENT: Custom React hooks for state management and API calls
-  - FOLLOW pattern: hooks/useExisting.ts (hook structure, TypeScript generics, error handling)
-  - NAMING: use{ActionName} with proper TypeScript return types
-  - DEPENDENCIES: Import types from Task 1, API endpoints from Task 3
-  - PLACEMENT: Custom hooks in hooks/
+Tarefa 5: CRIAR hooks/use{DomainAction}.ts
+  - IMPLEMENTAR: Hooks React personalizados para gerenciamento de estado e chamadas de API
+  - SEGUIR padrão: hooks/useExisting.ts (estrutura de hook, genéricos TypeScript, tratamento de erros)
+  - NOMEAÇÃO: use{ActionName} com tipos de retorno TypeScript adequados
+  - DEPENDÊNCIAS: Importar tipos da Tarefa 1, endpoints de API da Tarefa 3
+  - LOCALIZAÇÃO: Hooks personalizados em hooks/
 
-Task 6: CREATE __tests__/{component}.test.tsx
-  - IMPLEMENT: Jest/Testing Library tests for components and hooks
-  - FOLLOW pattern: __tests__/existing.test.tsx (test structure, mocking patterns)
-  - NAMING: describe blocks, test naming conventions, TypeScript test typing
-  - COVERAGE: All components and hooks with positive and negative test cases
-  - PLACEMENT: Tests alongside the code they test
+Tarefa 6: CRIAR __tests__/{component}.test.tsx
+  - IMPLEMENTAR: Testes Jest/Testing Library para componentes e hooks
+  - SEGUIR padrão: __tests__/existing.test.tsx (estrutura de teste, padrões de mock)
+  - NOMEAÇÃO: Blocos `describe`, convenções de nomenclatura de testes, tipagem de teste TypeScript
+  - COBERTURA: Todos os componentes e hooks com casos de teste positivos e negativos
+  - LOCALIZAÇÃO: Testes ao lado do código que eles testam
 ```
 
-### Implementation Patterns & Key Details
+### Padrões de Implementação e Detalhes Chave
 
 ```typescript
-// Show critical patterns and gotchas - keep concise, focus on non-obvious details
+// Mostre padrões críticos e armadilhas - seja conciso, foque em detalhes não óbvios
 
-// Example: Component pattern
+// Exemplo: Padrão de componente
 interface {Domain}Props {
-  // PATTERN: Strict TypeScript interfaces (follow lib/types/existing.types.ts)
+  // PADRÃO: Interfaces TypeScript estritas (siga lib/types/existing.types.ts)
   data: {Domain}Data;
   onAction?: (id: string) => void;
 }
 
 export function {Domain}Component({ data, onAction }: {Domain}Props) {
-  // PATTERN: Client/Server component patterns (check existing components)
-  // GOTCHA: 'use client' needed for event handlers, useState, useEffect
-  // CRITICAL: Server Components for data fetching, Client Components for interactivity
+  // PADRÃO: Padrões de componente Cliente/Servidor (verifique componentes existentes)
+  // ARMADILHA: 'use client' é necessário para manipuladores de eventos, useState, useEffect
+  // CRÍTICO: Componentes de Servidor para busca de dados, Componentes de Cliente para interatividade
 
   return (
-    // PATTERN: Consistent styling approach (see components/ui/)
+    // PADRÃO: Abordagem de estilização consistente (veja components/ui/)
     <div className="existing-class-pattern">
-      {/* Follow existing component composition patterns */}
+      {/* Siga os padrões de composição de componentes existentes */}
     </div>
   );
 }
 
-// Example: API route pattern
+// Exemplo: Padrão de rota de API
 export async function GET(request: Request): Promise<Response> {
-  // PATTERN: Request validation and error handling (see app/api/existing/route.ts)
-  // GOTCHA: [TypeScript-specific constraint or Next.js requirement]
-  // RETURN: Response object with proper TypeScript typing
+  // PADRÃO: Validação de requisição e tratamento de erros (veja app/api/existing/route.ts)
+  // ARMADILHA: [Restrição específica de TypeScript ou requisito do Next.js]
+  // RETORNO: Objeto de resposta com tipagem TypeScript adequada
 }
 
-// Example: Custom hook pattern
+// Exemplo: Padrão de hook personalizado
 export function use{Domain}Action(): {Domain}ActionResult {
-  // PATTERN: Hook structure with TypeScript generics (see hooks/useExisting.ts)
-  // GOTCHA: [React hook rules and TypeScript typing requirements]
+  // PADRÃO: Estrutura de hook com genéricos TypeScript (veja hooks/useExisting.ts)
+  // ARMADILHA: [Regras de hooks do React e requisitos de tipagem do TypeScript]
 }
 ```
 
-### Integration Points
+### Pontos de Integração
 
 ```yaml
-DATABASE:
-  - migration: "Add table 'feature_data' with proper indexes"
+BANCO DE DADOS:
+  - migration: "Adicionar tabela 'feature_data' com índices adequados"
   - client: "@/lib/database/client"
-  - pattern: "createClient() for client components, createServerClient() for server components"
+  - pattern: "createClient() para componentes de cliente, createServerClient() para componentes de servidor"
 
 CONFIG:
-  - add to: .env.local
-  - pattern: "NEXT_PUBLIC_* for client-side env vars"
+  - adicionar a: .env.local
+  - pattern: "NEXT_PUBLIC_* para variáveis de ambiente do lado do cliente"
   - pattern: "FEATURE_TIMEOUT = process.env.FEATURE_TIMEOUT || '30000'"
 
-ROUTES:
-  - file structure: app/feature-name/page.tsx
-  - api routes: app/api/feature-name/route.ts
-  - middleware: middleware.ts (root level)
+ROTAS:
+  - estrutura de arquivo: app/feature-name/page.tsx
+  - rotas de api: app/api/feature-name/route.ts
+  - middleware: middleware.ts (nível raiz)
 ```
 
-## Validation Loop
+## Loop de Validação
 
-### Level 1: Syntax & Style (Immediate Feedback)
+### Nível 1: Sintaxe e Estilo (Feedback Imediato)
 
 ```bash
-# Run after each file creation - fix before proceeding
-npm run lint                    # ESLint checks with TypeScript rules
-npx tsc --noEmit               # TypeScript type checking (no JS output)
-npm run format                 # Prettier formatting
+# Rode após a criação de cada arquivo - corrija antes de prosseguir
+npm run lint                    # Verificações do ESLint com regras TypeScript
+npx tsc --noEmit               # Verificação de tipos TypeScript (sem saída JS)
+npm run format                 # Formatação com Prettier
 
-# Project-wide validation
-npm run lint:fix               # Auto-fix linting issues
-npm run type-check             # Full TypeScript validation
+# Validação em todo o projeto
+npm run lint:fix               # Corrige automaticamente problemas de linting
+npm run type-check             # Validação completa do TypeScript
 
-# Expected: Zero errors. If errors exist, READ output and fix before proceeding.
+# Esperado: Zero erros. Se existirem erros, LEIA a saída e corrija antes de prosseguir.
 ```
 
-### Level 2: Unit Tests (Component Validation)
+### Nível 2: Testes Unitários (Validação de Componentes)
 
 ```bash
-# Test each component/hook as it's created
+# Teste cada componente/hook conforme ele é criado
 npm test -- __tests__/{domain}.test.tsx
 npm test -- __tests__/use{Hook}.test.ts
 
-# Full test suite for affected areas
+# Suíte de testes completa para as áreas afetadas
 npm test -- components/{domain}/
 npm test -- hooks/
 
-# Coverage validation (if available)
+# Validação de cobertura (se disponível)
 npm test -- --coverage --watchAll=false
 
-# Expected: All tests pass. If failing, debug root cause and fix implementation.
+# Esperado: Todos os testes passam. Se falhar, depure a causa raiz e corrija a implementação.
 ```
 
-### Level 3: Integration Testing (System Validation)
+### Nível 3: Teste de Integração (Validação do Sistema)
 
 ```bash
-# Development server validation
+# Validação do servidor de desenvolvimento
 npm run dev &
-sleep 5  # Allow Next.js startup time
+sleep 5  # Permite tempo de inicialização do Next.js
 
-# Page load validation
+# Validação de carregamento de página
 curl -I http://localhost:3000/{feature-page}
-# Expected: 200 OK response
+# Esperado: resposta 200 OK
 
-# API endpoint validation
+# Validação de endpoint de API
 curl -X POST http://localhost:3000/api/{resource} \
   -H "Content-Type: application/json" \
   -d '{"test": "data"}' \
-  | jq .  # Pretty print JSON response
+  | jq .  # Imprime a resposta JSON formatada
 
-# Production build validation
+# Validação de build de produção
 npm run build
-# Expected: Successful build with no TypeScript errors or warnings
+# Esperado: Build bem-sucedido sem erros ou avisos do TypeScript
 
-# Component rendering validation (if SSR/SSG)
-curl http://localhost:3000/{page} | grep -q "expected-content"
+# Validação de renderização de componente (se SSR/SSG)
+curl http://localhost:3000/{page} | grep -q "conteudo-esperado"
 
-# Expected: All integrations working, proper responses, no hydration errors
+# Esperado: Todas as integrações funcionando, respostas adequadas, sem erros de hidratação
 ```
 
-### Level 4: Creative & Domain-Specific Validation
+### Nível 4: Validação Criativa e Específica do Domínio
 
 ```bash
-# TypeScript/Next.js Specific Validation:
+# Validação Específica de TypeScript/Next.js:
 
-# Production build performance
-npm run build && npm run analyze  # Bundle analyzer if available
+# Desempenho do build de produção
+npm run build && npm run analyze  # Analisador de bundle, se disponível
 
-# Type safety validation
-npx tsc --noEmit --strict        # Strict TypeScript checking
+# Validação de segurança de tipo
+npx tsc --noEmit --strict        # Verificação estrita do TypeScript
 
-# Next.js specific checks
-npm run lint:next                # Next.js linting rules if available
+# Verificações específicas do Next.js
+npm run lint:next                # Regras de linting do Next.js, se disponíveis
 
-# MCP Server Validation Examples:
-# Playwright MCP (for E2E testing)
+# Exemplos de Validação do Servidor MCP:
+# Playwright MCP (para testes E2E)
 playwright-mcp --test-user-flows --browser chromium
 
-# Performance MCP (for Lighthouse audits)
+# Performance MCP (para auditorias Lighthouse)
 lighthouse-mcp --url http://localhost:3000 --audit performance
 
-# Accessibility MCP (for a11y testing)
+# Accessibility MCP (para testes de acessibilidade)
 axe-mcp --scan http://localhost:3000/{pages}
 
-# Custom TypeScript/React Validation
-# React Testing Library integration tests
-# Storybook visual regression tests (if available)
-# TypeScript strict mode compliance
+# Validação Personalizada de TypeScript/React
+# Testes de integração com React Testing Library
+# Testes de regressão visual com Storybook (se disponível)
+# Conformidade com o modo estrito do TypeScript
 
-# Expected: All creative validations pass, performance/accessibility standards met
+# Esperado: Todas as validações criativas passam, padrões de desempenho/acessibilidade atendidos
 ```
 
-## Final Validation Checklist
+## Checklist de Validação Final
 
-### Technical Validation
+### Validação Técnica
 
-- [ ] All 4 validation levels completed successfully
-- [ ] All tests pass: `npm test`
-- [ ] No linting errors: `npm run lint`
-- [ ] No type errors: `npx tsc --noEmit`
-- [ ] No formatting issues: `npm run format --check`
-- [ ] Production build succeeds: `npm run build`
+- [ ] Todos os 4 níveis de validação concluídos com sucesso
+- [ ] Todos os testes passam: `npm test`
+- [ ] Sem erros de linting: `npm run lint`
+- [ ] Sem erros de tipo: `npx tsc --noEmit`
+- [ ] Sem problemas de formatação: `npm run format --check`
+- [ ] O build de produção é bem-sucedido: `npm run build`
 
-### Feature Validation
+### Validação da Feature
 
-- [ ] All success criteria from "What" section met
-- [ ] Manual testing successful: [specific commands from Level 3]
-- [ ] Error cases handled gracefully with proper TypeScript error types
-- [ ] Integration points work as specified
-- [ ] User persona requirements satisfied (if applicable)
+- [ ] Todos os critérios de aceite da seção "O quê" foram atendidos
+- [ ] Teste manual bem-sucedido: [comandos específicos do Nível 3]
+- [ ] Casos de erro tratados graciosamente com tipos de erro TypeScript adequados
+- [ ] Pontos de integração funcionam conforme especificado
+- [ ] Requisitos da persona do usuário satisfeitos (se aplicável)
 
-### Code Quality Validation
+### Validação da Qualidade do Código
 
-- [ ] Follows existing TypeScript/React patterns and naming conventions
-- [ ] File placement matches desired codebase tree structure
-- [ ] Anti-patterns avoided (check against Anti-Patterns section)
-- [ ] Dependencies properly managed with correct TypeScript typings
-- [ ] Configuration changes properly integrated
+- [ ] Segue os padrões e convenções de nomenclatura de TypeScript/React existentes
+- [ ] A localização dos arquivos corresponde à estrutura de árvore da base de código desejada
+- [ ] Anti-padrões evitados (verifique na seção de Anti-Padrões)
+- [ ] Dependências gerenciadas corretamente com as tipagens TypeScript corretas
+- [ ] Alterações de configuração integradas corretamente
 
-### TypeScript/Next.js Specific
+### Específico de TypeScript/Next.js
 
-- [ ] Proper TypeScript interfaces and types defined
-- [ ] Server/Client component patterns followed correctly
-- [ ] 'use client' directives used appropriately
-- [ ] API routes follow Next.js App Router patterns
-- [ ] No hydration mismatches between server/client rendering
+- [ ] Interfaces e tipos TypeScript adequados definidos
+- [ ] Padrões de componente Servidor/Cliente seguidos corretamente
+- [ ] Diretivas 'use client' usadas apropriadamente
+- [ ] Rotas de API seguem os padrões do App Router do Next.js
+- [ ] Sem incompatibilidades de hidratação entre a renderização do servidor/cliente
 
-### Documentation & Deployment
+### Documentação e Implantação
 
-- [ ] Code is self-documenting with clear TypeScript types
-- [ ] Props interfaces properly documented
-- [ ] Environment variables documented if new ones added
+- [ ] O código é autodocumentado com tipos TypeScript claros
+- [ ] Interfaces de props devidamente documentadas
+- [ ] Variáveis de ambiente documentadas se novas forem adicionadas
 
 ---
 
-## Anti-Patterns to Avoid
+## Anti-Padrões a Evitar
 
-- ❌ Don't create new patterns when existing ones work
-- ❌ Don't skip validation because "it should work"
-- ❌ Don't ignore failing tests - fix them
-- ❌ Don't use 'use client' unnecessarily - embrace Server Components
-- ❌ Don't hardcode values that should be config
-- ❌ Don't catch all exceptions - be specific
+- ❌ Não crie novos padrões quando os existentes funcionam
+- ❌ Não pule a validação porque "deveria funcionar"
+- ❌ Não ignore testes que falham - corrija-os
+- ❌ Não use 'use client' desnecessariamente - adote os Componentes de Servidor
+- ❌ Não fixe valores que deveriam estar em configuração
+- ❌ Não capture todas as exceções - seja específico

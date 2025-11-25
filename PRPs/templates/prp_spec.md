@@ -1,61 +1,61 @@
-# Specification Template (prompt inspired by IndyDevDan)
+# Template de Especificação (prompt inspirado por IndyDevDan)
 
-> Ingest the information from this file, implement the Low-Level Tasks, and generate the code that will satisfy the High and Mid-Level Objectives.
+> Ingerir as informações deste arquivo, implementar as Tarefas de Baixo Nível e gerar o código que irá satisfazer os Objetivos de Alto e Médio Nível.
 
-## High-Level Objective
+## Objetivo de Alto Nível
 
-- [High level goal goes here - what do you want to build?]
+- [O objetivo de alto nível vai aqui - o que você quer construir?]
 
-## Mid-Level Objective
+## Objetivo de Médio Nível
 
-- [List of mid-level objectives - what are the steps to achieve the high-level objective?]
-- [Each objective should be concrete and measurable]
-- [But not too detailed - save details for implementation notes]
+- [Lista de objetivos de médio nível - quais são os passos para alcançar o objetivo de alto nível?]
+- [Cada objetivo deve ser concreto e mensurável]
+- [Mas não muito detalhado - guarde os detalhes para as notas de implementação]
 
-## Implementation Notes
+## Notas de Implementação
 
-- [Important technical details - what are the important technical details?]
-- [Dependencies and requirements - what are the dependencies and requirements?]
-- [Coding standards to follow - what are the coding standards to follow?]
-- [Other technical guidance - what are other technical guidance?]
+- [Detalhes técnicos importantes - quais são os detalhes técnicos importantes?]
+- [Dependências e requisitos - quais são as dependências e requisitos?]
+- [Padrões de codificação a seguir - quais são os padrões de codificação a seguir?]
+- [Outras orientações técnicas - quais são as outras orientações técnicas?]
 
-## Context
+## Contexto
 
-### Beginning context
+### Contexto Inicial
 
-- [List of files that exist at start - what files exist at start?]
+- [Lista de arquivos que existem no início - quais arquivos existem no início?]
 
-### Ending context
+### Contexto Final
 
-- [List of files that will exist at end - what files will exist at end?]
+- [Lista de arquivos que existirão no final - quais arquivos existirão no final?]
 
-## Low-Level Tasks
+## Tarefas de Baixo Nível
 
-> Ordered from start to finish
+> Ordenadas do início ao fim
 
-1. [First task - what is the first task?]
-
-```
-What prompt would you run to complete this task?
-What file do you want to CREATE or UPDATE?
-What function do you want to CREATE or UPDATE?
-What are details you want to add to drive the code changes?
-```
-
-2. [Second task - what is the second task?]
+1. [Primeira tarefa - qual é a primeira tarefa?]
 
 ```
-What prompt would you run to complete this task?
-What file do you want to CREATE or UPDATE?
-What function do you want to CREATE or UPDATE?
-What are details you want to add to drive the code changes?
+Qual prompt você executaria para completar esta tarefa?
+Qual arquivo você quer CRIAR ou ATUALIZAR?
+Qual função você quer CRIAR ou ATUALIZAR?
+Quais detalhes você quer adicionar para guiar as mudanças no código?
 ```
 
-3. [Third task - what is the third task?]
+2. [Segunda tarefa - qual é a segunda tarefa?]
 
 ```
-What prompt would you run to complete this task?
-What file do you want to CREATE or UPDATE?
-What function do you want to CREATE or UPDATE?
-What are details you want to add to drive the code changes?
+Qual prompt você executaria para completar esta tarefa?
+Qual arquivo você quer CRIAR ou ATUALIZAR?
+Qual função você quer CRIAR ou ATUALIZAR?
+Quais detalhes você quer adicionar para guiar as mudanças no código?
+```
+
+3. [Terceira tarefa - qual é a terceira tarefa?]
+
+```
+Qual prompt você executaria para completar esta tarefa?
+Qual arquivo você quer CRIAR ou ATUALIZAR?
+Qual função você quer CRIAR ou ATUALIZAR?
+Quais detalhes você quer adicionar para guiar as mudanças no código?
 ```
