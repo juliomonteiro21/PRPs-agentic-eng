@@ -1,317 +1,317 @@
-# PRP (Product Requirement prompts)
+# PRP (Prompts de Requisito de Produto)
 
-- A collection of prompts i use in my every day work
+- Uma coleção de prompts que uso no meu trabalho diário
 
-## Video Walkthrough
+## Passo a passo em Vídeo
 
 👉 https://www.youtube.com/watch?v=KVOZ9s1S9Gk&lc=UgzfwxvFjo6pKEyPo1R4AaABAg
 
-### ☕ Support This Work
+### ☕ Apoie Este Trabalho
 
-**Found value in these resources?**
+**Encontrou valor nestes recursos?**
 
-👉 **Buy me a coffee:** https://coff.ee/wirasm
+👉 **Pague-me um café:** https://coff.ee/wirasm
 
-I spent a considerable amount of time creating these resources and prompts. If you find value in this project, please consider buying me a coffee to support my work.
+Dediquei um tempo considerável para criar estes recursos e prompts. Se você encontrar valor neste projeto, por favor, considere me pagar um café para apoiar meu trabalho.
 
-That will help me maintain and improve the resources available for free
+Isso me ajudará a manter e melhorar os recursos disponíveis gratuitamente
 
 ---
 
-### 🎯 Transform Your Team with AI Engineering Workshops
+### 🎯 Transforme Sua Equipe com Workshops de Engenharia de IA
 
-**Ready to move beyond toy demos to production-ready AI systems?**
+**Pronto para ir além de demos de brinquedo para sistemas de IA prontos para produção?**
 
-👉 **Book a workshop:** https://www.rasmuswiding.com/
+👉 **Agende um workshop:** https://www.rasmuswiding.com/
 
-✅ **What you'll get:**
+✅ **O que você receberá:**
 
-- Put your team on a path to become AI power users
-- Learn the exact PRP methodology used by top engineering teams
-- Hands-on training with Claude Code, PRPs, and real codebases
-- From beginner to advanced AI engineering workshops for teams and individuals
+- Coloque sua equipe no caminho para se tornarem usuários avançados de IA
+- Aprenda a metodologia PRP exata usada pelas principais equipes de engenharia
+- Treinamento prático com Claude Code, PRPs e bases de código reais
+- De workshops de engenharia de IA para iniciantes a avançados para equipes e indivíduos
 
-💡 **Perfect for:** Engineering teams, Product teams, and developers who want AI that actually works in production
+💡 **Perfeito para:** Equipes de engenharia, equipes de produto e desenvolvedores que desejam uma IA que realmente funcione em produção
 
-Let's talk!
-Contact me directly at rasmus@widinglabs.com
+Vamos conversar!
+Contate-me diretamente em rasmus@widinglabs.com
 
-# AI Engineering Resources for Claude Code
+# Recursos de Engenharia de IA para Claude Code
 
-A comprehensive library of assets and context engineering for Agentic Engineering, optimized for Claude Code. This repository provides the Product Requirement Prompt (PRP) methodology, pre-configured commands, and extensive documentation to enable AI-assisted development that delivers production-ready code on the first pass.
+Uma biblioteca abrangente de ativos e engenharia de contexto para Engenharia Agnóstica, otimizada para Claude Code. Este repositório fornece a metodologia de Prompt de Requisito de Produto (PRP), comandos pré-configurados e extensa documentação para permitir o desenvolvimento assistido por IA que entrega código pronto para produção na primeira passagem.
 
-## What is PRP?
+## O que é PRP?
 
-Product Requirement Prompt (PRP)
+Prompt de Requisito de Produto (PRP)
 
-## In short
+## Em resumo
 
-A PRP is PRD + curated codebase intelligence + agent/runbook—the minimum viable packet an AI needs to plausibly ship production-ready code on the first pass.
+Um PRP é um PRD + inteligência de código-fonte curada + agente/runbook — o pacote mínimo viável que uma IA precisa para, de forma plausível, entregar código pronto para produção na primeira passagem.
 
-Product Requirement Prompt (PRP) is a structured prompt methodology first established in summer 2024 with context engineering at heart. A PRP supplies an AI coding agent with everything it needs to deliver a vertical slice of working software—no more, no less.
+O Prompt de Requisito de Produto (PRP) é uma metodologia de prompt estruturada estabelecida pela primeira vez no verão de 2024 com a engenharia de contexto em seu cerne. Um PRP fornece a um agente de codificação de IA tudo o que ele precisa para entregar uma fatia vertical de software funcional — nem mais, nem menos.
 
-### How PRP Differs from Traditional PRD
+### Como o PRP se Difere do PRD Tradicional
 
-A traditional PRD clarifies what the product must do and why customers need it, but deliberately avoids how it will be built.
+Um PRD tradicional esclarece o que o produto deve fazer e por que os clientes precisam dele, mas evita deliberadamente como ele será construído.
 
-A PRP keeps the goal and justification sections of a PRD yet adds three AI-critical layers:
+Um PRP mantém as seções de objetivo e justificativa de um PRD, mas adiciona três camadas críticas para a IA:
 
-### Context
+### Contexto
 
-Precise file paths and content, library versions and library context, code snippets examples. LLMs generate higher-quality code when given direct, in-prompt references instead of broad descriptions. Usage of a ai_docs/ directory to pipe in library and other docs.
+Caminhos e conteúdos de arquivos precisos, versões de bibliotecas e contexto de bibliotecas, exemplos de trechos de código. LLMs geram código de maior qualidade quando recebem referências diretas no prompt em vez de descrições amplas. Uso de um diretório `ai_docs/` para injetar documentação de bibliotecas e outros documentos.
 
-## Getting Started
+## Começando
 
-### Option 1: Copy Resources to Your Existing Project
+### Opção 1: Copiar Recursos para o Seu Projeto Existente
 
-1. **Copy the Claude commands** to your project:
+1.  **Copie os comandos do Claude** para o seu projeto:
 
-   ```bash
-   # From your project root
-   cp -r /path/to/PRPs-agentic-eng/.claude/commands .claude/
-   ```
+    ```bash
+    # Da raiz do seu projeto
+    cp -r /path/to/PRPs-agentic-eng/.claude/commands .claude/
+    ```
 
-2. **Copy the PRP templates and runner**:
+2.  **Copie os templates e o executor do PRP**:
 
-   ```bash
-   cp -r /path/to/PRPs-agentic-eng/PRPs/templates PRPs/
-   cp -r /path/to/PRPs-agentic-eng/PRPs/scripts PRPs/
-   cp /path/to/PRPs-agentic-eng/PRPs/README.md PRPs/
-   ```
+    ```bash
+    cp -r /path/to/PRPs-agentic-eng/PRPs/templates PRPs/
+    cp -r /path/to/PRPs-agentic-eng/PRPs/scripts PRPs/
+    cp /path/to/PRPs-agentic-eng/PRPs/README.md PRPs/
+    ```
 
-3. **Copy AI documentation** (optional but recommended):
-   ```bash
-   cp -r /path/to/PRPs-agentic-eng/PRPs/ai_docs PRPs/
-   ```
+3.  **Copie a documentação da IA** (opcional, mas recomendado):
+    ```bash
+    cp -r /path/to/PRPs-agentic-eng/PRPs/ai_docs PRPs/
+    ```
 
-### Option 2: Clone and Start a New Project
+### Opção 2: Clonar e Iniciar um Novo Projeto
 
-1. **Clone this repository**:
+1.  **Clone este repositório**:
 
-   ```bash
-   git clone https://github.com/Wirasm/PRPs-agentic-eng.git
-   cd PRPs-agentic-eng
-   ```
+    ```bash
+    git clone https://github.com/Wirasm/PRPs-agentic-eng.git
+    cd PRPs-agentic-eng
+    ```
 
-2. **Create your project structure**:
+2.  **Crie a estrutura do seu projeto**:
 
-   ```bash
-   # Example for a Python project
-   mkdir -p src/tests
-   touch src/__init__.py
-   touch pyproject.toml
-   touch CLAUDE.md
-   ```
+    ```bash
+    # Exemplo para um projeto Python
+    mkdir -p src/tests
+    touch src/__init__.py
+    touch pyproject.toml
+    touch CLAUDE.md
+    ```
 
-3. **Initialize with UV** (for Python projects):
-   ```bash
-   uv venv
-   uv sync
-   ```
+3.  **Inicialize com UV** (para projetos Python):
+    ```bash
+    uv venv
+    uv sync
+    ```
 
-## Using Claude Commands
+## Usando Comandos do Claude
 
-The `.claude/commands/` directory contains 12 pre-configured commands that appear as slash commands in Claude Code.
+O diretório `.claude/commands/` contém 12 comandos pré-configurados que aparecem como comandos de barra no Claude Code.
 
-### Available Commands
+### Comandos Disponíveis
 
-1. **PRP Creation & Execution**:
-   - `/create-base-prp` - Generate comprehensive PRPs with research
-   - `/execute-base-prp` - Execute PRPs against codebase
-   - `/planning-create` - Create planning documents with diagrams
-   - `/spec-create-adv` - Advanced specification creation
-   - `/spec-execute` - Execute specifications
+1.  **Criação e Execução de PRP**:
+    *   `/create-base-prp` - Gera PRPs abrangentes com pesquisa
+    *   `/execute-base-prp` - Executa PRPs na base de código
+    *   `/planning-create` - Cria documentos de planejamento com diagramas
+    *   `/spec-create-adv` - Criação avançada de especificações
+    *   `/spec-execute` - Executa especificações
 
-2. **Code Review & Refactoring**:
-   - `/review-general` - General code review
-   - `/review-staged-unstaged` - Review git changes
-   - `/refactor-simple` - Simple refactoring tasks
+2.  **Revisão e Refatoração de Código**:
+    *   `/review-general` - Revisão geral de código
+    *   `/review-staged-unstaged` - Revisa alterações do git
+    *   `/refactor-simple` - Tarefas simples de refatoração
 
-3. **Git & GitHub**:
-   - `/create-pr` - Create pull requests
+3.  **Git & GitHub**:
+    *   `/create-pr` - Cria pull requests
 
-4. **Utilities**:
-   - `/prime-core` - Prime Claude with project context
-   - `/onboarding` - Onboarding process for new team members
-   - `/debug` - Debugging workflow
+4.  **Utilitários**:
+    *   `/prime-core` - Prepara o Claude com o contexto do projeto
+    *   `/onboarding` - Processo de integração para novos membros da equipe
+    *   `/debug` - Fluxo de trabalho de depuração
 
-### How to Use Commands
+### Como Usar Comandos
 
-1. **In Claude Code**, type `/` to see available commands
-2. **Select a command** and provide arguments when prompted
-3. **Example usage**:
-   ```
-   /create-base-prp user authentication system with OAuth2
-   ```
+1.  **No Claude Code**, digite `/` para ver os comandos disponíveis
+2.  **Selecione um comando** e forneça os argumentos quando solicitado
+3.  **Exemplo de uso**:
+    ```
+    /create-base-prp sistema de autenticação de usuário com OAuth2
+    ```
 
-## Using PRPs
+## Usando PRPs
 
-### Creating a PRP
+### Criando um PRP
 
-1. **Use the template** as a starting point:
+1.  **Use o template** como ponto de partida:
 
-   ```bash
-   cp PRPs/templates/prp_base.md PRPs/my-feature.md
-   ```
+    ```bash
+    cp PRPs/templates/prp_base.md PRPs/my-feature.md
+    ```
 
-2. **Fill in the sections**:
-   - Goal: What needs to be built
-   - Why: Business value and user impact
-   - Context: Documentation, code examples, gotchas
-   - Implementation Blueprint: Tasks and pseudocode
-   - Validation Loop: Executable tests
+2.  **Preencha as seções**:
+    *   Objetivo: O que precisa ser construído
+    *   Por quê: Valor de negócio e impacto para o usuário
+    *   Contexto: Documentação, exemplos de código, armadilhas
+    *   Plano de Implementação: Tarefas e pseudocódigo
+    *   Loop de Validação: Testes executáveis
 
-3. **Or use Claude to generate one**:
-   ```
-   /create-base-prp implement user authentication with JWT tokens
-   ```
+3.  **Ou use o Claude para gerar um**:
+    ```
+    /create-base-prp implementar autenticação de usuário com tokens JWT
+    ```
 
-### Executing a PRP
+### Executando um PRP
 
-1. **Using the runner script**:
+1.  **Usando o script executor**:
 
-   ```bash
-   # Interactive mode (recommended for development)
-   uv run PRPs/scripts/prp_runner.py --prp my-feature --interactive
+    ```bash
+    # Modo interativo (recomendado para desenvolvimento)
+    uv run PRPs/scripts/prp_runner.py --prp my-feature --interactive
 
-   # Headless mode (for CI/CD)
-   uv run PRPs/scripts/prp_runner.py --prp my-feature --output-format json
+    # Modo headless (para CI/CD)
+    uv run PRPs/scripts/prp_runner.py --prp my-feature --output-format json
 
-   # Streaming JSON (for real-time monitoring)
-   uv run PRPs/scripts/prp_runner.py --prp my-feature --output-format stream-json
-   ```
+    # JSON em streaming (para monitoramento em tempo real)
+    uv run PRPs/scripts/prp_runner.py --prp my-feature --output-format stream-json
+    ```
 
-2. **Using Claude commands**:
-   ```
-   /execute-base-prp PRPs/my-feature.md
-   ```
+2.  **Usando comandos do Claude**:
+    ```
+    /execute-base-prp PRPs/my-feature.md
+    ```
 
-### PRP Best Practices
+### Melhores Práticas de PRP
 
-1. **Context is King**: Include ALL necessary documentation, examples, and caveats
-2. **Validation Loops**: Provide executable tests/lints the AI can run and fix
-3. **Information Dense**: Use keywords and patterns from the codebase
-4. **Progressive Success**: Start simple, validate, then enhance
+1.  **Contexto é Rei**: Inclua TODA a documentação, exemplos e ressalvas necessárias
+2.  **Loops de Validação**: Forneça testes/lints executáveis que a IA possa rodar e corrigir
+3.  **Denso em Informação**: Use palavras-chave e padrões da base de código
+4.  **Sucesso Progressivo**: Comece simples, valide e depois aprimore
 
-### Example PRP Structure
+### Exemplo de Estrutura de PRP
 
 ```markdown
-## Goal
+## Objetivo
 
-Implement user authentication with JWT tokens
+Implementar autenticação de usuário com tokens JWT
 
-## Why
+## Por quê
 
-- Enable secure user sessions
-- Support API authentication
-- Replace basic auth with industry standard
+- Habilitar sessões de usuário seguras
+- Suportar autenticação de API
+- Substituir a autenticação básica pelo padrão da indústria
 
-## What
+## O quê
 
-JWT-based authentication system with login, logout, and token refresh
+Sistema de autenticação baseado em JWT com login, logout e atualização de token
 
-### Success Criteria
+### Critérios de Aceite
 
-- [ ] Users can login with email/password
-- [ ] JWT tokens expire after 24 hours
-- [ ] Refresh tokens work correctly
-- [ ] All endpoints properly secured
+- [ ] Usuários podem fazer login com e-mail/senha
+- [ ] Tokens JWT expiram após 24 horas
+- [ ] Tokens de atualização funcionam corretamente
+- [ ] Todos os endpoints devidamente protegidos
 
-## All Needed Context
+## Todo o Contexto Necessário
 
-### Documentation & References
+### Documentação e Referências
 
 - url: https://jwt.io/introduction/
-  why: JWT structure and best practices
+  why: Estrutura e melhores práticas de JWT
 
 - file: src/auth/basic_auth.py
-  why: Current auth pattern to replace
+  why: Padrão de autenticação atual a ser substituído
 
 - doc: https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
-  section: OAuth2 with Password and JWT
+  section: OAuth2 com Senha e JWT
 
-### Known Gotchas
+### Armadilhas Conhecidas
 
-# CRITICAL: Use RS256 algorithm for production
+# CRÍTICO: Use o algoritmo RS256 para produção
 
-# CRITICAL: Store refresh tokens in httpOnly cookies
+# CRÍTICO: Armazene os tokens de atualização em cookies httpOnly
 
-# CRITICAL: Implement token blacklist for logout
+# CRÍTICO: Implemente uma blacklist de tokens para logout
 
-## Implementation Blueprint
+## Plano de Implementação
 
-[... detailed implementation plan ...]
+[... plano de implementação detalhado ...]
 
-## Validation Loop
+## Loop de Validação
 
-### Level 1: Syntax & Style
+### Nível 1: Sintaxe e Estilo
 
 ruff check src/ --fix
 mypy src/
 
-### Level 2: Unit Tests
+### Nível 2: Testes Unitários
 
 uv run pytest tests/test_auth.py -v
 
-### Level 3: Integration Test
+### Nível 3: Teste de Integração
 
 curl -X POST http://localhost:8000/auth/login \
  -H "Content-Type: application/json" \
  -d '{"email": "test@example.com", "password": "testpass"}'
 ```
 
-## Project Structure Recommendations
+## Recomendações de Estrutura do Projeto
 
 ```
-your-project/
+seu-projeto/
 |-- .claude/
-|   |-- commands/          # Claude Code commands
-|   `-- settings.json      # Tool permissions
+|   |-- commands/          # Comandos do Claude Code
+|   `-- settings.json      # Permissões da ferramenta
 |-- PRPs/
-|   |-- templates/         # PRP templates
-|   |-- scrips/           # PRP runner
-|   |-- ai_docs/          # Library documentation
-|   |-- completed/        # Finished PRPs
-|   `-- *.md              # Active PRPs
-|-- CLAUDE.md             # Project-specific guidelines
-|-- src/                  # Your source code
-`-- tests/                # Your tests
+|   |-- templates/         # Templates de PRP
+|   |-- scrips/           # Executor de PRP
+|   |-- ai_docs/          # Documentação da biblioteca
+|   |-- completed/        # PRPs concluídos
+|   `-- *.md              # PRPs ativos
+|-- CLAUDE.md             # Diretrizes específicas do projeto
+|-- src/                  # Seu código-fonte
+`-- tests/                # Seus testes
 ```
 
-## Setting Up CLAUDE.md
+## Configurando o CLAUDE.md
 
-Create a `CLAUDE.md` file in your project root with:
+Crie um arquivo `CLAUDE.md` na raiz do seu projeto com:
 
-1. **Core Principles**: KISS, YAGNI, etc.
-2. **Code Structure**: File size limits, function length
-3. **Architecture**: How your project is organized
-4. **Testing**: Test patterns and requirements
-5. **Style Conventions**: Language-specific guidelines
-6. **Development Commands**: How to run tests, lint, etc.
+1.  **Princípios Fundamentais**: KISS, YAGNI, etc.
+2.  **Estrutura do Código**: Limites de tamanho de arquivo, comprimento da função
+3.  **Arquitetura**: Como seu projeto está organizado
+4.  **Testes**: Padrões e requisitos de teste
+5.  **Convenções de Estilo**: Diretrizes específicas da linguagem
+6.  **Comandos de Desenvolvimento**: Como rodar testes, lint, etc.
 
-See the example CLAUDE.md in this repository for a comprehensive template.
+Veja o exemplo de CLAUDE.md neste repositório para um template abrangente.
 
-## Advanced Usage
+## Uso Avançado
 
-### Running Multiple Claude Sessions
+### Executando Múltiplas Sessões do Claude
 
-Use Git worktrees for parallel development:
+Use Git worktrees para desenvolvimento paralelo:
 
 ```bash
 git worktree add -b feature-auth ../project-auth
 git worktree add -b feature-api ../project-api
 
-# Run Claude in each worktree
+# Execute o Claude em cada worktree
 cd ../project-auth && claude
 cd ../project-api && claude
 ```
 
-### CI/CD Integration
+### Integração CI/CD
 
-Use the PRP runner in headless mode:
+Use o executor de PRP no modo headless:
 
 ```yaml
-# GitHub Actions example
+# Exemplo de GitHub Actions
 - name: Execute PRP
   run: |
     uv run PRPs/scripts/prp_runner.py \
@@ -319,52 +319,52 @@ Use the PRP runner in headless mode:
       --output-format json > result.json
 ```
 
-### Custom Commands
+### Comandos Personalizados
 
-Create your own commands in `.claude/commands/`:
+Crie seus próprios comandos em `.claude/commands/`:
 
 ```markdown
 # .claude/commands/my-command.md
 
-# My Custom Command
+# Meu Comando Personalizado
 
-Do something specific to my project.
+Faça algo específico para o meu projeto.
 
-## Arguments: $ARGUMENTS
+## Argumentos: $ARGUMENTS
 
-[Your command implementation]
+[Sua implementação de comando]
 ```
 
-## Resources Included
+## Recursos Incluídos
 
-### Documentation (PRPs/ai_docs/)
+### Documentação (PRPs/ai_docs/)
 
-- `cc_base.md` - Core Claude Code documentation
-- `cc_actions_sdk.md` - GitHub Actions and SDK integration
-- `cc_best_practices.md` - Best practices guide
-- `cc_settings.md` - Configuration and security
-- `cc_tutorials.md` - Step-by-step tutorials
+- `cc_base.md` - Documentação principal do Claude Code
+- `cc_actions_sdk.md` - Integração com GitHub Actions e SDK
+- `cc_best_practices.md` - Guia de melhores práticas
+- `cc_settings.md` - Configuração e segurança
+- `cc_tutorials.md` - Tutoriais passo a passo
 
 ### Templates (PRPs/templates/)
 
-- `prp_base.md` - Comprehensive PRP template with validation
-- `prp_spec.md` - Specification template
-- `prp_planning_base.md` - Planning template with diagrams
+- `prp_base.md` - Template de PRP abrangente com validação
+- `prp_spec.md` - Template de especificação
+- `prp_planning_base.md` - Template de planejamento com diagramas
 
-### Example PRP
+### Exemplo de PRP
 
-- `example-from-workshop-mcp-crawl4ai-refactor-1.md` - Real-world refactoring example
+- `example-from-workshop-mcp-crawl4ai-refactor-1.md` - Exemplo de refatoração do mundo real
 
-## License
+## Licença
 
-MIT License
+Licença MIT
 
-## Support
+## Suporte
 
-I spent a considerable amount of time creating these resources and prompts. If you find value in this project, please consider buying me a coffee to support my work.
+Dediquei um tempo considerável para criar estes recursos e prompts. Se você encontrar valor neste projeto, por favor, considere me pagar um café para apoiar meu trabalho.
 
-👉 **Buy me a coffee:** https://coff.ee/wirasm
+👉 **Pague-me um café:** https://coff.ee/wirasm
 
 ---
 
-Remember: The goal is one-pass implementation success through comprehensive context. Happy coding with Claude Code!
+Lembre-se: O objetivo é o sucesso da implementação em uma única passagem através de um contexto abrangente. Feliz codificação com o Claude Code!

@@ -1,363 +1,363 @@
-name: "React POC Template v1 - Rapid Prototype Development"
+name: "Template de POC React v1 - Desenvolvimento Rápido de Protótipos"
 description: |
-Optimized for creating React-based POCs and prototypes from scratch.
-Focuses on concept validation over production quality.
-Designed for parallel POC creation (10+ concurrent).
-Frontend-only with mocked data.
-"Working over excellent" approach for rapid iteration.
+Otimizado para criar POCs e protótipos baseados em React do zero.
+Foca na validação de conceitos em vez de qualidade de produção.
+Projetado para criação paralela de POCs (10+ concorrentes).
+Apenas frontend com dados mockados.
+Abordagem "funcionando em vez de excelente" para iteração rápida.
 
 ---
 
-## Goal
+## Objetivo
 
-**POC Goal**: [Specific concept to validate - e.g., "Interactive dashboard for data visualization"]
+**Objetivo da POC**: [Conceito específico a ser validado - ex: "Dashboard interativo para visualização de dados"]
 
-**Deliverable**: [Concrete React artifact - component, page, user flow, integration demo]
+**Entregável**: [Artefato concreto em React - componente, página, fluxo de usuário, demo de integração]
 
-**Success Definition**: [How you'll know the concept is validated - e.g., "Stakeholders can navigate core workflow with realistic data"]
+**Definição de Sucesso**: [Como você saberá que o conceito foi validado - ex: "As partes interessadas podem navegar no fluxo de trabalho principal com dados realistas"]
 
-## POC Scope & Constraints
+## Escopo e Restrições da POC
 
-**Fidelity Level**: [Demo/MVP]
+**Nível de Fidelidade**: [Demo/MVP]
 
-- **Demo**: Polished UI for stakeholder presentations
-- **MVP**: Near-production quality for user testing
+- **Demo**: UI polida para apresentações a stakeholders
+- **MVP**: Qualidade próxima à de produção para testes com usuários
 
-**Must Have**: [Core functionality that proves the concept]
+**Obrigatório**: [Funcionalidade principal que prova o conceito]
 
-- [ ] [Primary user interaction works]
-- [ ] [Key data displays correctly with mock data]
-- [ ] [Critical user flow is navigable]
+- [ ] [A interação primária do usuário funciona]
+- [ ] [Os dados chave são exibidos corretamente com dados mockados]
+- [ ] [O fluxo de usuário crítico é navegável]
 
-**Nice to Have**: [Features that enhance but aren't critical]
+**Desejável**: [Features que aprimoram, mas não são críticas]
 
-- [ ] [Secondary interactions]
-- [ ] [Enhanced visual polish]
-- [ ] [Additional user personas/flows]
+- [ ] [Interações secundárias]
+- [ ] [Polimento visual aprimorado]
+- [ ] [Personas/fluxos de usuário adicionais]
 
-**Won't Have**: [Explicitly excluded to maintain focus]
+**Não Terá**: [Excluído explicitamente para manter o foco]
 
-- [ ] [Real API integration]
-- [ ] [Complex error handling]
-- [ ] [Performance optimization]
-- [ ] [Comprehensive testing]
+- [ ] [Integração com API real]
+- [ ] [Tratamento de erros complexo]
+- [ ] [Otimização de desempenho]
+- [ ] [Testes abrangentes]
 
-## Why
+## Por quê
 
-**Concept Validation Need**: [What hypothesis are you testing?]
+**Necessidade de Validação de Conceito**: [Qual hipótese você está testando?]
 
-**User Experience Question**: [What UX assumption needs validation?]
+**Questão de Experiência do Usuário**: [Qual suposição de UX precisa de validação?]
 
-**Technical Feasibility**: [What technical approach needs proving?]
+**Viabilidade Técnica**: [Qual abordagem técnica precisa ser provada?]
 
-**Business Value**: [How does this POC drive decision making?]
+**Valor de Negócio**: [Como esta POC impulsiona a tomada de decisão?]
 
-## What
+## O quê
 
-**Primary User Journey**: [Step-by-step core flow to demonstrate]
+**Jornada Primária do Usuário**: [Fluxo principal passo a passo a ser demonstrado]
 
-1. [User action/page load]
-2. [User interaction with data/UI]
-3. [System response/navigation]
-4. [Outcome/completion state]
+1. [Ação do usuário/carregamento da página]
+2. [Interação do usuário com dados/UI]
+3. [Resposta do sistema/navegação]
+4. [Resultado/estado de conclusão]
 
-**Key Interactions**: [Critical user interactions that validate concept]
+**Interações Chave**: [Interações críticas do usuário que validam o conceito]
 
-- [Interaction type]: [Expected behavior with mock data]
-- [UI element]: [User feedback/system response]
+- [Tipo de interação]: [Comportamento esperado com dados mockados]
+- [Elemento de UI]: [Feedback do usuário/resposta do sistema]
 
-**Visual Requirements**: [UI/UX needs for effective concept validation]
+**Requisitos Visuais**: [Necessidades de UI/UX para validação eficaz do conceito]
 
-- [Layout/component requirements]
-- [Data visualization needs]
-- [Interactive element specifications]
+- [Requisitos de layout/componente]
+- [Necessidades de visualização de dados]
+- [Especificações de elementos interativos]
 
-### Success Criteria
+### Critérios de Aceite
 
-- [ ] **Core Flow Complete**: Primary user journey works end-to-end with mock data
-- [ ] **Key Interactions Functional**: Critical interactions demonstrate concept clearly
-- [ ] **Stakeholder Ready**: POC can be demonstrated to decision makers
-- [ ] **Concept Validation**: Hypothesis can be tested with realistic user interactions
-- [ ] **Documentation Complete**: Assumptions, limitations, and next steps documented
+- [ ] **Fluxo Principal Completo**: A jornada primária do usuário funciona de ponta a ponta com dados mockados
+- [ ] **Interações Chave Funcionais**: As interações críticas demonstram o conceito claramente
+- [ ] **Pronto para Stakeholders**: A POC pode ser demonstrada para os tomadores de decisão
+- [ ] **Validação de Conceito**: A hipótese pode ser testada com interações de usuário realistas
+- [ ] **Documentação Completa**: Suposições, limitações e próximos passos documentados
 
-## All Needed Context (POC-Optimized)
+## Todo o Contexto Necessário (Otimizado para POC)
 
-### Context Completeness Check
+### Verificação de Completude do Contexto
 
-_For POC development: "Does this context enable building a working prototype that validates the core concept?"_
+_Para desenvolvimento de POC: "Este contexto permite construir um protótipo funcional que valida o conceito principal?"_
 
-### React Technology Stack
+### Stack de Tecnologia React
 
 ```yaml
-# Current Tech Stack Requirements
+# Requisitos da Stack de Tecnologia Atual
 framework: [React 19/Next.js 15/Vite]
 styling: [Tailwind CSS/CSS Modules/styled-components]
-components: [shadcn/ui/Material-UI/custom components]
-typescript: [Strict mode/Basic types/Zod validation]
+components: [shadcn/ui/Material-UI/componentes customizados]
+typescript: [Modo estrito/Tipos básicos/Validação Zod]
 testing: [React Testing Library/Vitest/Jest]
 
-# POC-Specific Choices
-mock_data: [MSW/Static JSON/faker.js]
-data_pattern: [REST API simulation/GraphQL mocks/Static objects]
-state_management: [useState/useReducer/Zustand (if complex)]
-routing: [React Router/Next.js router/hash routing]
+# Escolhas Específicas da POC
+mock_data: [MSW/JSON estático/faker.js]
+data_pattern: [Simulação de API REST/Mocks GraphQL/Objetos estáticos]
+state_management: [useState/useReducer/Zustand (se complexo)]
+routing: [React Router/Roteador Next.js/roteamento hash]
 ```
 
-### Mock Data Strategy
+### Estratégia de Dados Mockados
 
 ```yaml
-# Primary Mock Approach
-strategy: [MSW with faker.js/Static JSON files/Hardcoded objects]
-complexity: [Simple objects/Relational data/Complex nested structures]
+# Abordagem Principal de Mock
+strategy: [MSW com faker.js/Arquivos JSON estáticos/Objetos fixos no código]
+complexity: [Objetos simples/Dados relacionais/Estruturas aninhadas complexas]
 volume:
-  [Small dataset for demos/Medium for realistic testing/Large for performance]
+  [Pequeno conjunto de dados para demos/Médio para testes realistas/Grande para desempenho]
 
-# Data Requirements
-entities: [List key data models - User, Product, Order, etc.]
-relationships: [How entities connect - one-to-many, many-to-many]
+# Requisitos de Dados
+entities: [Listar modelos de dados chave - Usuário, Produto, Pedido, etc.]
+relationships: [Como as entidades se conectam - um-para-muitos, muitos-para-muitos]
 realistic_data:
-  [Use faker.js/Real-looking placeholder content/Domain-specific examples]
+  [Usar faker.js/Conteúdo de placeholder com aparência real/Exemplos específicos do domínio]
 ```
 
-### Similar Examples & Patterns (If Available)
+### Exemplos e Padrões Similares (Se Disponível)
 
 ```yaml
-# MUST READ - Include these in your context window
-- file: [path/to/similar/component.tsx]
-  why: [Component structure pattern to follow]
-  adapt: [What to modify for POC scope]
-  critical: [Key patterns that prevent common React errors]
+# LEITURA OBRIGATÓRIA - Inclua estes na sua janela de contexto
+- file: [caminho/para/componente/similar.tsx]
+  why: [Padrão de estrutura de componente a ser seguido]
+  adapt: [O que modificar para o escopo da POC]
+  critical: [Padrões chave que previnem erros comuns do React]
 
-- url: [React documentation URL with specific section]
-  why: [Specific hooks/patterns needed for implementation]
-  critical: [Best practices for rapid prototyping]
+- url: [URL da documentação do React com seção específica]
+  why: [Hooks/padrões específicos necessários para a implementação]
+  critical: [Melhores práticas para prototipagem rápida]
 
-- example: [Link to similar POC or demo]
-  why: [UI/UX pattern inspiration]
-  adapt: [How to customize for your concept]
+- example: [Link para POC ou demo similar]
+  why: [Inspiração de padrão UI/UX]
+  adapt: [Como customizar para o seu conceito]
 ```
 
-### Project Context & Constraints
+### Contexto e Restrições do Projeto
 
 ```yaml
-# Development Environment
+# Ambiente de Desenvolvimento
 package_manager: [npm]
 build_tool: [Vite]
 dev_server: [3212]
 
 
-# File Structure Convention
-poc_directory: [/poc-{name}/src/poc-{name}//demos/{name}]
-component_pattern: [PascalCase/kebab-case/existing project convention]
+# Convenção de Estrutura de Arquivos
+poc_directory: [/poc-{nome}/src/poc-{nome}//demos/{nome}]
+component_pattern: [PascalCase/kebab-case/convenção do projeto existente]
 ```
 
-## Implementation Blueprint
+## Plano de Implementação
 
-### POC Architecture
+### Arquitetura da POC
 
 ```
-/poc-{name}/
-├── components/           # Core UI components
-│   ├── ui/              # Reusable UI elements
-│   ├── features/        # Feature-specific components
-│   └── layout/          # Layout components
-├── hooks/               # Custom hooks for data/state
-│   ├── useMockData.ts   # Mock data fetching
-│   └── usePocState.ts   # POC-specific state
-├── data/                # Mock data and handlers
-│   ├── mocks/           # Static mock data
-│   ├── handlers/        # MSW request handlers
-│   └── schemas/         # TypeScript types
-├── pages/               # Main POC pages/routes
-│   ├── index.tsx        # Entry point
-│   └── demo/            # Core demo pages
-├── styles/              # POC-specific styling
-├── tests/               # Basic smoke tests
-└── README.md            # POC documentation
+/poc-{nome}/
+├── components/           # Componentes de UI principais
+│   ├── ui/              # Elementos de UI reutilizáveis
+│   ├── features/        # Componentes específicos de features
+│   └── layout/          # Componentes de layout
+├── hooks/               # Hooks customizados para dados/estado
+│   ├── useMockData.ts   # Busca de dados mockados
+│   └── usePocState.ts   # Estado específico da POC
+├── data/                # Dados mockados e manipuladores
+│   ├── mocks/           # Dados mockados estáticos
+│   ├── handlers/        # Manipuladores de requisição MSW
+│   └── schemas/         # Tipos TypeScript
+├── pages/               # Páginas/rotas principais da POC
+│   ├── index.tsx        # Ponto de entrada
+│   └── demo/            # Páginas de demonstração principais
+├── styles/              # Estilização específica da POC
+├── tests/               # Testes básicos de fumaça
+└── README.md            # Documentação da POC
 ```
 
-### Implementation Tasks
+### Tarefas de Implementação
 
-**Task 1: CREATE poc-{name} foundation**
+**Tarefa 1: CRIAR base da poc-{nome}**
 
-- SETUP: React project structure in designated directory
-- CONFIGURE: TypeScript config, linting rules, basic dependencies
-- INSTALL: Required packages (MSW, faker.js, UI library, etc.)
-- MOCK: Initial data structure and MSW setup
-- PLACEMENT: Follow project directory conventions
-- DOCUMENT: POC scope and setup instructions
+- SETUP: Estrutura do projeto React no diretório designado
+- CONFIGURAR: Configuração do TypeScript, regras de linting, dependências básicas
+- INSTALAR: Pacotes necessários (MSW, faker.js, biblioteca de UI, etc.)
+- MOCK: Estrutura de dados inicial e configuração do MSW
+- LOCALIZAÇÃO: Seguir as convenções de diretório do projeto
+- DOCUMENTAR: Escopo da POC e instruções de configuração
 
-**Task 2: CREATE mock data system**
+**Tarefa 2: CRIAR sistema de dados mockados**
 
-- IMPLEMENT: Mock data generation with faker.js or static data
-- FOLLOW: Project data modeling patterns (if existing)
-- CREATE: MSW handlers for API simulation
-- TYPES: TypeScript interfaces for all data models
-- VALIDATE: Mock data covers all POC user scenarios
+- IMPLEMENTAR: Geração de dados mockados com faker.js ou dados estáticos
+- SEGUIR: Padrões de modelagem de dados do projeto (se existentes)
+- CRIAR: Manipuladores MSW para simulação de API
+- TIPOS: Interfaces TypeScript para todos os modelos de dados
+- VALIDAR: Dados mockados cobrem todos os cenários de usuário da POC
 
-**Task 3: CREATE core UI components**
+**Tarefa 3: CRIAR componentes de UI principais**
 
-- IMPLEMENT: Main POC UI components with TypeScript
-- FOLLOW: Existing component patterns and naming conventions
-- STYLE: Component styling following project standards
-- PROPS: Proper TypeScript interfaces for all props
-- RESPONSIVE: Basic mobile-responsive design (if required)
+- IMPLEMENTAR: Componentes de UI principais da POC com TypeScript
+- SEGUIR: Padrões de componentes e convenções de nomenclatura existentes
+- ESTILIZAR: Estilização de componentes seguindo os padrões do projeto
+- PROPS: Interfaces TypeScript adequadas para todas as props
+- RESPONSIVO: Design responsivo básico para mobile (se necessário)
 
-**Task 4: CREATE user flow pages**
+**Tarefa 4: CRIAR páginas de fluxo de usuário**
 
-- IMPLEMENT: Key pages for primary user journey
-- CONNECT: Components with mock data hooks
-- NAVIGATE: Routing between POC screens
-- STATE: User interaction state management
-- DEMO: Complete happy path user experience
+- IMPLEMENTAR: Páginas chave para a jornada primária do usuário
+- CONECTAR: Componentes com hooks de dados mockados
+- NAVEGAR: Roteamento entre as telas da POC
+- ESTADO: Gerenciamento de estado de interação do usuário
+- DEMO: Experiência de usuário completa do caminho feliz
 
-**Task 5: CREATE basic interactions**
+**Tarefa 5: CRIAR interações básicas**
 
-- IMPLEMENT: Core user interactions (clicks, forms, navigation)
-- HANDLE: Form submissions with mock responses
-- FEEDBACK: User feedback for interactions (loading states, confirmations)
-- ERROR: Basic error boundaries for crash prevention
-- ACCESSIBILITY: Basic ARIA labels and keyboard navigation
+- IMPLEMENTAR: Interações principais do usuário (cliques, formulários, navegação)
+- LIDAR: Submissões de formulário com respostas mockadas
+- FEEDBACK: Feedback do usuário para interações (estados de carregamento, confirmações)
+- ERRO: Limites de erro básicos para prevenção de crashes
+- ACESSIBILIDADE: Labels ARIA básicos e navegação por teclado
 
-**Task 6: CREATE validation & documentation**
+**Tarefa 6: CRIAR validação e documentação**
 
-- IMPLEMENT: Basic smoke tests for core functionality
-- VALIDATE: Manual testing of complete user flow
-- DOCUMENT: POC assumptions, limitations, and findings
-- DEMO: Preparation notes for stakeholder presentations
-- NEXT: Recommendations for production implementation
+- IMPLEMENTAR: Testes básicos de fumaça para a funcionalidade principal
+- VALIDAR: Teste manual do fluxo de usuário completo
+- DOCUMENTAR: Suposições, limitações e descobertas da POC
+- DEMO: Notas de preparação para apresentações a stakeholders
+- PRÓXIMOS PASSOS: Recomendações para implementação em produção
 
-## Validation Loop (POC-Optimized)
+## Loop de Validação (Otimizado para POC)
 
-### Level 1: Syntax & Build (Immediate Feedback)
+### Nível 1: Sintaxe e Build (Feedback Imediato)
 
 ```bash
-# TypeScript and linting validation
-npm run lint                     # ESLint with React/TS rules
-npx tsc --noEmit                # Type checking without build
-npm run format                   # Prettier formatting
+# Validação de TypeScript e linting
+npm run lint                     # ESLint com regras React/TS
+npx tsc --noEmit                # Verificação de tipos sem build
+npm run format                   # Formatação com Prettier
 
-# Build validation
-npm run build                    # Production build succeeds
-npm run analyze                  # Bundle size analysis (if available)
+# Validação de build
+npm run build                    # Build de produção bem-sucedido
+npm run analyze                  # Análise do tamanho do bundle (se disponível)
 
-# Expected: Zero TypeScript errors, successful build, reasonable bundle size
+# Esperado: Zero erros de TypeScript, build bem-sucedido, tamanho de bundle razoável
 ```
 
-### Level 2: Demo Validation (User Experience)
+### Nível 2: Validação de Demo (Experiência do Usuário)
 
 ```bash
-# Development server
-npm run dev                      # Dev server starts successfully
-# Manual validation checklist:
-# ✓ POC loads without errors
-# ✓ Primary user flow navigable
-# ✓ Key interactions work with mock data
-# ✓ UI renders correctly on desktop/mobile
-# ✓ Mock data displays realistically
+# Servidor de desenvolvimento
+npm run dev                      # Servidor de desenvolvimento inicia com sucesso
+# Checklist de validação manual:
+# ✓ POC carrega sem erros
+# ✓ Fluxo de usuário primário navegável
+# ✓ Interações chave funcionam com dados mockados
+# ✓ UI renderiza corretamente em desktop/mobile
+# ✓ Dados mockados são exibidos de forma realista
 
-# Basic automated testing
-npm test                         # Smoke tests pass
-npm test -- --coverage           # Basic coverage report
+# Testes automatizados básicos
+npm test                         # Testes de fumaça passam
+npm test -- --coverage           # Relatório de cobertura básico
 
-# Screenshot/recording for stakeholders
-# Document any issues or limitations discovered
+# Captura de tela/gravação para stakeholders
+# Documentar quaisquer problemas ou limitações descobertas
 ```
 
-### Level 3: Concept Validation (Stakeholder & Business)
+### Nível 3: Validação de Conceito (Stakeholder e Negócio)
 
 ```bash
-# Stakeholder demo preparation
-# ✓ Demo script prepared with key talking points
-# ✓ Mock data scenarios cover realistic use cases
-# ✓ Known limitations documented and communicated
-# ✓ Next steps and production requirements identified
+# Preparação para demo com stakeholders
+# ✓ Roteiro da demo preparado com pontos chave de discussão
+# ✓ Cenários de dados mockados cobrem casos de uso realistas
+# ✓ Limitações conhecidas documentadas e comunicadas
+# ✓ Próximos passos e requisitos de produção identificados
 
-# Feedback gathering
-# ✓ Stakeholder feedback session conducted
-# ✓ User reaction/understanding assessed
-# ✓ Concept validation questions answered
-# ✓ Decision-making criteria evaluated
+# Coleta de feedback
+# ✓ Sessão de feedback com stakeholders conduzida
+# ✓ Reação/entendimento do usuário avaliado
+# ✓ Perguntas de validação de conceito respondidas
+# ✓ Critérios de tomada de decisão avaliados
 
-# Documentation and next steps
-# ✓ POC findings documented
-# ✓ Production implementation requirements identified
-# ✓ Follow-up actions defined
+# Documentação e próximos passos
+# ✓ Descobertas da POC documentadas
+# ✓ Requisitos de implementação em produção identificados
+# ✓ Ações de acompanhamento definidas
 ```
 
-## Final Validation Checklist
+## Checklist de Validação Final
 
-### Technical Completeness
+### Completude Técnica
 
-- [ ] **TypeScript Strict Mode**: All components and data properly typed
-- [ ] **Mock Data Realistic**: Data scenarios represent real-world usage
-- [ ] **Component Structure**: Following React best practices and project conventions
-- [ ] **Build Process**: POC builds and runs without errors
-- [ ] **Basic Testing**: Core functionality has smoke tests
+- [ ] **Modo Estrito do TypeScript**: Todos os componentes e dados devidamente tipados
+- [ ] **Dados Mockados Realistas**: Cenários de dados representam o uso no mundo real
+- [ ] **Estrutura de Componentes**: Seguindo as melhores práticas do React e convenções do projeto
+- [ ] **Processo de Build**: A POC compila e roda sem erros
+- [ ] **Testes Básicos**: Funcionalidade principal tem testes de fumaça
 
-### Feature Completeness
+### Completude da Feature
 
-- [ ] **Primary User Flow**: Complete end-to-end journey works
-- [ ] **Key Interactions**: Critical user interactions demonstrate concept
-- [ ] **Visual Clarity**: UI clearly communicates the concept being validated
-- [ ] **Data Integration**: Mock data integration shows realistic usage
-- [ ] **Error Handling**: Basic error boundaries prevent crashes
+- [ ] **Fluxo de Usuário Primário**: Jornada completa de ponta a ponta funciona
+- [ ] **Interações Chave**: Interações críticas do usuário demonstram o conceito
+- [ ] **Clareza Visual**: A UI comunica claramente o conceito sendo validado
+- [ ] **Integração de Dados**: A integração de dados mockados mostra um uso realista
+- [ ] **Tratamento de Erros**: Limites de erro básicos previnem crashes
 
-### Business Validation
+### Validação de Negócio
 
-- [ ] **Concept Demonstrated**: Core hypothesis can be evaluated
-- [ ] **Stakeholder Ready**: POC ready for decision-maker review
-- [ ] **Limitations Clear**: Known constraints clearly documented
-- [ ] **Next Steps Defined**: Production requirements identified
-- [ ] **Success Criteria Met**: All original POC goals achieved
+- [ ] **Conceito Demonstrado**: A hipótese principal pode ser avaliada
+- [ ] **Pronto para Stakeholders**: POC pronta para revisão dos tomadores de decisão
+- [ ] **Limitações Claras**: Restrições conhecidas claramente documentadas
+- [ ] **Próximos Passos Definidos**: Requisitos de produção identificados
+- [ ] **Critérios de Sucesso Atendidos**: Todos os objetivos originais da POC alcançados
 
-## POC Anti-Patterns
+## Anti-Padrões de POC
 
-### Implementation Anti-Patterns
+### Anti-Padrões de Implementação
 
-- ❌ **Don't over-engineer**: Skip complex architecture patterns for POC
-- ❌ **Don't implement full error handling**: Focus on happy path demonstration
-- ❌ **Don't create comprehensive test suites**: Basic smoke tests only
-- ❌ **Don't optimize for performance**: Functionality over optimization
-- ❌ **Don't integrate real APIs**: Mock data exclusively
-- ❌ **Don't build production features**: Prototype-level implementation only
+- ❌ **Não super-engenie**: Pule padrões de arquitetura complexos para a POC
+- ❌ **Não implemente tratamento de erro completo**: Foque na demonstração do caminho feliz
+- ❌ **Não crie suítes de teste abrangentes**: Apenas testes de fumaça básicos
+- ❌ **Não otimize para desempenho**: Funcionalidade acima de otimização
+- ❌ **Não integre APIs reais**: Exclusivamente dados mockados
+- ❌ **Não construa features de produção**: Apenas implementação em nível de protótipo
 
-### Process Anti-Patterns
+### Anti-Padrões de Processo
 
-- ❌ **Don't expand scope during development**: Stick to defined "Must Have" items
-- ❌ **Don't perfect the UI**: Good enough for concept validation
-- ❌ **Don't implement edge cases**: Focus on primary user journey
-- ❌ **Don't build for scalability**: Single-user, demo-focused
+- ❌ **Não expanda o escopo durante o desenvolvimento**: Mantenha-se nos itens "Obrigatórios" definidos
+- ❌ **Não aperfeiçoe a UI**: Bom o suficiente para validação de conceito
+- ❌ **Não implemente casos extremos**: Foque na jornada primária do usuário
+- ❌ **Não construa para escalabilidade**: Foco em um único usuário, para demonstração
 
-### Communication Anti-Patterns
+### Anti-Padrões de Comunicação
 
-- ❌ **Don't present as production-ready**: Clear POC expectations
-- ❌ **Don't hide limitations**: Transparent about what's mocked/limited
-- ❌ **Don't promise specific timelines**: POC findings inform estimates
-- ❌ **Don't skip documentation**: Future developers need context
+- ❌ **Não apresente como pronto para produção**: Expectativas claras de POC
+- ❌ **Não esconda as limitações**: Transparente sobre o que é mockado/limitado
+- ❌ **Não prometa cronogramas específicos**: As descobertas da POC informam as estimativas
+- ❌ **Não pule a documentação**: Futuros desenvolvedores precisam de contexto
 
-### DO Focus On
+### FOQUE EM
 
-- ✅ **Concept validation**: Can stakeholders evaluate the core idea?
-- ✅ **User journey demonstration**: Primary flow works end-to-end
-- ✅ **Visual concept clarity**: UI effectively communicates the concept
-- ✅ **Realistic data scenarios**: Mock data represents actual usage
-- ✅ **Fast iteration**: Prioritize speed of development and feedback cycles
-- ✅ **Clear limitations**: Document assumptions and constraints
-- ✅ **Next step clarity**: Production requirements and recommendations
+- ✅ **Validação de conceito**: As partes interessadas podem avaliar a ideia principal?
+- ✅ **Demonstração da jornada do usuário**: O fluxo primário funciona de ponta a ponta
+- ✅ **Clareza do conceito visual**: A UI comunica efetivamente o conceito
+- ✅ **Cenários de dados realistas**: Os dados mockados representam o uso real
+- ✅ **Iteração rápida**: Priorize a velocidade de desenvolvimento e os ciclos de feedback
+- ✅ **Limitações claras**: Documente suposições e restrições
+- ✅ **Clareza nos próximos passos**: Requisitos e recomendações de produção
 
-## Parallel POC Considerations
+## Considerações sobre POCs Paralelas
 
-### Unique Identification
+### Identificação Única
 
-- **Naming Convention**: `poc-{feature}-{variant}` (e.g., poc-dashboard-minimal, poc-dashboard-advanced)
-- **Directory Structure**: Isolated directory per POC to prevent conflicts
-- **Git Strategy**: Separate branches or worktrees for parallel development
+- **Convenção de Nomenclatura**: `poc-{feature}-{variante}` (ex: poc-dashboard-minimo, poc-dashboard-avancado)
+- **Estrutura de Diretório**: Diretório isolado por POC para prevenir conflitos
+- **Estratégia Git**: Branches ou worktrees separados para desenvolvimento paralelo
 
-### Shared Resources
+### Recursos Compartilhados
 
-- **Mock Data Patterns**: Common mock data generation strategies
+- **Padrões de Dados Mockados**: Estratégias comuns de geração de dados mockados
 
 ---
 
-**Remember**: This template optimizes for **rapid concept validation** over **production quality**. The goal is to prove concepts quickly and inform production development decisions, not to build production-ready code.
+**Lembre-se**: Este template otimiza para **validação rápida de conceitos** em vez de **qualidade de produção**. O objetivo é provar conceitos rapidamente e informar as decisões de desenvolvimento de produção, não construir código pronto para produção.

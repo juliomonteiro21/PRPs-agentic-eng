@@ -1,180 +1,180 @@
 ---
-name: "Story PRP Template - Task Implementation Focus"
-description: "Template for converting user stories into executable implementation tasks"
+name: "Template de PRP de História - Foco na Implementação de Tarefas"
+description: "Template para converter histórias de usuário em tarefas de implementação executáveis"
 ---
 
-## Original Story
+## História Original
 
-Paste in the original story shared by the user below:
+Cole a história original compartilhada pelo usuário abaixo:
 
 ```
-[User story/task description from Jira/Linear/etc]
+[Descrição da história/tarefa do usuário do Jira/Linear/etc]
 ```
 
-## Story Metadata
+## Metadados da História
 
-**Story Type**: [Feature/Bug/Enhancement/Refactor]
-**Estimated Complexity**: [Low/Medium/High]
-**Primary Systems Affected**: [List of main components/services]
-
----
-
-## CONTEXT REFERENCES
-
-[Auto-discovered documentation and patterns]
-
-- {file_path} - {Why this pattern/file is relevant}
-- {doc_path} - {Specific sections needed for implementation}
-- {external_url} - {Library documentation or examples}
+**Tipo de História**: [Feature/Bug/Melhoria/Refatoração]
+**Complexidade Estimada**: [Baixa/Média/Alta]
+**Sistemas Primários Afetados**: [Lista dos principais componentes/serviços]
 
 ---
 
-## IMPLEMENTATION TASKS
+## REFERÊNCIAS DE CONTEXTO
 
-[Task blocks in dependency order - each block is atomic and testable]
+[Documentação e padrões descobertos automaticamente]
 
-### Concept For tasks
+- {caminho_do_arquivo} - {Por que este padrão/arquivo é relevante}
+- {caminho_do_doc} - {Seções específicas necessárias para a implementação}
+- {url_externa} - {Documentação da biblioteca ou exemplos}
 
-- We are using Information dense keywords to be specific and concise about implementation steps and details.
-- The tasks have to be detailed and specific to ensure clarity and accuracy.
-- The developer that will execute the tasks should be able to complete the task using only the context of this file, with references to relevant codebase paths and integration points.
+---
 
-### {ACTION} {target_file}:
+## TAREFAS DE IMPLEMENTAÇÃO
 
-- {VERB/KEYWORD}: {Specific implementation detail}
-- {PATTERN}: {Existing pattern to follow from codebase}
-- {IMPORTS}: {Required imports or dependencies}
-- {GOTCHA}: {Known issues or constraints to avoid}
-- **VALIDATE**: `{executable validation command}`
+[Blocos de tarefas em ordem de dependência - cada bloco é atômico e testável]
 
-### Example Format:
+### Conceito Para Tarefas
 
-### CREATE services/user_service.py:
+- Estamos usando palavras-chave densas em informação para sermos específicos e concisos sobre os passos e detalhes da implementação.
+- As tarefas devem ser detalhadas e específicas para garantir clareza e precisão.
+- O desenvolvedor que executará as tarefas deve ser capaz de completar a tarefa usando apenas o contexto deste arquivo, com referências a caminhos relevantes da base de código e pontos de integração.
 
-- IMPLEMENT: UserService class with async CRUD operations
-- PATTERN: Follow services/product_service.py structure
+### {AÇÃO} {arquivo_alvo}:
+
+- {VERBO/PALAVRA-CHAVE}: {Detalhe específico da implementação}
+- {PADRÃO}: {Padrão existente a ser seguido da base de código}
+- {IMPORTS}: {Imports ou dependências necessárias}
+- {ARMADILHA}: {Problemas conhecidos ou restrições a serem evitadas}
+- **VALIDAR**: `{comando de validação executável}`
+
+### Exemplo de Formato:
+
+### CRIAR services/user_service.py:
+
+- IMPLEMENTAR: Classe UserService com operações CRUD assíncronas
+- PADRÃO: Seguir a estrutura de services/product_service.py
 - IMPORTS: from models.user import User; from db import get_session
-- GOTCHA: Always use async session context manager
-- **VALIDATE**: ` uv run python -c "from services.user_service import UserService; print('✓ Import successful')"`
+- ARMADILHA: Sempre use o gerenciador de contexto de sessão assíncrono
+- **VALIDAR**: ` uv run python -c "from services.user_service import UserService; print('✓ Importação bem-sucedida')"`
 
-### UPDATE api/routes.py:
+### ATUALIZAR api/routes.py:
 
-- ADD: user_router to main router
-- FIND: `app.include_router(product_router)`
-- INSERT: `app.include_router(user_router, prefix="/users", tags=["users"])`
-- **VALIDATE**: `grep -q "user_router" api/routes.py && echo "✓ Router added"`
+- ADICIONAR: user_router ao roteador principal
+- ENCONTRAR: `app.include_router(product_router)`
+- INSERIR: `app.include_router(user_router, prefix="/users", tags=["users"])`
+- **VALIDAR**: `grep -q "user_router" api/routes.py && echo "✓ Roteador adicionado"`
 
-### ADD tests/
+### ADICIONAR tests/
 
-- CREATE: tests/user_service_test.py
-- IMPLEMENT: Test cases for UserService class
-- PATTERN: Follow tests/product_service_test.py structure
+- CRIAR: tests/user_service_test.py
+- IMPLEMENTAR: Casos de teste para a classe UserService
+- PADRÃO: Seguir a estrutura de tests/product_service_test.py
 - IMPORTS: from services.user_service import UserService; from models.user import User; from db import get_session
-- GOTCHA: Use async session context manager in tests
-- **VALIDATE**: `uv run python -m pytest tests/user_service_test.py && echo "✓ Tests passed"`
+- ARMADILHA: Use o gerenciador de contexto de sessão assíncrono nos testes
+- **VALIDAR**: `uv run python -m pytest tests/user_service_test.py && echo "✓ Testes passaram"`
 
 ---
 
-## Validation Loop
+## Loop de Validação
 
-### Level 1: Syntax & Style (Immediate Feedback)
+### Nível 1: Sintaxe e Estilo (Feedback Imediato)
 
 ```bash
-# Run after each file creation - fix before proceeding
-ruff check src/{new_files} --fix     # Auto-format and fix linting issues
-mypy src/{new_files}                 # Type checking with specific files
-ruff format src/{new_files}          # Ensure consistent formatting
+# Rode após a criação de cada arquivo - corrija antes de prosseguir
+ruff check src/{novos_arquivos} --fix     # Formata automaticamente e corrige problemas de linting
+mypy src/{novos_arquivos}                 # Verificação de tipos com arquivos específicos
+ruff format src/{novos_arquivos}          # Garante formatação consistente
 
-# Project-wide validation
+# Validação em todo o projeto
 ruff check src/ --fix
 mypy src/
 ruff format src/
 
-# Expected: Zero errors. If errors exist, READ output and fix before proceeding.
+# Esperado: Zero erros. Se existirem erros, LEIA a saída e corrija antes de prosseguir.
 ```
 
-### Level 2: Unit Tests (Component Validation)
+### Nível 2: Testes Unitários (Validação de Componentes)
 
 ```bash
-# Test each component as it's created
-uv run pytest src/services/tests/test_{domain}_service.py -v
-uv run pytest src/tools/tests/test_{action}_{resource}.py -v
+# Teste cada componente conforme ele é criado
+uv run pytest src/services/tests/test_{dominio}_service.py -v
+uv run pytest src/tools/tests/test_{acao}_{recurso}.py -v
 
-# Full test suite for affected areas
+# Suíte de testes completa para as áreas afetadas
 uv run pytest src/services/tests/ -v
 uv run pytest src/tools/tests/ -v
 
-# Coverage validation (if coverage tools available)
+# Validação de cobertura (se ferramentas de cobertura estiverem disponíveis)
 uv run pytest src/ --cov=src --cov-report=term-missing
 
-# Expected: All tests pass. If failing, debug root cause and fix implementation.
+# Esperado: Todos os testes passam. Se falhar, depure a causa raiz e corrija a implementação.
 ```
 
-### Level 3: Integration Testing (System Validation)
+### Nível 3: Teste de Integração (Validação do Sistema)
 
 ```bash
-# Service startup validation
+# Validação de inicialização do serviço
 uv run python main.py &
-sleep 3  # Allow startup time
+sleep 3  # Permite tempo de inicialização
 
-# Health check validation
-curl -f http://localhost:8000/health || echo "Service health check failed"
+# Validação de verificação de saúde
+curl -f http://localhost:8000/health || echo "Falha na verificação de saúde do serviço"
 
-# Feature-specific endpoint testing
-curl -X POST http://localhost:8000/{your_endpoint} \
+# Teste de endpoint específico da feature
+curl -X POST http://localhost:8000/{seu_endpoint} \
   -H "Content-Type: application/json" \
   -d '{"test": "data"}' \
-  | jq .  # Pretty print JSON response
+  | jq .  # Imprime a resposta JSON formatada
 
-# MCP server validation (if MCP-based)
-# Test MCP tool functionality
-echo '{"method": "tools/call", "params": {"name": "{tool_name}", "arguments": {}}}' | \
+# Validação do servidor MCP (se baseado em MCP)
+# Teste a funcionalidade da ferramenta MCP
+echo '{"method": "tools/call", "params": {"name": "{nome_da_ferramenta}", "arguments": {}}}' | \
   uv run python -m src.main
 
-# Database validation (if database integration)
-# Verify database schema, connections, migrations
-psql $DATABASE_URL -c "SELECT 1;" || echo "Database connection failed"
+# Validação do banco de dados (se houver integração com banco de dados)
+# Verifique o esquema do banco de dados, conexões, migrações
+psql $DATABASE_URL -c "SELECT 1;" || echo "Falha na conexão com o banco de dados"
 
-# Expected: All integrations working, proper responses, no connection errors
+# Esperado: Todas as integrações funcionando, respostas adequadas, sem erros de conexão
 ```
 
-### Level 4: Creative & Domain-Specific Validation
+### Nível 4: Validação Criativa e Específica do Domínio
 
-You can use CLI that are installed on the system or MCP servers to extend the validation and self closing loop.
+Você pode usar CLIs que estão instaladas no sistema ou servidores MCP para estender a validação e o ciclo de auto-fechamento.
 
-Identify if you are connected to any MCP servers that can be used for validation and if you have any cli tools installed on the system that can help with validation.
+Identifique se você está conectado a algum servidor MCP que pode ser usado para validação e se você tem alguma ferramenta CLI instalada no sistema que pode ajudar na validação.
 
-For example:
+Por exemplo:
 
 ```bash
-# MCP Server Validation Examples:
+# Exemplos de Validação do Servidor MCP:
 
-# Playwright MCP (for web interfaces)
+# Playwright MCP (para interfaces web)
 playwright-mcp --url http://localhost:8000 --test-user-journey
 
-# Docker MCP (for containerized services)
+# Docker MCP (para serviços em contêineres)
 docker-mcp --build --test --cleanup
 
-# Database MCP (for data operations)
+# Database MCP (para operações de dados)
 database-mcp --validate-schema --test-queries --check-performance
 ```
 
 ---
 
-## COMPLETION CHECKLIST
+## CHECKLIST DE CONCLUSÃO
 
-- [ ] All tasks completed
-- [ ] Each task validation passed
-- [ ] Full test suite passes
-- [ ] No linting errors
-- [ ] All available validation gates passed
-- [ ] Story acceptance criteria met
+- [ ] Todas as tarefas concluídas
+- [ ] A validação de cada tarefa passou
+- [ ] A suíte de testes completa passa
+- [ ] Sem erros de linting
+- [ ] Todos os portões de validação disponíveis passaram
+- [ ] Os critérios de aceite da história foram atendidos
 
 ---
 
-## Notes
+## Notas
 
-[Any additional context, decisions made, or follow-up items]
+[Qualquer contexto adicional, decisões tomadas ou itens de acompanhamento]
 
 ```
 
