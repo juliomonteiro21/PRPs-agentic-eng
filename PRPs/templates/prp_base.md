@@ -1,316 +1,316 @@
-name: "Base PRP Template v3 - Implementation-Focused with Precision Standards"
+name: "Template Base de PRP v3 - Focado em Implementação com Padrões de Precisão"
 description: |
 
 ---
 
-## Goal
+## Objetivo
 
-**Feature Goal**: [Specific, measurable end state of what needs to be built]
+**Objetivo da Feature**: [Estado final específico e mensurável do que precisa ser construído]
 
-**Deliverable**: [Concrete artifact - API endpoint, service class, integration, etc.]
+**Entregável**: [Artefato concreto - endpoint de API, classe de serviço, integração, etc.]
 
-**Success Definition**: [How you'll know this is complete and working]
+**Definição de Sucesso**: [Como você saberá que isso está completo e funcionando]
 
-## User Persona (if applicable)
+## Persona do Usuário (se aplicável)
 
-**Target User**: [Specific user type - developer, end user, admin, etc.]
+**Usuário Alvo**: [Tipo de usuário específico - desenvolvedor, usuário final, administrador, etc.]
 
-**Use Case**: [Primary scenario when this feature will be used]
+**Caso de Uso**: [Cenário principal em que esta feature será usada]
 
-**User Journey**: [Step-by-step flow of how user interacts with this feature]
+**Jornada do Usuário**: [Fluxo passo a passo de como o usuário interage com esta feature]
 
-**Pain Points Addressed**: [Specific user frustrations this feature solves]
+**Pontos de Dor Abordados**: [Frustrações específicas do usuário que esta feature resolve]
 
-## Why
+## Por quê
 
-- [Business value and user impact]
-- [Integration with existing features]
-- [Problems this solves and for whom]
+- [Valor de negócio e impacto para o usuário]
+- [Integração com features existentes]
+- [Problemas que isso resolve e para quem]
 
-## What
+## O quê
 
-[User-visible behavior and technical requirements]
+[Comportamento visível ao usuário e requisitos técnicos]
 
-### Success Criteria
+### Critérios de Aceite
 
-- [ ] [Specific measurable outcomes]
+- [ ] [Resultados mensuráveis específicos]
 
-## All Needed Context
+## Todo o Contexto Necessário
 
-### Context Completeness Check
+### Verificação de Completude do Contexto
 
-_Before writing this PRP, validate: "If someone knew nothing about this codebase, would they have everything needed to implement this successfully?"_
+_Antes de escrever este PRP, valide: "Se alguém não soubesse nada sobre esta base de código, teria tudo o que precisa para implementar isso com sucesso?"_
 
-### Documentation & References
+### Documentação e Referências
 
 ```yaml
-# MUST READ - Include these in your context window
-- url: [Complete URL with section anchor]
-  why: [Specific methods/concepts needed for implementation]
-  critical: [Key insights that prevent common implementation errors]
+# LEITURA OBRIGATÓRIA - Inclua estes na sua janela de contexto
+- url: [URL completa com âncora de seção]
+  why: [Métodos/conceitos específicos necessários para a implementação]
+  critical: [Insights chave que previnem erros comuns de implementação]
 
-- file: [exact/path/to/pattern/file.py]
-  why: [Specific pattern to follow - class structure, error handling, etc.]
-  pattern: [Brief description of what pattern to extract]
-  gotcha: [Known constraints or limitations to avoid]
+- file: [caminho/exato/para/arquivo/de/padrao.py]
+  why: [Padrão específico a ser seguido - estrutura de classe, tratamento de erros, etc.]
+  pattern: [Breve descrição do padrão a ser extraído]
+  gotcha: [Restrições ou limitações conhecidas a serem evitadas]
 
-- docfile: [PRPs/ai_docs/domain_specific.md]
-  why: [Custom documentation for complex library/integration patterns]
-  section: [Specific section if document is large]
+- docfile: [PRPs/ai_docs/dominio_especifico.md]
+  why: [Documentação personalizada para padrões complexos de biblioteca/integração]
+  section: [Seção específica se o documento for grande]
 ```
 
-### Current Codebase tree (run `tree` in the root of the project) to get an overview of the codebase
+### Árvore da Base de Código Atual (rode `tree` na raiz do projeto) para obter uma visão geral da base de código
 
 ```bash
 
 ```
 
-### Desired Codebase tree with files to be added and responsibility of file
+### Árvore da Base de Código Desejada com arquivos a serem adicionados e responsabilidade do arquivo
 
 ```bash
 
 ```
 
-### Known Gotchas of our codebase & Library Quirks
+### Armadilhas Conhecidas da nossa base de código e Peculiaridades de Bibliotecas
 
 ```python
-# CRITICAL: [Library name] requires [specific setup]
-# Example: FastAPI requires async functions for endpoints
-# Example: This ORM doesn't support batch inserts over 1000 records
+# CRÍTICO: [Nome da biblioteca] requer [configuração específica]
+# Exemplo: FastAPI requer funções async para endpoints
+# Exemplo: Este ORM não suporta inserções em lote acima de 1000 registros
 ```
 
-## Implementation Blueprint
+## Plano de Implementação
 
-### Data models and structure
+### Modelos de dados e estrutura
 
-Create the core data models, we ensure type safety and consistency.
+Crie os modelos de dados principais, garantimos a segurança de tipos e a consistência.
 
 ```python
-Examples:
- - orm models
- - pydantic models
- - pydantic schemas
- - pydantic validators
+Exemplos:
+ - modelos orm
+ - modelos pydantic
+ - esquemas pydantic
+ - validadores pydantic
 
 ```
 
-### Implementation Tasks (ordered by dependencies)
+### Tarefas de Implementação (ordenadas por dependências)
 
 ```yaml
-Task 1: CREATE src/models/{domain}_models.py
-  - IMPLEMENT: {SpecificModel}Request, {SpecificModel}Response Pydantic models
-  - FOLLOW pattern: src/models/existing_model.py (field validation approach)
-  - NAMING: CamelCase for classes, snake_case for fields
-  - PLACEMENT: Domain-specific model file in src/models/
+Tarefa 1: CRIAR src/models/{dominio}_models.py
+  - IMPLEMENTAR: Modelos Pydantic {SpecificModel}Request, {SpecificModel}Response
+  - SEGUIR padrão: src/models/existing_model.py (abordagem de validação de campo)
+  - NOMEAÇÃO: CamelCase para classes, snake_case para campos
+  - LOCALIZAÇÃO: Arquivo de modelo específico do domínio em src/models/
 
-Task 2: CREATE src/services/{domain}_service.py
-  - IMPLEMENT: {Domain}Service class with async methods
-  - FOLLOW pattern: src/services/database_service.py (service structure, error handling)
-  - NAMING: {Domain}Service class, async def create_*, get_*, update_*, delete_* methods
-  - DEPENDENCIES: Import models from Task 1
-  - PLACEMENT: Service layer in src/services/
+Tarefa 2: CRIAR src/services/{dominio}_service.py
+  - IMPLEMENTAR: Classe {Domain}Service com métodos async
+  - SEGUIR padrão: src/services/database_service.py (estrutura de serviço, tratamento de erros)
+  - NOMEAÇÃO: Classe {Domain}Service, métodos async def create_*, get_*, update_*, delete_*
+  - DEPENDÊNCIAS: Importar modelos da Tarefa 1
+  - LOCALIZAÇÃO: Camada de serviço em src/services/
 
-Task 3: CREATE src/tools/{action}_{resource}.py
-  - IMPLEMENT: MCP tool wrapper calling service methods
-  - FOLLOW pattern: src/tools/existing_tool.py (FastMCP tool structure)
-  - NAMING: snake_case file name, descriptive tool function name
-  - DEPENDENCIES: Import service from Task 2
-  - PLACEMENT: Tool layer in src/tools/
+Tarefa 3: CRIAR src/tools/{acao}_{recurso}.py
+  - IMPLEMENTAR: Wrapper de ferramenta MCP chamando métodos de serviço
+  - SEGUIR padrão: src/tools/existing_tool.py (estrutura de ferramenta FastMCP)
+  - NOMEAÇÃO: nome do arquivo em snake_case, nome da função da ferramenta descritivo
+  - DEPENDÊNCIAS: Importar serviço da Tarefa 2
+  - LOCALIZAÇÃO: Camada de ferramenta em src/tools/
 
-Task 4: MODIFY src/main.py or src/server.py
-  - INTEGRATE: Register new tool with MCP server
-  - FIND pattern: existing tool registrations
-  - ADD: Import and register new tool following existing pattern
-  - PRESERVE: Existing tool registrations and server configuration
+Tarefa 4: MODIFICAR src/main.py ou src/server.py
+  - INTEGRAR: Registrar nova ferramenta no servidor MCP
+  - ENCONTRAR padrão: registros de ferramentas existentes
+  - ADICIONAR: Importar e registrar nova ferramenta seguindo o padrão existente
+  - PRESERVAR: Registros de ferramentas existentes e configuração do servidor
 
-Task 5: CREATE src/services/tests/test_{domain}_service.py
-  - IMPLEMENT: Unit tests for all service methods (happy path, edge cases, error handling)
-  - FOLLOW pattern: src/services/tests/test_existing_service.py (fixture usage, assertion patterns)
-  - NAMING: test_{method}_{scenario} function naming
-  - COVERAGE: All public methods with positive and negative test cases
-  - PLACEMENT: Tests alongside the code they test
+Tarefa 5: CRIAR src/services/tests/test_{dominio}_service.py
+  - IMPLEMENTAR: Testes unitários para todos os métodos de serviço (caminho feliz, casos extremos, tratamento de erros)
+  - SEGUIR padrão: src/services/tests/test_existing_service.py (uso de fixture, padrões de asserção)
+  - NOMEAÇÃO: nomeação de função test_{metodo}_{cenario}
+  - COBERTURA: Todos os métodos públicos com casos de teste positivos e negativos
+  - LOCALIZAÇÃO: Testes ao lado do código que eles testam
 
-Task 6: CREATE src/tools/tests/test_{action}_{resource}.py
-  - IMPLEMENT: Unit tests for MCP tool functionality
-  - FOLLOW pattern: src/tools/tests/test_existing_tool.py (MCP tool testing approach)
-  - MOCK: External service dependencies
-  - COVERAGE: Tool input validation, success responses, error handling
-  - PLACEMENT: Tool tests in src/tools/tests/
+Tarefa 6: CRIAR src/tools/tests/test_{acao}_{recurso}.py
+  - IMPLEMENTAR: Testes unitários para a funcionalidade da ferramenta MCP
+  - SEGUIR padrão: src/tools/tests/test_existing_tool.py (abordagem de teste de ferramenta MCP)
+  - MOCK: Dependências de serviço externo
+  - COBERTURA: Validação de entrada da ferramenta, respostas de sucesso, tratamento de erros
+  - LOCALIZAÇÃO: Testes da ferramenta em src/tools/tests/
 ```
 
-### Implementation Patterns & Key Details
+### Padrões de Implementação e Detalhes Chave
 
 ```python
-# Show critical patterns and gotchas - keep concise, focus on non-obvious details
+# Mostre padrões críticos e armadilhas - seja conciso, foque em detalhes não óbvios
 
-# Example: Service method pattern
-async def {domain}_operation(self, request: {Domain}Request) -> {Domain}Response:
-    # PATTERN: Input validation first (follow src/services/existing_service.py)
+# Exemplo: Padrão de método de serviço
+async def {dominio}_operation(self, request: {Domain}Request) -> {Domain}Response:
+    # PADRÃO: Validação de entrada primeiro (siga src/services/existing_service.py)
     validated = self.validate_request(request)
 
-    # GOTCHA: [Library-specific constraint or requirement]
-    # PATTERN: Error handling approach (reference existing service pattern)
-    # CRITICAL: [Non-obvious requirement or configuration detail]
+    # ARMADILHA: [Restrição ou requisito específico da biblioteca]
+    # PADRÃO: Abordagem de tratamento de erros (referencie o padrão de serviço existente)
+    # CRÍTICO: [Requisito ou detalhe de configuração não óbvio]
 
     return {Domain}Response(status="success", data=result)
 
-# Example: MCP tool pattern
+# Exemplo: Padrão de ferramenta MCP
 @app.tool()
-async def {tool_name}({parameters}) -> str:
-    # PATTERN: Tool validation and service delegation (see src/tools/existing_tool.py)
-    # RETURN: JSON string with standardized response format
+async def {nome_da_ferramenta}({parametros}) -> str:
+    # PADRÃO: Validação da ferramenta e delegação de serviço (veja src/tools/existing_tool.py)
+    # RETORNO: String JSON com formato de resposta padronizado
 ```
 
-### Integration Points
+### Pontos de Integração
 
 ```yaml
-DATABASE:
-  - migration: "Add column 'feature_enabled' to users table"
+BANCO DE DADOS:
+  - migration: "Adicionar coluna 'feature_enabled' à tabela de usuários"
   - index: "CREATE INDEX idx_feature_lookup ON users(feature_id)"
 
 CONFIG:
-  - add to: config/settings.py
+  - adicionar a: config/settings.py
   - pattern: "FEATURE_TIMEOUT = int(os.getenv('FEATURE_TIMEOUT', '30'))"
 
-ROUTES:
-  - add to: src/api/routes.py
+ROTAS:
+  - adicionar a: src/api/routes.py
   - pattern: "router.include_router(feature_router, prefix='/feature')"
 ```
 
-## Validation Loop
+## Loop de Validação
 
-### Level 1: Syntax & Style (Immediate Feedback)
+### Nível 1: Sintaxe e Estilo (Feedback Imediato)
 
 ```bash
-# Run after each file creation - fix before proceeding
-ruff check src/{new_files} --fix     # Auto-format and fix linting issues
-mypy src/{new_files}                 # Type checking with specific files
-ruff format src/{new_files}          # Ensure consistent formatting
+# Rode após a criação de cada arquivo - corrija antes de prosseguir
+ruff check src/{novos_arquivos} --fix     # Formata automaticamente e corrige problemas de linting
+mypy src/{novos_arquivos}                 # Verificação de tipos com arquivos específicos
+ruff format src/{novos_arquivos}          # Garante formatação consistente
 
-# Project-wide validation
+# Validação em todo o projeto
 ruff check src/ --fix
 mypy src/
 ruff format src/
 
-# Expected: Zero errors. If errors exist, READ output and fix before proceeding.
+# Esperado: Zero erros. Se existirem erros, LEIA a saída e corrija antes de prosseguir.
 ```
 
-### Level 2: Unit Tests (Component Validation)
+### Nível 2: Testes Unitários (Validação de Componentes)
 
 ```bash
-# Test each component as it's created
-uv run pytest src/services/tests/test_{domain}_service.py -v
-uv run pytest src/tools/tests/test_{action}_{resource}.py -v
+# Teste cada componente conforme ele é criado
+uv run pytest src/services/tests/test_{dominio}_service.py -v
+uv run pytest src/tools/tests/test_{acao}_{recurso}.py -v
 
-# Full test suite for affected areas
+# Suíte de testes completa para as áreas afetadas
 uv run pytest src/services/tests/ -v
 uv run pytest src/tools/tests/ -v
 
-# Coverage validation (if coverage tools available)
+# Validação de cobertura (se ferramentas de cobertura estiverem disponíveis)
 uv run pytest src/ --cov=src --cov-report=term-missing
 
-# Expected: All tests pass. If failing, debug root cause and fix implementation.
+# Esperado: Todos os testes passam. Se falhar, depure a causa raiz e corrija a implementação.
 ```
 
-### Level 3: Integration Testing (System Validation)
+### Nível 3: Teste de Integração (Validação do Sistema)
 
 ```bash
-# Service startup validation
+# Validação de inicialização do serviço
 uv run python main.py &
-sleep 3  # Allow startup time
+sleep 3  # Permite tempo de inicialização
 
-# Health check validation
-curl -f http://localhost:8000/health || echo "Service health check failed"
+# Validação de verificação de saúde
+curl -f http://localhost:8000/health || echo "Falha na verificação de saúde do serviço"
 
-# Feature-specific endpoint testing
-curl -X POST http://localhost:8000/{your_endpoint} \
+# Teste de endpoint específico da feature
+curl -X POST http://localhost:8000/{seu_endpoint} \
   -H "Content-Type: application/json" \
   -d '{"test": "data"}' \
-  | jq .  # Pretty print JSON response
+  | jq .  # Imprime a resposta JSON formatada
 
-# MCP server validation (if MCP-based)
-# Test MCP tool functionality
-echo '{"method": "tools/call", "params": {"name": "{tool_name}", "arguments": {}}}' | \
+# Validação do servidor MCP (se baseado em MCP)
+# Teste a funcionalidade da ferramenta MCP
+echo '{"method": "tools/call", "params": {"name": "{nome_da_ferramenta}", "arguments": {}}}' | \
   uv run python -m src.main
 
-# Database validation (if database integration)
-# Verify database schema, connections, migrations
-psql $DATABASE_URL -c "SELECT 1;" || echo "Database connection failed"
+# Validação do banco de dados (se houver integração com banco de dados)
+# Verifique o esquema do banco de dados, conexões, migrações
+psql $DATABASE_URL -c "SELECT 1;" || echo "Falha na conexão com o banco de dados"
 
-# Expected: All integrations working, proper responses, no connection errors
+# Esperado: Todas as integrações funcionando, respostas adequadas, sem erros de conexão
 ```
 
-### Level 4: Creative & Domain-Specific Validation
+### Nível 4: Validação Criativa e Específica do Domínio
 
 ```bash
-# MCP Server Validation Examples:
+# Exemplos de Validação do Servidor MCP:
 
-# Playwright MCP (for web interfaces)
+# Playwright MCP (para interfaces web)
 playwright-mcp --url http://localhost:8000 --test-user-journey
 
-# Docker MCP (for containerized services)
+# Docker MCP (para serviços em contêineres)
 docker-mcp --build --test --cleanup
 
-# Database MCP (for data operations)
+# Database MCP (para operações de dados)
 database-mcp --validate-schema --test-queries --check-performance
 
-# Custom Business Logic Validation
-# [Add domain-specific validation commands here]
+# Validação de Lógica de Negócio Personalizada
+# [Adicione comandos de validação específicos do domínio aqui]
 
-# Performance Testing (if performance requirements)
+# Teste de Desempenho (se houver requisitos de desempenho)
 ab -n 100 -c 10 http://localhost:8000/{endpoint}
 
-# Security Scanning (if security requirements)
+# Varredura de Segurança (se houver requisitos de segurança)
 bandit -r src/
 
-# Load Testing (if scalability requirements)
+# Teste de Carga (se houver requisitos de escalabilidade)
 # wrk -t12 -c400 -d30s http://localhost:8000/{endpoint}
 
-# API Documentation Validation (if API endpoints)
+# Validação da Documentação da API (se houver endpoints de API)
 # swagger-codegen validate -i openapi.json
 
-# Expected: All creative validations pass, performance meets requirements
+# Esperado: Todas as validações criativas passam, o desempenho atende aos requisitos
 ```
 
-## Final Validation Checklist
+## Checklist de Validação Final
 
-### Technical Validation
+### Validação Técnica
 
-- [ ] All 4 validation levels completed successfully
-- [ ] All tests pass: `uv run pytest src/ -v`
-- [ ] No linting errors: `uv run ruff check src/`
-- [ ] No type errors: `uv run mypy src/`
-- [ ] No formatting issues: `uv run ruff format src/ --check`
+- [ ] Todos os 4 níveis de validação concluídos com sucesso
+- [ ] Todos os testes passam: `uv run pytest src/ -v`
+- [ ] Sem erros de linting: `uv run ruff check src/`
+- [ ] Sem erros de tipo: `uv run mypy src/`
+- [ ] Sem problemas de formatação: `uv run ruff format src/ --check`
 
-### Feature Validation
+### Validação da Feature
 
-- [ ] All success criteria from "What" section met
-- [ ] Manual testing successful: [specific commands from Level 3]
-- [ ] Error cases handled gracefully with proper error messages
-- [ ] Integration points work as specified
-- [ ] User persona requirements satisfied (if applicable)
+- [ ] Todos os critérios de aceite da seção "O quê" foram atendidos
+- [ ] Teste manual bem-sucedido: [comandos específicos do Nível 3]
+- [ ] Casos de erro tratados graciosamente com mensagens de erro adequadas
+- [ ] Pontos de integração funcionam conforme especificado
+- [ ] Requisitos da persona do usuário satisfeitos (se aplicável)
 
-### Code Quality Validation
+### Validação da Qualidade do Código
 
-- [ ] Follows existing codebase patterns and naming conventions
-- [ ] File placement matches desired codebase tree structure
-- [ ] Anti-patterns avoided (check against Anti-Patterns section)
-- [ ] Dependencies properly managed and imported
-- [ ] Configuration changes properly integrated
+- [ ] Segue os padrões e convenções de nomenclatura da base de código existente
+- [ ] A localização dos arquivos corresponde à estrutura de árvore da base de código desejada
+- [ ] Anti-padrões evitados (verifique na seção de Anti-Padrões)
+- [ ] Dependências gerenciadas e importadas corretamente
+- [ ] Alterações de configuração integradas corretamente
 
-### Documentation & Deployment
+### Documentação e Implantação
 
-- [ ] Code is self-documenting with clear variable/function names
-- [ ] Logs are informative but not verbose
-- [ ] Environment variables documented if new ones added
+- [ ] O código é autodocumentado com nomes claros de variáveis/funções
+- [ ] Os logs são informativos, mas não verbosos
+- [ ] Variáveis de ambiente documentadas se novas forem adicionadas
 
 ---
 
-## Anti-Patterns to Avoid
+## Anti-Padrões a Evitar
 
-- ❌ Don't create new patterns when existing ones work
-- ❌ Don't skip validation because "it should work"
-- ❌ Don't ignore failing tests - fix them
-- ❌ Don't use sync functions in async context
-- ❌ Don't hardcode values that should be config
-- ❌ Don't catch all exceptions - be specific
+- ❌ Não crie novos padrões quando os existentes funcionam
+- ❌ Não pule a validação porque "deveria funcionar"
+- ❌ Não ignore testes que falham - corrija-os
+- ❌ Não use funções síncronas em um contexto assíncrono
+- ❌ Não fixe valores que deveriam estar em configuração
+- ❌ Não capture todas as exceções - seja específico
