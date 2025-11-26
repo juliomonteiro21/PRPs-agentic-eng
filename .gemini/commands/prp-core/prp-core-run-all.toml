@@ -1,0 +1,24 @@
+description = "Executa todos os comandos principais do prp em sequência, desde a solicitação do recurso até o pr."
+
+prompt = """
+Feature: {{args}}
+
+## Instructions
+
+Execute in sequence:
+1. `/prp-core-new-branch {{args}}`
+2. `/prp-core-create {{args}}`
+3. `/prp-core-execute` (use PRP from step 2)
+4. `/prp-core-commit`
+5. `/prp-core-pr` (generate title from feature)
+
+Stop if any fails.
+
+## Report
+
+Output summary of completed workflow including:
+- Branch name created
+- PRP file path
+- Commit hash
+- PR URL
+"""
