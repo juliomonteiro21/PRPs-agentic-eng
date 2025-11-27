@@ -3,53 +3,53 @@ description = "Cria um pull request bem estruturado com descrição e contexto a
 prompt = """
 # Create Pull Request
 
-Create a well-structured pull request with proper description and context.
+Crie um pull request bem estruturado com descrição e contexto adequados.
 
-## PR Title (if provided)
+## Título do PR (se fornecido)
 {{args}}
 
-## Process
+## Processo
 
-1. **Prepare Branch**
+1. **Preparar Branch**
    ```bash
-   # Check current branch
+   # Verificar branch atual
    git branch --show-current
    
-   # Ensure we're not on main
-   # If on main, create a feature branch
+   # Garanta que não estamos na main
+   # Se na main, crie uma branch de feature
    ```
 
-2. **Review Changes**
+2. **Revisar Alterações**
    ```bash
-   # See what will be included
+   # Ver o que será incluído
    git status
    git diff main...HEAD
    ```
 
-3. **Create Commits**
-   - Stage relevant files
-   - Create logical, atomic commits if not already done
-   - Write clear commit messages following conventional commits, do not include any reference to cluade, written by clade etc:
-     - `feat:` for new features
-     - `fix:` for bug fixes
-     - `docs:` for documentation
-     - `test:` for tests
-     - `refactor:` for refactoring
+3. **Criar Commits**
+   - Adicione (Stage) arquivos relevantes
+   - Crie commits lógicos e atômicos se já não feito
+   - Escreva mensagens de commit claras seguindo conventional commits, não inclua nenhuma referência a claude, escrito por claude etc:
+     - `feat:` para novas features
+     - `fix:` para correções de bugs
+     - `docs:` para documentação
+     - `test:` para testes
+     - `refactor:` para refatoração
 
-4. **Push to Remote**
+4. **Push para Remoto**
    ```bash
    git push -u origin HEAD
    ```
 
-5. **Create PR**
+5. **Criar PR**
    ```bash
    gh pr create --title "{{args}}" --body "$(cat <<'EOF'
    ## Summary
-   [Brief description of what this PR does]
+   [Breve descrição do que este PR faz]
    
    ## Changes
-   - [List key changes]
-   - [Be specific]
+   - [Liste as principais mudanças]
+   - [Seja específico]
    
    ## Type of Change
    - [ ] Bug fix
@@ -69,21 +69,21 @@ Create a well-structured pull request with proper description and context.
    - [ ] No console.logs or debug code
    
    ## Screenshots (if applicable)
-   [Add screenshots for UI changes]
+   [Adicione screenshots para mudanças de UI]
    
    ## Additional Context
-   [Any extra information reviewers should know]
+   [Qualquer informação extra que os revisores devem saber]
    EOF
    )"
    ```
 
-6. **Post-Creation**
-   - Add labels if needed: `gh pr edit --add-label "feature,needs-review"`
-   - Request reviewers if known
-   - Link to related issues
+6. **Pós-Criação**
+   - Adicione labels se necessário: `gh pr edit --add-label "feature,needs-review"`
+   - Solicite revisores se conhecidos
+   - Link para issues relacionadas
 
-Remember to:
-- Keep PRs focused and small
-- Provide context for reviewers
-- Test thoroughly before creating PR
+Lembre-se de:
+- Manter PRs focados e pequenos
+- Fornecer contexto para revisores
+- Testar exaustivamente antes de criar o PR
 """

@@ -5,9 +5,9 @@ prompt = """
 
 Feature: {{args}}
 
-## Task: Create detailed API contract specification for backend/frontend coordination
+## Tarefa: Criar especificação detalhada de contrato de API para coordenação backend/frontend
 
-1. **Define RESTful endpoints**:
+1. **Definir endpoints RESTful**:
 
    ```yaml
    Base URL: /api/v1/{feature}
@@ -35,14 +35,14 @@ Feature: {{args}}
      Response: 204 No Content
    ```
 
-2. **Define request/response DTOs**:
+2. **Definir DTOs de requisição/resposta**:
 
    ```typescript
    // Request DTO (for POST/PUT)
    interface {Feature}Request {
      name: string;        // min: 2, max: 100
      description?: string; // max: 1000
-     // Add domain-specific fields
+     // Adicione campos específicos do domínio
    }
 
    // Response DTO (for GET)
@@ -52,7 +52,7 @@ Feature: {{args}}
      description?: string;
      createdAt: string;   // ISO 8601
      updatedAt: string;   // ISO 8601
-     // Add computed fields
+     // Adicione campos computados
    }
 
    // Page response wrapper
@@ -65,7 +65,7 @@ Feature: {{args}}
    }
    ```
 
-3. **Define error responses**:
+3. **Definir respostas de erro**:
 
    ```json
    {
@@ -83,7 +83,7 @@ Feature: {{args}}
    }
    ```
 
-4. **Define validation rules**:
+4. **Definir regras de validação**:
    - Backend: Bean Validation annotations
    - Frontend: Matching Zod schemas
 
@@ -94,23 +94,23 @@ Feature: {{args}}
    date: ISO 8601 format
    ```
 
-5. **Define status codes**:
+5. **Definir códigos de status**:
    - 200: OK (GET, PUT)
    - 201: Created (POST)
    - 204: No Content (DELETE)
-   - 400: Bad Request (validation)
+   - 400: Bad Request (validação)
    - 404: Not Found
-   - 409: Conflict (duplicate)
+   - 409: Conflict (duplicado)
    - 500: Internal Server Error
 
-6. **Integration requirements**:
-   - CORS: Allow frontend origin
+6. **Requisitos de Integração**:
+   - CORS: Permitir origem frontend
    - Content-Type: application/json
-   - Authentication: Bearer token (if needed)
-   - Pagination: Spring Pageable format
-   - Sorting: field,direction (e.g., "name,asc")
+   - Authentication: Bearer token (se necessário)
+   - Pagination: Formato Spring Pageable
+   - Sorting: field,direction (ex: "name,asc")
 
-7. **Backend implementation notes**:
+7. **Notas de implementação Backend**:
 
    ```java
    // Entity fields match response DTO
@@ -119,7 +119,7 @@ Feature: {{args}}
    // Service layer validation
    ```
 
-8. **Frontend implementation notes**:
+8. **Notas de implementação Frontend**:
    ```typescript
    // Zod schemas match validation rules
    // API client with base configuration
@@ -127,7 +127,7 @@ Feature: {{args}}
    // Error handling utilities
    ```
 
-Save this contract as: `PRPs/contracts/{feature}-api-contract.md`
+Salve este contrato como: `PRPs/contracts/{feature}-api-contract.md`
 
-Share this file between backend and frontend teams for alignment.
+Compartilhe este arquivo entre os times de backend e frontend para alinhamento.
 """

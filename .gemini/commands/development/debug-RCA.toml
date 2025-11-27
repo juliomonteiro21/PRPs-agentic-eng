@@ -3,110 +3,110 @@ description = "Depura e diagnostica sistematicamente um problema relatado."
 prompt = """
 # Debug Issue
 
-Systematically debug and diagnose the reported problem.
+Depure e diagnostique sistematicamente o problema relatado.
 
-## Problem Description
+## Descrição do Problema
 
 {{args}}
 
-## Debugging Process
+## Processo de Depuração
 
-1. **Reproduce the Issue**
-   - Get exact steps to reproduce
-   - Verify you can see the same problem
-   - Note any error messages or logs
-   - Document the expected vs actual behavior
+1. **Reproduzir o Problema**
+   - Obtenha passos exatos para reproduzir
+   - Verifique se você consegue ver o mesmo problema
+   - Note quaisquer mensagens de erro ou logs
+   - Documente o comportamento esperado vs real
 
-2. **Gather Information**
+2. **Reunir Informações**
 
    ```bash
-   # Check recent changes
+   # Verifique alterações recentes
    git log --oneline -10
 
-   # Look for error patterns in logs
-   # Search for related error messages
+   # Procure por padrões de erro nos logs
+   # Pesquise por mensagens de erro relacionadas
    ```
 
-3. **Isolate the Problem**
-   - **Binary Search**: Comment out code sections to narrow down
-   - **Git Bisect**: Find when the bug was introduced
-   - **Logging**: Add strategic log statements
-   - **Debugger**: Set breakpoints if applicable
+3. **Isolar o Problema**
+   - **Busca Binária**: Comente seções de código para estreitar
+   - **Git Bisect**: Encontre quando o bug foi introduzido
+   - **Logging**: Adicione declarações de log estratégicas
+   - **Debugger**: Defina breakpoints se aplicável
 
-4. **Common Debugging Strategies**
+4. **Estratégias Comuns de Depuração**
 
-   ### For Runtime Errors
-   - Read the full stack trace
-   - Identify the exact line causing the error
-   - Check variable values at that point
-   - Verify assumptions about data types
+   ### Para Erros de Runtime
+   - Leia o stack trace completo
+   - Identifique a linha exata causando o erro
+   - Verifique valores de variáveis naquele ponto
+   - Verifique suposições sobre tipos de dados
 
-   ### For Logic Errors
-   - Add print/log statements to trace execution
-   - Verify each step produces expected results
-   - Check boundary conditions
-   - Test with minimal reproducible example
+   ### Para Erros de Lógica
+   - Adicione declarações print/log para rastrear execução
+   - Verifique se cada passo produz resultados esperados
+   - Verifique condições de borda
+   - Teste com exemplo mínimo reproduzível
 
-   ### For Performance Issues
-   - Add timing measurements
-   - Check for N+1 queries
-   - Look for inefficient algorithms
-   - Profile if necessary
+   ### Para Problemas de Performance
+   - Adicione medições de tempo
+   - Verifique por queries N+1
+   - Procure por algoritmos ineficientes
+   - Profile se necessário
 
-   ### For Integration Issues
-   - Verify external service is accessible
-   - Check authentication/credentials
-   - Validate request/response formats
-   - Test with curl/Postman first
+   ### Para Problemas de Integração
+   - Verifique se serviço externo é acessível
+   - Verifique autenticação/credenciais
+   - Valide formatos de requisição/resposta
+   - Teste com curl/Postman primeiro
 
-5. **Root Cause Analysis**
-   - Why did this happen?
-   - Why wasn't it caught earlier?
-   - Are there similar issues elsewhere?
-   - How can we prevent this class of bugs?
+5. **Análise de Causa Raiz (RCA)**
+   - Por que isso aconteceu?
+   - Por que não foi pego antes?
+   - Existem problemas similares em outro lugar?
+   - Como podemos prevenir essa classe de bugs?
 
-6. **Implement Fix**
-   - Fix the root cause, not just symptoms
-   - Add defensive programming if needed
-   - Consider edge cases
-   - Keep fix minimal and focused, follow KISS
+6. **Implementar Correção**
+   - Corrija a causa raiz, não apenas sintomas
+   - Adicione programação defensiva se necessário
+   - Considere casos de borda
+   - Mantenha a correção mínima e focada, siga KISS
 
-7. **Verify Resolution**
-   - Confirm original issue is fixed
-   - Check for regression
-   - Test related functionality
-   - Add test to prevent recurrence
+7. **Verificar Resolução**
+   - Confirme que o problema original foi corrigido
+   - Verifique por regressão
+   - Teste funcionalidade relacionada
+   - Adicione teste para prevenir recorrência
 
-8. **Document Findings**
+8. **Documentar Descobertas**
 
    ```markdown
    ## Debug Summary
 
    ### Issue
 
-   [What was broken]
+   [O que estava quebrado]
 
    ### Root Cause
 
-   [Why it was broken]
+   [Por que estava quebrado]
 
    ### Fix
 
-   [What was changed]
+   [O que foi alterado]
 
    ### Prevention
 
-   [How to avoid similar issues]
+   [Como evitar problemas similares]
    ```
 
-## Debug Checklist
+## Checklist de Depuração
 
-- [ ] Issue reproduced locally
-- [ ] Root cause identified
-- [ ] Fix implemented
-- [ ] Tests added/updated
-- [ ] No regressions introduced
-- [ ] Documentation updated if needed
+- [ ] Problema reproduzido localmente
+- [ ] Causa raiz identificada
+- [ ] Correção implementada
+- [ ] Testes adicionados/atualizados
+- [ ] Nenhuma regressão introduzida
+- [ ] Documentação atualizada se necessário
 
-Remember: The goal is not just to fix the bug, but to understand why it happened and prevent similar issues in the future.
+Lembre-se: O objetivo não é apenas corrigir o bug, mas entender por que aconteceu e prevenir problemas similares no futuro.
 """

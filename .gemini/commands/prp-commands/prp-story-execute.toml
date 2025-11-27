@@ -3,93 +3,93 @@ description = "Executa um PRP de história com implementação focada em tarefas
 prompt = """
 # Execute Story PRP
 
-## PRP File: {{args}}
+## Arquivo PRP: {{args}}
 
-## Mission
+## Missão
 
-Execute a story/task PRP through **sequential task completion** with immediate validation.
+Execute um PRP de história/tarefa através da **conclusão sequencial de tarefas** com validação imediata.
 
-**Execution Philosophy**: Complete one task, validate it, then move to the next. No task left behind.
+**Filosofia de Execução**: Complete uma tarefa, valide-a, então mova para a próxima. Nenhuma tarefa deixada para trás.
 
-## Execution Process
+## Processo de Execução
 
-### 1. Load Story PRP
+### 1. Carregar PRP de História
 
-- Read the specified story PRP file
-- Understand the original story intent
-- Review all context references
-- Note validation commands for each task
+- Leia o arquivo PRP da história especificado
+- Entenda a intenção original da história
+- Revise todas as referências de contexto
+- Note comandos de validação para cada tarefa
 
-### 2. Pre-Implementation Check
+### 2. Verificação Pré-Implementação
 
-- Ultrathink about the story intent and task requirements
-- Verify all referenced files exist
-- Check that patterns mentioned are accessible
-- Ensure development environment is ready
-- Run any pre-requisite setup commands
+- Pense muito bem (Ultrathink) sobre a intenção da história e requisitos da tarefa
+- Verifique se todos os arquivos referenciados existem
+- Verifique se os padrões mencionados são acessíveis
+- Garanta que o ambiente de desenvolvimento está pronto
+- Execute quaisquer comandos de configuração pré-requisitos
 
-### 3. Task-by-Task Implementation
+### 3. Implementação Tarefa-por-Tarefa
 
-For each task in the PRP:
+Para cada tarefa no PRP:
 
-**a) Understand Task**
+**a) Entenda a Tarefa**
 
-- Read task requirements completely
-- Review referenced patterns
-- Check gotchas and constraints
+- Leia os requisitos da tarefa completamente
+- Revise padrões referenciados
+- Verifique pegadinhas (gotchas) e restrições
 
-**b) Implement Task**
+**b) Implemente a Tarefa**
 
-- Follow the specified pattern
-- Use the indicated naming conventions
-- Apply the documented approach
-- Handle edge cases mentioned
+- Siga o padrão especificado
+- Use as convenções de nomenclatura indicadas
+- Aplique a abordagem documentada
+- Trate casos de borda mencionados
 
-**c) Validate Immediately**
+**c) Valide Imediatamente**
 
-- Run the task's validation command
-- If validation fails, fix and re-validate
-- Don't proceed until current task passes
+- Execute o comando de validação da tarefa
+- Se a validação falhar, corrija e revalide
+- Não prossiga até que a tarefa atual passe
 
-**d) Mark Complete**
+**d) Marque como Completo**
 
-- Update todo list to track progress
-- Document any deviations if necessary
+- Atualize a lista de tarefas (todo list) para rastrear progresso
+- Documente quaisquer desvios se necessário
 
-### 4. Full Validation
+### 4. Validação Completa
 
-After all tasks complete:
+Após todas as tarefas concluídas:
 
-- Run the validation gates from PRP
-- Execute comprehensive test suite
-- Verify all acceptance criteria met
+- Execute os gates de validação do PRP
+- Execute a suíte de testes abrangente
+- Verifique se todos os critérios de aceitação foram atendidos
 
-### 5. Completion
+### 5. Conclusão
 
-- Work through completion checklist
-- Ensure story requirements satisfied
-- Move completed PRP to PRPs/completed/ create the folder if it does not exist
+- Trabalhe através do checklist de conclusão
+- Garanta que requisitos da história foram satisfeitos
+- Mova o PRP concluído para PRPs/completed/ crie a pasta se ela não existir
 
-## Execution Rules
+## Regras de Execução
 
-**Validation Gates**: Each task must pass validation, iterate until passed
-**Pattern Adherence**: Follow existing patterns, don't create new ones
-**No Shortcuts**: Complete all validation steps
+**Gates de Validação**: Cada tarefa deve passar na validação, itere até passar
+**Adesão a Padrão**: Siga padrões existentes, não crie novos
+**Sem Atalhos**: Complete todos os passos de validação
 
-## Failure Handling
+## Tratamento de Falha
 
-When a task fails validation:
+Quando uma tarefa falha na validação:
 
-1. Read the error message carefully
-2. Check the pattern reference again
-3. Validate it by investigating the codebase
-4. Fix and re-validate
-5. If stuck, check similar implementations
+1. Leia a mensagem de erro cuidadosamente
+2. Verifique a referência do padrão novamente
+3. Valide investigando o codebase
+4. Corrija e revalide
+5. Se estiver preso, verifique implementações similares
 
-## Success Criteria
+## Critérios de Sucesso
 
-- Every validation command passes
-- Full test suite green
-- Story acceptance criteria met
-- Code follows project conventions
+- Todos os comandos de validação passam
+- Suíte de testes completa verde
+- Critérios de aceitação da história atendidos
+- Código segue convenções do projeto
 """

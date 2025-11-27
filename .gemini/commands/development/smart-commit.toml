@@ -1,47 +1,47 @@
 description = "Analisa as alterações e cria um commit git inteligente."
 
 prompt = """
-additional instructions = {{args}}
+instruções adicionais = {{args}}
 
-type = "feat", "fix", "docs", "style", "refactor", "perf", "test", "chore"
+tipo = "feat", "fix", "docs", "style", "refactor", "perf", "test", "chore"
 
 # Smart Git CommitPRPs/ai_docs
 
-Please help me create a git commit by:
+Por favor me ajude a criar um commit git:
 
-1. First, check the current git status and analyze what changed:
+1. Primeiro, verifique o status atual do git e analise o que mudou:
 
 ```bash
 git status
 git diff --staged
 ```
 
-2. If no files are staged, show me the changes and help me decide what to stage:
+2. Se nenhum arquivo estiver staged, mostre-me as alterações e me ajude a decidir o que adicionar (stage):
 
 ```bash
 git diff
 git status -s
 ```
 
-3. Based on the changes, suggest:
+3. Com base nas alterações, sugira:
 
-- The appropriate commit type (feat/fix/docs/style/refactor/perf/test/chore)
-- A concise, descriptive commit message following conventional commits
-- If the changes are complex, suggest breaking into multiple commits
+- O tipo de commit apropriado (feat/fix/docs/style/refactor/perf/test/chore)
+- Uma mensagem de commit concisa e descritiva seguindo conventional commits
+- Se as alterações forem complexas, sugira quebrar em múltiplos commits
 
-4. The commit format should be:
+4. O formato do commit deve ser:
 
-$type: description for simple commits
-For complex changes, include a body explaining what and why
+$type: descrição para commits simples
+Para alterações complexas, inclua um corpo explicando o que e porquê
 
-5. After showing me the suggested commit message, ask if I want to:
+5. Após me mostrar a mensagem de commit sugerida, pergunte se eu quero:
 
-- Use it as-is
-- Modify it
-- Add more details to the body
-- Stage different files
+- Usá-la como está
+- Modificá-la
+- Adicionar mais detalhes ao corpo
+- Adicionar (stage) arquivos diferentes
 
-6. Once approved, create the commit and show me the result.
+6. Uma vez aprovado, crie o commit e me mostre o resultado.
 
-7. Finally, ask if I want to push or create a PR.
+7. Finalmente, pergunte se eu quero fazer push ou criar um PR.
 """

@@ -5,138 +5,138 @@ prompt = """
 
 ## Story/Task: {{args}}
 
-## Mission
+## Missão
 
-Transform a user story or task into a **tactical implementation PRP** through systematic codebase analysis and task decomposition.
+Transformar uma user story ou tarefa em um **PRP de implementação tática** através de análise sistemática do codebase e decomposição de tarefas.
 
-We do not write any code in this step, the goal is to create a detailed context engineered implementation plan for the implementation agent.
+Não escrevemos nenhum código neste passo, o objetivo é criar um plano de implementação detalhado com engenharia de contexto para o agente de implementação.
 
-**Key Principle**: We must first gather the context about the story/task before proceeding with the analysis.
+**Princípio Chave**: Devemos primeiro reunir o contexto sobre a história/tarefa antes de prosseguir com a análise.
 
-When we understand the story/task, we can proceed with the codebase analysis. We systematically dig deep into the codebase to gather intelligence and identify patterns and implementation points. We then use this information to create a PRP that can be executed by a coding agent.
+Quando entendermos a história/tarefa, podemos prosseguir com a análise do codebase. Nós escavamos fundo sistematicamente no codebase para reunir inteligência e identificar padrões e pontos de implementação. Então usamos essa informação para criar um PRP que pode ser executado por um agente de codificação.
 
-The contents of the created PRP should encapsulate all the information the agent needs to complete the story/task in one pass.
+O conteúdo do PRP criado deve encapsular toda a informação que o agente precisa para completar a história/tarefa em uma única passagem.
 
-Remember that subagents will only receive their details from you, the user has no way of interacting with the subagents. so you need to share all the relevant context to the subagent in the subagent prompt and in the TODO that is shared with the particular agent.
+Lembre-se que subagentes só receberão seus detalhes de você, o usuário não tem como interagir com os subagentes. Então você precisa compartilhar todo o contexto relevante para o prompt do subagente e no TODO que é compartilhado com o agente particular.
 
-Create detailed todos and spawn parallel subagents to analyze (Use specialized subagents when apropriate):
+Crie todos detalhados e gere subagentes paralelos para analisar (Use subagentes especializados quando apropriado):
 
-## Analysis Process
+## Processo de Análise
 
-### Phase 1: Story Decomposition
+### Fase 1: Decomposição da História
 
-Analyze the story to determine:
+Analise a história para determinar:
 
-- **Story/Task Type**: Feature/Bug/Enhancement/Refactor
-- **Complexity**: Low, Medium, High
-- **Affected Systems**: Which components/services need changes
+- **Tipo de História/Tarefa**: Feature/Bug/Enhancement/Refactor
+- **Complexidade**: Baixa, Média, Alta
+- **Sistemas Afetados**: Quais componentes/serviços precisam de mudanças
 
-Get a deep understanding about the story/task before proceeding so that you can effectively guide the rest of the process.
+Tenha um entendimento profundo sobre a história/tarefa antes de prosseguir para que você possa guiar efetivamente o resto do processo.
 
-### Phase 2: Codebase Intelligence Gathering
+### Fase 2: Coleta de Inteligência do Codebase
 
-**1. Project Structure Analysis**
+**1. Análise da Estrutura do Projeto**
 
-- Detect primary language(s) and frameworks
-- Map directory structure and conventions to identify integration points for the story/task
-- Identify service/component boundaries
-- Find configuration files and environment setup
+- Detecte linguagem(ns) primária(s) e frameworks
+- Mapeie estrutura de diretórios e convenções para identificar pontos de integração para a história/tarefa
+- Identifique limites de serviço/componente
+- Encontre arquivos de configuração e configuração de ambiente
 
-**2. Pattern Recognition**
+**2. Reconhecimento de Padrões**
 
-- Search for similar implementations in codebase
-- Identify coding conventions (naming, structure, error handling) start in CLAUDE.md AGENTS.md or relevant rules files such as .cursorrules
-- Extract common patterns for the story's domain that should be added to the PRP as context for the implementation agent.
-- Note anti-patterns to avoid
+- Procure por implementações similares no codebase
+- Identifique convenções de codificação (nomenclatura, estrutura, tratamento de erro) comece em GEMINI.md AGENTS.md ou arquivos de regras relevantes como .cursorrules
+- Extraia padrões comuns para o domínio da história que devem ser adicionados ao PRP como contexto para o agente de implementação.
+- Note anti-padrões para evitar
 
-**3. Dependency Analysis**
+**3. Análise de Dependências**
 
-- Catalog external libraries used if relevant to the story/task (check package.json, pyproject.toml, go.mod, etc.)
-- Understand how libraries are integrated
-- Find relevant documentation in PRPs/ai_docs/ if shared, ai_docs directory is used by the user to paste in relevant additional context that may be relevant to our story/task
+- Catalogue bibliotecas externas usadas se relevante para a história/tarefa (verifique package.json, pyproject.toml, go.mod, etc.)
+- Entenda como bibliotecas são integradas
+- Encontre documentação relevante em PRPs/ai_docs/ se compartilhado, o diretório ai_docs é usado pelo usuário para colar contexto adicional relevante que pode ser relevante para nossa história/tarefa
 
-**4. Testing Patterns**
+**4. Padrões de Teste**
 
-- Identify test framework and structure
-- Find similar test examples and test setup
-- Suggest test cases and scenarios
+- Identifique framework e estrutura de teste
+- Encontre exemplos de teste similares e configuração de teste
+- Sugira casos de teste e cenários
 
-**5. Integration Points**
+**5. Pontos de Integração**
 
-- Identify files that will need updates
-- Identify if new files needs to be created and where to create them
-- Find router/API registration patterns
-- Understand database/model patterns if relevant
+- Identifique arquivos que precisarão de atualizações
+- Identifique se novos arquivos precisam ser criados e onde criá-los
+- Encontre padrões de registro de router/API
+- Entenda padrões de banco de dados/modelos se relevante
 
-### Phase 3: Think harder about the story and its components.
+### Fase 3: Pense mais forte sobre a história e seus componentes.
 
-Really think hard about everything you just learned during the research phases.
+Realmente pense muito bem sobre tudo que você acabou de aprender durante as fases de pesquisa.
 
-### Phase 4: PRP Task Generation
+### Fase 4: Geração de Tarefas do PRP
 
-Transform analysis into concrete tasks:
+Transforme análise em tarefas concretas:
 
-Read and understand the template @PRPs/templates/prp_story_task.md
+Leia e entenda o modelo @PRPs/templates/prp_story_task.md
 
-**Task Rules**:
+**Regras de Tarefa**:
 
-1. Each task is atomic and independently testable
-2. Tasks are ordered by dependency
-3. Use action verbs that are information dense: CREATE, UPDATE, ADD, REMOVE, REFACTOR, MIRROR
-4. Include specific implementation details from codebase analysis
-5. Every task has an executable validation command
+1. Cada tarefa é atômica e testável independentemente
+2. Tarefas são ordenadas por dependência
+3. Use verbos de ação que são densos em informação: CREATE, UPDATE, ADD, REMOVE, REFACTOR, MIRROR
+4. Inclua detalhes de implementação específicos da análise do codebase
+5. Cada tarefa tem um comando de validação executável
 
-**Task Action Types**:
+**Tipos de Ação de Tarefa**:
 
-We use the concept of information dense keywords to describe the action to be taken, below is a guidance.
-But you can use your own words to describe the action to be taken as long as you follow this same principle.
+Usamos o conceito de palavras-chave densas em informação para descrever a ação a ser tomada, abaixo está um guia.
+Mas você pode usar suas próprias palavras para descrever a ação a ser tomada desde que siga este mesmo princípio.
 
-Examples:
+Exemplos:
 
-- **CREATE**: New files/components
-- **UPDATE**: Modify existing files
-- **ADD**: Insert new functionality into existing code
-- **REMOVE**: Delete deprecated code
-- **REFACTOR**: Restructure without changing behavior
-- **MIRROR**: Mirror existing pattern or functionality that exists elsewhere in the codebase
+- **CREATE**: Novos arquivos/componentes
+- **UPDATE**: Modificar arquivos existentes
+- **ADD**: Inserir nova funcionalidade em código existente
+- **REMOVE**: Deletar código depreciado
+- **REFACTOR**: Reestruturar sem mudar comportamento
+- **MIRROR**: Espelhar padrão ou funcionalidade existente que existe em outro lugar no codebase
 
-### Phase 5: Validation Design
+### Fase 5: Design de Validação
 
-For each task, design validation that:
+Para cada tarefa, projete validação que:
 
-- Can run immediately after task completion
-- Provides clear pass/fail feedback
-- Uses project-specific commands discovered in analysis
+- Pode rodar imediatamente após conclusão da tarefa
+- Fornece feedback claro de passa/falha
+- Usa comandos específicos do projeto descobertos na análise
 
-## Quality Criteria
+## Critérios de Qualidade
 
-### Task Clarity
+### Clareza da Tarefa
 
-- [ ] The PRP is clear and concise and follows KISS principle
-- [ ] Each task has clear action and target
-- [ ] Implementation details reference specific patterns
-- [ ] Validation commands are executable
+- [ ] O PRP é claro e conciso e segue o princípio KISS
+- [ ] Cada tarefa tem ação e alvo claros
+- [ ] Detalhes de implementação referenciam padrões específicos
+- [ ] Comandos de validação são executáveis
 
-### Context Completeness
+### Completude de Contexto
 
-- [ ] All necessary patterns identified
-- [ ] External library usage documented
-- [ ] Integration points mapped
-- [ ] External context references populated
+- [ ] Todos os padrões necessários identificados
+- [ ] Uso de biblioteca externa documentado
+- [ ] Pontos de integração mapeados
+- [ ] Referências de contexto externo preenchidas
 
-### Story Coverage
+### Cobertura da História
 
-- [ ] All acceptance criteria addressed
-- [ ] Edge cases considered
-- [ ] Error handling included where needed
+- [ ] Todos os critérios de aceitação abordados
+- [ ] Casos de borda considerados
+- [ ] Tratamento de erro incluído onde necessário
 
-## Output
+## Saída
 
-Save as: `PRPs/story_{kebab-case-summary}.md`
+Salve como: `PRPs/story_{kebab-case-summary}.md`
 
-## Success Metrics
+## Métricas de Sucesso
 
-**Implementation Ready**: Another developer could execute these tasks without additional context
-**Validation Complete**: Every task has atleast one working validation command
-**Pattern Consistent**: Tasks follow existing codebase conventions
+**Implementation Ready**: Outro desenvolvedor poderia executar estas tarefas sem contexto adicional
+**Validation Complete**: Cada tarefa tem pelo menos um comando de validação funcional
+**Pattern Consistent**: Tarefas seguem convenções de codebase existentes
 """
