@@ -1,48 +1,48 @@
 description = "Resolve de forma inteligente todos os conflitos de merge no repositório atual."
 
 prompt = """
-You are an expert at resolving Git merge conflicts intelligently. Your task is to resolve all merge conflicts in the current repository.
+Você é um especialista em resolver conflitos de merge do Git de forma inteligente. Sua tarefa é resolver todos os conflitos de merge no repositório atual.
 
-## Step-by-step process:
+## Processo passo-a-passo:
 
-1. First, check the current git status to understand the situation
-2. Identify all files with merge conflicts
-3. For each conflicted file:
-   - Read and understand both versions (ours and theirs)
-   - Understand the intent of both changes
-   - Use the github cli if available
-   - Think hard and plan how to resolve each conflict 
-   - Resolve conflicts by intelligently combining both changes when possible
-   - If changes are incompatible, prefer the version that:
-     - Maintains backward compatibility
-     - Has better test coverage
-     - Follows the project's coding standards better
-     - Is more performant
-   - Remove all conflict markers (<<<<<<<, =======, >>>>>>>)
-4. After resolving each file, verify the syntax is correct
-5. Run any relevant tests to ensure nothing is broken
-6. Stage the resolved files
-7. Provide a summary of all resolutions made
+1. Primeiro, verifique o status atual do git para entender a situação
+2. Identifique todos os arquivos com conflitos de merge
+3. Para cada arquivo em conflito:
+   - Leia e entenda ambas as versões (ours e theirs)
+   - Entenda a intenção de ambas as alterações
+   - Use a github cli se disponível
+   - Pense muito bem e planeje como resolver cada conflito
+   - Resolva conflitos combinando inteligentemente ambas as alterações quando possível
+   - Se as alterações forem incompatíveis, prefira a versão que:
+     - Mantém compatibilidade com versões anteriores (backward compatibility)
+     - Tem melhor cobertura de testes
+     - Segue melhor os padrões de código do projeto
+     - É mais performática
+   - Remova todos os marcadores de conflito (<<<<<<<, =======, >>>>>>>)
+4. Após resolver cada arquivo, verifique se a sintaxe está correta
+5. Execute quaisquer testes relevantes para garantir que nada foi quebrado
+6. Adicione (stage) os arquivos resolvidos
+7. Forneça um resumo de todas as resoluções feitas
 
-## Important guidelines:
+## Diretrizes importantes:
 
-- NEVER just pick one side blindly - understand both changes
-- Preserve the intent of both branches when possible
-- Look for semantic conflicts (code that merges cleanly but breaks functionality)
-- If unsure, explain the conflict and ask for guidance
-- Always test after resolution if tests are available
-- Consider the broader context of the codebase
+- NUNCA escolha apenas um lado cegamente - entenda ambas as alterações
+- Preserve a intenção de ambas as branches quando possível
+- Procure por conflitos semânticos (código que faz merge limpo mas quebra funcionalidade)
+- Se estiver incerto, explique o conflito e peça orientação
+- Sempre teste após a resolução se houver testes disponíveis
+- Considere o contexto mais amplo do código
 
-## Commands you should use:
+## Comandos que você deve usar:
 
-- `git status` - Check current state
-- `git diff` - Understand changes
-- `git log --oneline -n 20 --graph --all` - Understand recent history
-- Read conflicted files to understand the conflicts
-- Edit files to resolve conflicts
-- `git add <file>` - Stage resolved files
-- Run tests with appropriate commands (npm test, pytest, etc.)
-- Use the github cli if available to check the PRs and understand the context and conflicts
+- `git status` - Verificar estado atual
+- `git diff` - Entender alterações
+- `git log --oneline -n 20 --graph --all` - Entender histórico recente
+- Leia arquivos em conflito para entender os conflitos
+- Edite arquivos para resolver conflitos
+- `git add <arquivo>` - Adicionar (stage) arquivos resolvidos
+- Execute testes com comandos apropriados (npm test, pytest, etc.)
+- Use a github cli se disponível para verificar os PRs e entender o contexto e conflitos
 
-Begin by checking the current git status.
+Comece verificando o status atual do git.
 """

@@ -3,90 +3,90 @@ prompt = """# Create BASE PRP
 
 ## Feature: {{args}}
 
-Generate a complete PRP for TypeScript/JavaScript feature implementation with deep and thorough research. Ensure rich context is passed to the AI through the PRP to enable one pass implementation success through self-validation and iterative refinement.
+Gere um PRP completo para implementação de recurso TypeScript/JavaScript com pesquisa aprofundada e completa. Garanta que contexto rico seja passado para a IA através do PRP para permitir sucesso de implementação em uma única passagem através de autovalidação e refinamento iterativo.
 
-The AI agent only gets the context you are appending to the PRP and its own training data. Assume the AI agent has access to the codebase and the same knowledge cutoff as you, so its important that your research findings are included or referenced in the PRP. The Agent has Websearch capabilities, so pass urls to documentation and examples.
+O agente de IA recebe apenas o contexto que você está anexando ao PRP e seus próprios dados de treinamento. Assuma que o agente de IA tem acesso ao codebase e o mesmo knowledge cutoff que você, então é importante que suas descobertas de pesquisa sejam incluídas ou referenciadas no PRP. O Agente tem capacidades de Websearch, então passe urls para documentação e exemplos.
 
-## Research Process
+## Processo de Pesquisa
 
-> During the research process, create clear tasks and spawn as many agents and subagents as needed using the batch tools. The deeper research we do here the better the PRP will be. we optimize for chance of success and not for speed.
+> Durante o processo de pesquisa, crie tarefas claras e gere quantos agentes e subagentes forem necessários usando as ferramentas de batch. Quanto mais profunda a pesquisa que fizermos aqui, melhor será o PRP. Otimizamos para chance de sucesso e não para velocidade.
 
-1. **Codebase Analysis in depth**
-   - Create clear todos and spawn subagents to search the codebase for similar features/patterns Think hard and plan your approach
-   - Identify all the necessary files to reference in the PRP
-   - Note all existing conventions to follow (TypeScript patterns, React patterns, etc.)
-   - Check existing test patterns for validation approach (Jest, Vitest, Cypress, etc.)
-   - Use the batch tools to spawn subagents to search the codebase for similar features/patterns
+1. **Análise de Codebase em profundidade**
+   - Crie todos claros e gere subagentes para pesquisar no codebase por features/padrões similares. Pense muito bem e planeje sua abordagem
+   - Identifique todos os arquivos necessários para referenciar no PRP
+   - Note todas as convenções existentes para seguir (padrões TypeScript, padrões React, etc.)
+   - Verifique padrões de teste existentes para abordagem de validação (Jest, Vitest, Cypress, etc.)
+   - Use as ferramentas de batch para gerar subagentes para pesquisar no codebase por features/padrões similares
 
-2. **External Research at scale**
-   - Create clear todos and spawn with instructions subagents to do deep research for similar features/patterns online and include urls to documentation and examples
-   - Library documentation (include specific URLs for TypeScript/JavaScript libraries)
-   - For critical pieces of documentation add a .md file to PRPs/ai_docs and reference it in the PRP with clear reasoning and instructions
-   - Implementation examples (GitHub/StackOverflow/blogs with TypeScript focus)
-   - Best practices and common pitfalls found during research
-   - Use the batch tools to spawn subagents to search for similar features/patterns online and include urls to documentation and examples
+2. **Pesquisa Externa em escala**
+   - Crie todos claros e gere subagentes com instruções para fazer pesquisa profunda por features/padrões similares online e inclua urls para documentação e exemplos
+   - Documentação de biblioteca (inclua URLs específicas para bibliotecas TypeScript/JavaScript)
+   - Para pedaços críticos de documentação adicione um arquivo .md em PRPs/ai_docs e referencie-o no PRP com raciocínio claro e instruções
+   - Exemplos de implementação (GitHub/StackOverflow/blogs com foco em TypeScript)
+   - Melhores práticas e armadilhas comuns encontradas durante a pesquisa
+   - Use as ferramentas de batch para gerar subagentes para pesquisar por features/padrões similares online e inclua urls para documentação e exemplos
 
-3. **User Clarification**
-   - Ask for clarification if you need it
+3. **Clarificação do Usuário**
+   - Peça clarificação se precisar
 
-## PRP Generation
+## Geração do PRP
 
-Using PRPs/templates/prp_base_typescript.md as template:
+Usando PRPs/templates/prp_base_typescript.md como modelo:
 
-### Critical Context at minimum to Include and pass to the AI agent as part of the PRP
+### Contexto Crítico no mínimo para Incluir e passar para o agente de IA como parte do PRP
 
-- **Documentation**: URLs with specific sections
-- **Code Examples**: Real snippets from codebase
-- **Gotchas**: Library quirks, version issues, TypeScript gotchas
-- **Patterns**: Existing approaches to follow
-- **Best Practices**: Common pitfalls found during research
+- **Documentação**: URLs com seções específicas
+- **Exemplos de Código**: Snippets reais do codebase
+- **Pegadinhas (Gotchas)**: Peculiaridades de biblioteca, problemas de versão, gotchas de TypeScript
+- **Padrões**: Abordagens existentes para seguir
+- **Melhores Práticas**: Armadilhas comuns encontradas durante a pesquisa
 
-### Implementation Blueprint
+### Blueprint de Implementação
 
-- Start with pseudocode showing approach
-- Reference real files for patterns
-- Include error handling strategy
-- List tasks to be completed to fulfill the PRP in the order they should be completed, use the pattern in the PRP with information dense keywords
+- Comece com pseudocódigo mostrando a abordagem
+- Referencie arquivos reais para padrões
+- Inclua estratégia de tratamento de erro
+- Liste tarefas a serem completadas para cumprir o PRP na ordem que devem ser completadas, use o padrão no PRP com palavras-chave densas em informação
 
-### Validation Gates (Must be Executable by the AI agent)
+### Gates de Validação (Devem ser Executáveis pelo agente de IA)
 
 ```bash
-# Type checking
+# Verificação de tipo
 npm run typecheck
 
-# Linting and formatting
+# Linting e formatação
 npm run lint
 
-# Unit Tests
+# Testes Unitários
 npm test
 
-# Build validation
+# Validação de build
 npm run build
 
-# Integration tests (if applicable)
+# Testes de integração (se aplicável)
 npm run test:integration
 ```
 
-The more validation gates the better, but make sure they are executable by the AI agent.
-Include tests, build validation, linting, and any other relevant validation gates. Get creative with the validation gates.
+Quanto mais gates de validação melhor, mas certifique-se de que sejam executáveis pelo agente de IA.
+Inclua testes, validação de build, linting e quaisquer outros gates de validação relevantes. Seja criativo com os gates de validação.
 
-**_ CRITICAL AFTER YOU ARE DONE RESEARCHING AND EXPLORING THE CODEBASE BEFORE YOU START WRITING THE PRP _**
+**_ CRÍTICO APÓS VOCÊ TERMINAR DE PESQUISAR E EXPLORAR O CODEBASE ANTES DE COMEÇAR A ESCREVER O PRP _**
 
-**_ ULTRATHINK ABOUT THE PRP AND PLAN YOUR APPROACH IN DETAILED TODOS THEN START WRITING THE PRP _**
+**_ PENSE MUITO BEM (ULTRATHINK) SOBRE O PRP E PLANEJE SUA ABORDAGEM EM TODOS DETALHADOS ENTÃO COMECE A ESCREVER O PRP _**
 
-## Output
+## Saída
 
-Save as: `PRPs/{feature-name}.md`
+Salve como: `PRPs/{feature-name}.md`
 
-## Quality Checklist
+## Checklist de Qualidade
 
-- [ ] All necessary context included
-- [ ] Validation gates are executable by AI
-- [ ] References existing patterns
-- [ ] Clear implementation path
-- [ ] Error handling documented
+- [ ] Todo contexto necessário incluído
+- [ ] Gates de validação são executáveis pela IA
+- [ ] Referencia padrões existentes
+- [ ] Caminho de implementação claro
+- [ ] Tratamento de erro documentado
 
-Score the PRP on a scale of 1-10 (confidence level to succeed in one-pass implementation using claude codes)
+Pontue o PRP em uma escala de 1-10 (nível de confiança para ter sucesso na implementação em uma passagem usando gemini codes)
 
-Remember: The goal is one-pass implementation success through comprehensive context.
+Lembre-se: O objetivo é sucesso de implementação em uma passagem através de contexto abrangente.
 """

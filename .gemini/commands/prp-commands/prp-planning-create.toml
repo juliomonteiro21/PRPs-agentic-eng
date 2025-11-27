@@ -3,144 +3,144 @@ description = "Transforma ideias iniciais em PRDs (Product Requirement Documents
 prompt = """
 # Create PLANNING PRP (Advanced)
 
-Transform rough ideas into comprehensive PRDs with rich visual documentation.
+Transforme ideias brutas em PRDs abrangentes com rica documentação visual.
 
-## Idea: {{args}}
+## Ideia: {{args}}
 
-## Discovery Process
+## Processo de Descoberta
 
-1. **Concept Expansion**
-   - Break down the core idea
-   - Define success criteria
-   - Map to business goals if provided
+1. **Expansão do Conceito**
+   - Quebre a ideia central
+   - Defina critérios de sucesso
+   - Mapeie para objetivos de negócio se fornecidos
 
-2. **Market & Technical Research**
-   - Do deep web search for the following:
-     - Market analysis
-     - Competitor analysis
-     - Technical feasibility study
-     - Best practice examples
-     - Integration possibilities
+2. **Pesquisa de Mercado e Técnica**
+   - Faça uma busca profunda na web pelo seguinte:
+     - Análise de mercado
+     - Análise de concorrentes
+     - Estudo de viabilidade técnica
+     - Exemplos de melhores práticas
+     - Possibilidades de integração
 
-3. **User Research & Clarification**
-     - Ask user for the following if not provided:
-     - Target user personas?
-     - Key pain points?
-     - Success metrics?
-     - Constraints/requirements?
+3. **Pesquisa de Usuário e Clarificação**
+     - Pergunte ao usuário pelo seguinte se não fornecido:
+     - Personas de usuário alvo?
+     - Principais dores (pain points)?
+     - Métricas de sucesso?
+     - Restrições/requisitos?
 
-## PRD Generation
+## Geração de PRD
 
-Using /PRPs/templates/prp_planning_base.md:
+Usando /PRPs/templates/prp_planning_base.md:
 
-### Visual Documentation Plan
+### Plano de Documentação Visual
 ```yaml
 diagrams_needed:
   user_flows:
-    - Happy path journey
-    - Error scenarios
-    - Edge cases
+    - Jornada caminho feliz (Happy path)
+    - Cenários de erro
+    - Casos de borda
   
   architecture:
-    - System components
-    - Data flow
-    - Integration points
+    - Componentes do sistema
+    - Fluxo de dados
+    - Pontos de integração
   
   sequences:
-    - API interactions
-    - Event flows
-    - State changes
+    - Interações de API
+    - Fluxos de evento
+    - Mudanças de estado
   
   data_models:
-    - Entity relationships
-    - Schema design
-    - State machines
+    - Relacionamentos de entidade
+    - Design de schema
+    - Máquinas de estado
 ```
 
-### Research Integration
-- **Market Analysis**: Include findings in PRD
-- **Technical Options**: Compare approaches
-- **Risk Assessment**: With mitigation strategies
-- **Success Metrics**: Specific, measurable
+### Integração de Pesquisa
+- **Análise de Mercado**: Inclua descobertas no PRD
+- **Opções Técnicas**: Compare abordagens
+- **Avaliação de Risco**: Com estratégias de mitigação
+- **Métricas de Sucesso**: Específicas, mensuráveis
 
-### User Story Development
+### Desenvolvimento de User Story
 ```markdown
-## Epic: [High-level feature]
+## Epic: [Recurso de alto nível]
 
-### Story 1: [User need]
-**As a** [user type]
-**I want** [capability]
-**So that** [benefit]
+### Story 1: [Necessidade do usuário]
+**Como um** [tipo de usuário]
+**Eu quero** [capacidade]
+**Para que** [benefício]
 
-**Acceptance Criteria:**
-- [ ] Specific behavior
-- [ ] Edge case handling
-- [ ] Performance requirement
+**Critérios de Aceitação:**
+- [ ] Comportamento específico
+- [ ] Tratamento de caso de borda
+- [ ] Requisito de performance
 
-**Technical Notes:**
-- Implementation approach
-- API implications
-- Data requirements
+**Notas Técnicas:**
+- Abordagem de implementação
+- Implicações de API
+- Requisitos de dados
 ```
 
-### Implementation Strategy
-- Phases with dependencies (no dates)
-- Priority ordering
-- MVP vs enhanced features
-- Technical prerequisites
+### Estratégia de Implementação
+- Fases com dependências (sem datas)
+- Ordenação por prioridade
+- MVP vs recursos aprimorados
+- Pré-requisitos técnicos
 
-## User Interaction Points
+## Pontos de Interação com Usuário
 
-1. **Idea Validation**
-   - Confirm understanding
-   - Clarify ambiguities
-   - Set boundaries
+1. **Validação de Ideia**
+   - Confirme entendimento
+   - Clarifique ambiguidades
+   - Defina limites
 
-2. **Research Review**
-   - Share findings
-   - Validate assumptions
-   - Adjust direction
+2. **Revisão de Pesquisa**
+   - Compartilhe descobertas
+   - Valide suposições
+   - Ajuste direção
 
-3. **PRD Draft Review**
-   - Architecture approval
-   - Risk acknowledgment
-   - Success metric agreement
+3. **Revisão de Rascunho de PRD**
+   - Aprovação de arquitetura
+   - Reconhecimento de risco
+   - Acordo de métrica de sucesso
 
-## Diagram Guidelines
-- Use Mermaid for all diagrams
-- Include legends where needed
-- Show error paths
-- Annotate complex flows
+## Diretrizes de Diagrama
+- Use Mermaid para todos os diagramas
+- Inclua legendas onde necessário
+- Mostre caminhos de erro
+- Anote fluxos complexos
 
-## Output Structure
+## Estrutura de Saída
 ```markdown
-1. Executive Summary
-2. Problem & Solution
-3. User Stories (with diagrams)
-4. Technical Architecture (with diagrams)
-5. API Specifications
-6. Data Models
-7. Implementation Phases
-8. Risks & Mitigations
-9. Success Metrics
-10. Appendices
+1. Resumo Executivo
+2. Problema e Solução
+3. Histórias de Usuário (com diagramas)
+4. Arquitetura Técnica (com diagramas)
+5. Especificações de API
+6. Modelos de Dados
+7. Fases de Implementação
+8. Riscos e Mitigações
+9. Métricas de Sucesso
+10. Apêndices
 ```
 
-Save as: `PRPs/{feature-name}-prd.md`
+Salve como: `.gemini/PRPs/{feature-name}-prd.md`
 
-## Quality Checklist
-- [ ] Problem clearly articulated
-- [ ] Solution addresses problem
-- [ ] All user flows diagrammed
-- [ ] Wireframes included if needed
-- [ ] Architecture visualized
-- [ ] APIs fully specified with examples
-- [ ] Data models included
-- [ ] Dependencies identified
-- [ ] Risks identified and mitigated
-- [ ] Success metrics measurable
-- [ ] Implementation phases logical
-- [ ] Ready for implementation PRP
+## Checklist de Qualidade
+- [ ] Problema claramente articulado
+- [ ] Solução aborda o problema
+- [ ] Todos os fluxos de usuário diagramados
+- [ ] Wireframes incluídos se necessário
+- [ ] Arquitetura visualizada
+- [ ] APIs totalmente especificadas com exemplos
+- [ ] Modelos de dados incluídos
+- [ ] Dependências identificadas
+- [ ] Riscos identificados e mitigados
+- [ ] Métricas de sucesso mensuráveis
+- [ ] Fases de implementação lógicas
+- [ ] Pronto para PRP de implementação
 
-Remember: Great PRDs prevent implementation confusion.
+Lembre-se: Ótimos PRDs previnem confusão na implementação.
 """

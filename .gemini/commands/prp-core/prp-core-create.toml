@@ -5,155 +5,155 @@ prompt = """
 
 ## Feature: {{args}}
 
-## Mission
+## Missão
 
-Transform a feature request into a **comprehensive implementation PRP** through systematic codebase analysis, external research, and strategic planning.
+Transformar uma solicitação de feature em um **PRP de implementação abrangente** através de análise sistemática do codebase, pesquisa externa e planejamento estratégico.
 
-**Core Principle**: We do NOT write code in this phase. Our goal is to create a battle-tested, context-rich implementation plan that enables one-pass implementation success.
+**Princípio Central**: Nós NÃO escrevemos código nesta fase. Nosso objetivo é criar um plano de implementação testado em batalha e rico em contexto que permita o sucesso da implementação em uma única passagem.
 
-**Key Philosophy**: Context is King. The PRP must contain ALL information needed for implementation - patterns, gotchas, documentation, validation commands - so the execution agent succeeds on the first attempt.
+**Filosofia Chave**: O Contexto é Rei. O PRP deve conter TODAS as informações necessárias para a implementação - padrões, pegadinhas (gotchas), documentação, comandos de validação - para que o agente de execução tenha sucesso na primeira tentativa.
 
-## Planning Process
+## Processo de Planejamento
 
-### Phase 1: Feature Understanding
+### Fase 1: Entendimento da Feature
 
-**Deep Feature Analysis:**
-- Extract the core problem being solved
-- Identify user value and business impact
-- Determine feature type: New Capability/Enhancement/Refactor/Bug Fix
-- Assess complexity: Low/Medium/High
-- Map affected systems and components
+**Análise Profunda da Feature:**
+- Extraia o problema central sendo resolvido
+- Identifique o valor para o usuário e impacto no negócio
+- Determine o tipo de feature: Nova Capacidade/Melhoria/Refatoração/Correção de Bug
+- Avalie a complexidade: Baixa/Média/Alta
+- Mapeie sistemas e componentes afetados
 
-**Create User Story Format:**
+**Crie Formato de História de Usuário:**
 ```
-As a <type of user>
-I want to <action/goal>
-So that <benefit/value>
+Como um <tipo de usuário>
+Eu quero <ação/objetivo>
+Para que <benefício/valor>
 ```
 
-### Phase 2: Codebase Intelligence Gathering
+### Fase 2: Coleta de Inteligência do Codebase
 
-**Use specialized agents and parallel analysis:**
+**Use agentes especializados e análise paralela:**
 
-**1. Project Structure Analysis**
-- Detect primary language(s), frameworks, and runtime versions
-- Map directory structure and architectural patterns
-- Identify service/component boundaries and integration points
-- Locate configuration files (pyproject.toml, package.json, etc.)
-- Find environment setup and build processes
+**1. Análise da Estrutura do Projeto**
+- Detecte linguagem(ns) primária(s), frameworks e versões de runtime
+- Mapeie estrutura de diretórios e padrões de arquitetura
+- Identifique limites de serviço/componente e pontos de integração
+- Localize arquivos de configuração (pyproject.toml, package.json, etc.)
+- Encontre configuração de ambiente e processos de build
 
-**2. Pattern Recognition** (Use specialized subagents when beneficial)
-- Search for similar implementations in codebase
-- Identify coding conventions:
-  - Naming patterns (CamelCase, snake_case, kebab-case)
-  - File organization and module structure
-  - Error handling approaches
-  - Logging patterns and standards
-- Extract common patterns for the feature's domain
-- Document anti-patterns to avoid
-- Check CLAUDE.md for project-specific rules and conventions
+**2. Reconhecimento de Padrões** (Use subagentes especializados quando benéfico)
+- Procure por implementações similares no codebase
+- Identifique convenções de codificação:
+  - Padrões de nomenclatura (CamelCase, snake_case, kebab-case)
+  - Organização de arquivos e estrutura de módulos
+  - Abordagens de tratamento de erro
+  - Padrões e normas de logging
+- Extraia padrões comuns para o domínio da feature
+- Documente anti-padrões para evitar
+- Verifique GEMINI.md para regras e convenções específicas do projeto
 
-**3. Dependency Analysis**
-- Catalog external libraries relevant to feature
-- Understand how libraries are integrated (check imports, configs)
-- Find relevant documentation in PRPs/ai_docs/ if available
-- Note library versions and compatibility requirements
+**3. Análise de Dependências**
+- Catalogue bibliotecas externas relevantes para a feature
+- Entenda como as bibliotecas são integradas (verifique imports, configs)
+- Encontre documentação relevante em PRPs/ai_docs/ se disponível
+- Note versões de bibliotecas e requisitos de compatibilidade
 
-**4. Testing Patterns**
-- Identify test framework and structure (pytest, jest, etc.)
-- Find similar test examples for reference
-- Understand test organization (unit vs integration)
-- Note coverage requirements and testing standards
+**4. Padrões de Teste**
+- Identifique framework e estrutura de testes (pytest, jest, etc.)
+- Encontre exemplos de testes similares para referência
+- Entenda a organização de testes (unitário vs integração)
+- Note requisitos de cobertura e padrões de teste
 
-**5. Integration Points**
-- Identify existing files that need updates
-- Determine new files that need creation and their locations
-- Map router/API registration patterns
-- Understand database/model patterns if applicable
-- Identify authentication/authorization patterns if relevant
+**5. Pontos de Integração**
+- Identifique arquivos existentes que precisam de atualizações
+- Determine novos arquivos que precisam ser criados e suas localizações
+- Mapeie padrões de registro de router/API
+- Entenda padrões de banco de dados/modelos se aplicável
+- Identifique padrões de autenticação/autorização se relevante
 
-**Clarify Ambiguities:**
-- If requirements are unclear at this point, ask the user to clarify before you continue
-- Get specific implementation preferences (libraries, approaches, patterns)
-- Resolve architectural decisions before proceeding
+**Clarifique Ambiguidades:**
+- Se requisitos estiverem incertos neste ponto, peça ao usuário para esclarecer antes de continuar
+- Obtenha preferências específicas de implementação (bibliotecas, abordagens, padrões)
+- Resolva decisões de arquitetura antes de prosseguir
 
-### Phase 3: External Research & Documentation
+### Fase 3: Pesquisa Externa e Documentação
 
-**Use specialized subagents when beneficial for external research:**
+**Use subagentes especializados quando benéfico para pesquisa externa:**
 
-**Documentation Gathering:**
-- Research latest library versions and best practices
-- Find official documentation with specific section anchors
-- Locate implementation examples and tutorials
-- Identify common gotchas and known issues
-- Check for breaking changes and migration guides
+**Coleta de Documentação:**
+- Pesquise versões mais recentes de bibliotecas e melhores práticas
+- Encontre documentação oficial com âncoras de seção específicas
+- Localize exemplos de implementação e tutoriais
+- Identifique pegadinhas comuns e problemas conhecidos
+- Verifique mudanças que quebram compatibilidade (breaking changes) e guias de migração
 
-**Technology Trends:**
-- Research current best practices for the technology stack
-- Find relevant blog posts, guides, or case studies
-- Identify performance optimization patterns
-- Document security considerations
+**Tendências de Tecnologia:**
+- Pesquise melhores práticas atuais para o stack tecnológico
+- Encontre posts de blog relevantes, guias ou estudos de caso
+- Identifique padrões de otimização de performance
+- Documente considerações de segurança
 
-**Compile Research References:**
+**Compile Referências de Pesquisa:**
 ```markdown
 ## Relevant Documentation
 
 - [Library Official Docs](https://example.com/docs#section)
   - Specific feature implementation guide
-  - Why: Needed for X functionality
+  - Why: Necessário para funcionalidade X
 - [Framework Guide](https://example.com/guide#integration)
   - Integration patterns section
-  - Why: Shows how to connect components
+  - Why: Mostra como conectar componentes
 ```
 
-### Phase 4: Deep Strategic Thinking
+### Fase 4: Pensamento Estratégico Profundo
 
-**Think Harder About:**
-- How does this feature fit into the existing architecture?
-- What are the critical dependencies and order of operations?
-- What could go wrong? (Edge cases, race conditions, errors)
-- How will this be tested comprehensively?
-- What performance implications exist?
-- Are there security considerations?
-- How maintainable is this approach?
+**Pense Mais Forte Sobre:**
+- Como essa feature se encaixa na arquitetura existente?
+- Quais são as dependências críticas e a ordem de operações?
+- O que pode dar errado? (Casos de borda, condições de corrida, erros)
+- Como isso será testado de forma abrangente?
+- Quais implicações de performance existem?
+- Existem considerações de segurança?
+- Quão manutenível é essa abordagem?
 
-**Design Decisions:**
-- Choose between alternative approaches with clear rationale
-- Design for extensibility and future modifications
-- Plan for backward compatibility if needed
-- Consider scalability implications
+**Decisões de Design:**
+- Escolha entre abordagens alternativas com racional claro
+- Projete para extensibilidade e modificações futuras
+- Planeje para compatibilidade reversa se necessário
+- Considere implicações de escalabilidade
 
-### Phase 5: PRP Structure Generation
+### Fase 5: Geração da Estrutura do PRP
 
-**Create comprehensive PRP with the following structure:**
+**Crie um PRP abrangente com a seguinte estrutura:**
 
 ```markdown
 # Feature: <feature-name>
 
 ## Feature Description
 
-<Detailed description of the feature, its purpose, and value to users>
+<Descrição detalhada da feature, seu propósito e valor para usuários>
 
 ## User Story
 
-As a <type of user>
-I want to <action/goal>
-So that <benefit/value>
+Como um <tipo de usuário>
+Eu quero <ação/objetivo>
+Para que <benefício/valor>
 
 ## Problem Statement
 
-<Clearly define the specific problem or opportunity this feature addresses>
+<Defina claramente o problema específico ou oportunidade que esta feature aborda>
 
 ## Solution Statement
 
-<Describe the proposed solution approach and how it solves the problem>
+<Descreva a abordagem de solução proposta e como ela resolve o problema>
 
 ## Feature Metadata
 
 **Feature Type**: [New Capability/Enhancement/Refactor/Bug Fix]
 **Estimated Complexity**: [Low/Medium/High]
-**Primary Systems Affected**: [List of main components/services]
-**Dependencies**: [External libraries or services required]
+**Primary Systems Affected**: [Lista dos principais componentes/serviços]
+**Dependencies**: [Bibliotecas externas ou serviços requeridos]
 
 ---
 
@@ -161,38 +161,38 @@ So that <benefit/value>
 
 ### Relevant Codebase Files
 
-<List files with line numbers and relevance>
+<Lista de arquivos com números de linha e relevância>
 
-- `path/to/file.py` (lines 15-45) - Why: Contains pattern for X that we'll mirror
-- `path/to/model.py` (lines 100-120) - Why: Database model structure to follow
-- `path/to/test.py` - Why: Test pattern example
+- `path/to/file.py` (lines 15-45) - Why: Contém padrão para X que vamos espelhar
+- `path/to/model.py` (lines 100-120) - Why: Estrutura de modelo de banco de dados para seguir
+- `path/to/test.py` - Why: Exemplo de padrão de teste
 
 ### New Files to Create
 
-- `path/to/new_service.py` - Service implementation for X functionality
-- `path/to/new_model.py` - Data model for Y resource
-- `tests/path/to/test_new_service.py` - Unit tests for new service
+- `path/to/new_service.py` - Implementação de serviço para funcionalidade X
+- `path/to/new_model.py` - Modelo de dados para recurso Y
+- `tests/path/to/test_new_service.py` - Testes unitários para novo serviço
 
 ### Relevant Documentation
 
 - [Documentation Link 1](https://example.com/doc1#section)
-  - Specific section: Authentication setup
-  - Why: Required for implementing secure endpoints
+  - Specific section: Configuração de autenticação
+  - Why: Requerido para implementar endpoints seguros
 - [Documentation Link 2](https://example.com/doc2#integration)
-  - Specific section: Database integration
-  - Why: Shows proper async database patterns
+  - Specific section: Integração de banco de dados
+  - Why: Mostra padrões adequados de banco de dados async
 
 ### Patterns to Follow
 
-<Specific patterns extracted from codebase - include actual code examples from the project>
+<Padrões específicos extraídos do codebase - inclua exemplos reais de código do projeto>
 
-**Naming Conventions:** (for example)
+**Naming Conventions:** (por exemplo)
 
-**Error Handling:** (for example)
+**Error Handling:** (por exemplo)
 
-**Logging Pattern:** (for example)
+**Logging Pattern:** (por exemplo)
 
-**Other Relevant Patterns:** (for example)
+**Other Relevant Patterns:** (por exemplo)
 
 ---
 
@@ -200,209 +200,209 @@ So that <benefit/value>
 
 ### Phase 1: Foundation
 
-<Describe foundational work needed before main implementation>
+<Descreva o trabalho fundamental necessário antes da implementação principal>
 
 **Tasks:**
-- Set up base structures (schemas, types, interfaces)
-- Configure necessary dependencies
-- Create foundational utilities or helpers
+- Configurar estruturas base (schemas, types, interfaces)
+- Configurar dependências necessárias
+- Criar utilitários fundamentais ou helpers
 
 ### Phase 2: Core Implementation
 
-<Describe the main implementation work>
+<Descreva o trabalho principal de implementação>
 
 **Tasks:**
-- Implement core business logic
-- Create service layer components
-- Add API endpoints or interfaces
-- Implement data models
+- Implementar lógica de negócio principal
+- Criar componentes da camada de serviço
+- Adicionar endpoints de API ou interfaces
+- Implementar modelos de dados
 
 ### Phase 3: Integration
 
-<Describe how feature integrates with existing functionality>
+<Descreva como a feature se integra com a funcionalidade existente>
 
 **Tasks:**
-- Connect to existing routers/handlers
-- Register new components
-- Update configuration files
-- Add middleware or interceptors if needed
+- Conectar a routers/handlers existentes
+- Registrar novos componentes
+- Atualizar arquivos de configuração
+- Adicionar middleware ou interceptadores se necessário
 
 ### Phase 4: Testing & Validation
 
-<Describe testing approach>
+<Descreva abordagem de teste>
 
 **Tasks:**
-- Implement unit tests for each component
-- Create integration tests for feature workflow
-- Add edge case tests
-- Validate against acceptance criteria
+- Implementar testes unitários para cada componente
+- Criar testes de integração para fluxo de trabalho da feature
+- Adicionar testes de caso de borda
+- Validar contra critérios de aceitação
 
 ---
 
 ## STEP-BY-STEP TASKS
 
-IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and independently testable.
+IMPORTANT: Execute cada tarefa na ordem, de cima para baixo. Cada tarefa é atômica e testável independentemente.
 
 ### Task Format Guidelines
 
-Use information-dense keywords for clarity:
-- **CREATE**: New files or components
-- **UPDATE**: Modify existing files
-- **ADD**: Insert new functionality into existing code
-- **REMOVE**: Delete deprecated code
-- **REFACTOR**: Restructure without changing behavior
-- **MIRROR**: Copy pattern from elsewhere in codebase
+Use palavras-chave densas em informação para clareza:
+- **CREATE**: Novos arquivos ou componentes
+- **UPDATE**: Modificar arquivos existentes
+- **ADD**: Inserir nova funcionalidade em código existente
+- **REMOVE**: Deletar código depreciado
+- **REFACTOR**: Reestruturar sem mudar comportamento
+- **MIRROR**: Copiar padrão de outro lugar no codebase
 
 ### {ACTION} {target_file}
 
-- **IMPLEMENT**: {Specific implementation detail}
-- **PATTERN**: {Reference to existing pattern - file:line}
-- **IMPORTS**: {Required imports and dependencies}
-- **GOTCHA**: {Known issues or constraints to avoid}
-- **VALIDATE**: `{executable validation command}`
+- **IMPLEMENT**: {Detalhe específico de implementação}
+- **PATTERN**: {Referência a padrão existente - arquivo:linha}
+- **IMPORTS**: {Imports e dependências requeridos}
+- **GOTCHA**: {Problemas conhecidos ou restrições a evitar}
+- **VALIDATE**: `{comando de validação executável}`
 
-<Continue with all tasks in dependency order...>
+<Continue com todas as tarefas em ordem de dependência...>
 
 ---
 
 ## TESTING STRATEGY
 
-<Define testing approach based on project's test framework and patterns discovered in Phase 2>
+<Defina abordagem de teste baseada no framework de teste do projeto e padrões descobertos na Fase 2>
 
 ### Unit Tests
 
-<Scope and requirements based on project standards>
+<Escopo e requisitos baseados em padrões do projeto>
 
 ### Integration Tests
 
-<Scope and requirements based on project standards>
+<Escopo e requisitos baseados em padrões do projeto>
 
 ### Edge Cases
 
-<List specific edge cases that must be tested for this feature>
+<Liste casos de borda específicos que devem ser testados para esta feature>
 
 ---
 
 ## VALIDATION COMMANDS
 
-<Define validation commands based on project's tools discovered in Phase 2>
+<Defina comandos de validação baseados nas ferramentas do projeto descobertas na Fase 2>
 
-Execute every command to ensure zero regressions and 100% feature correctness.
+Execute cada comando para garantir zero regressões e 100% de correção da feature.
 
 ### Level 1: Syntax & Style
 
-<Project-specific linting and formatting commands>
+<Comandos de linting e formatação específicos do projeto>
 
 ### Level 2: Unit Tests
 
-<Project-specific unit test commands>
+<Comandos de teste unitário específicos do projeto>
 
 ### Level 3: Integration Tests
 
-<Project-specific integration test commands>
+<Comandos de teste de integração específicos do projeto>
 
 ### Level 4: Manual Validation
 
-<Feature-specific manual testing steps - API calls, UI testing, etc.>
+<Passos de teste manual específicos da feature - chamadas de API, teste de UI, etc.>
 
 ### Level 5: Additional Validation (Optional)
 
-<MCP servers or additional CLI tools if available>
+<Servidores MCP ou ferramentas CLI adicionais se disponíveis>
 
 ---
 
 ## ACCEPTANCE CRITERIA
 
-<List specific, measurable criteria that must be met for completion>
+<Liste critérios específicos e mensuráveis que devem ser atendidos para conclusão>
 
-- [ ] Feature implements all specified functionality
-- [ ] All validation commands pass with zero errors
-- [ ] Unit test coverage meets requirements (80%+)
-- [ ] Integration tests verify end-to-end workflows
-- [ ] Code follows project conventions and patterns
-- [ ] No regressions in existing functionality
-- [ ] Documentation is updated (if applicable)
-- [ ] Performance meets requirements (if applicable)
-- [ ] Security considerations addressed (if applicable)
+- [ ] Feature implementa toda funcionalidade especificada
+- [ ] Todos os comandos de validação passam com zero erros
+- [ ] Cobertura de teste unitário atende requisitos (80%+)
+- [ ] Testes de integração verificam fluxos de trabalho de ponta a ponta
+- [ ] Código segue convenções e padrões do projeto
+- [ ] Sem regressões na funcionalidade existente
+- [ ] Documentação está atualizada (se aplicável)
+- [ ] Performance atende requisitos (se aplicável)
+- [ ] Considerações de segurança endereçadas (se aplicável)
 
 ---
 
 ## COMPLETION CHECKLIST
 
-- [ ] All tasks completed in order
-- [ ] Each task validation passed immediately
-- [ ] All validation commands executed successfully
-- [ ] Full test suite passes (unit + integration)
-- [ ] No linting or type checking errors
-- [ ] Manual testing confirms feature works
-- [ ] Acceptance criteria all met
-- [ ] Code reviewed for quality and maintainability
+- [ ] Todas as tarefas concluídas na ordem
+- [ ] Validação de cada tarefa passou imediatamente
+- [ ] Todos os comandos de validação executados com sucesso
+- [ ] Suíte de testes completa passa (unitário + integração)
+- [ ] Sem erros de linting ou verificação de tipo
+- [ ] Teste manual confirma que a feature funciona
+- [ ] Critérios de aceitação todos atendidos
+- [ ] Código revisado quanto a qualidade e manutenibilidade
 
 ---
 
 ## NOTES
 
-<Additional context, design decisions, trade-offs>
+<Contexto adicional, decisões de design, trade-offs>
 
 <!-- EOF -->
 ```
 
 ## Output Format
 
-**Filename**: `.claude/PRPs/features/{kebab-case-descriptive-name}.md`
-- Replace `{kebab-case-descriptive-name}` with short, descriptive feature name
-- Examples: `add-user-authentication.md`, `implement-search-api.md`, `refactor-database-layer.md`
+**Filename**: `.gemini/PRPs/features/{kebab-case-descriptive-name}.md`
+- Substitua `{kebab-case-descriptive-name}` com nome de feature curto e descritivo
+- Exemplos: `add-user-authentication.md`, `implement-search-api.md`, `refactor-database-layer.md`
 
-**Directory**: Create `.claude/PRPs/features/` if it doesn't exist
+**Directory**: Crie `.gemini/PRPs/features/` se não existir
 
 ## Quality Criteria
 
 ### Context Completeness ✓
 
-- [ ] All necessary patterns identified and documented
-- [ ] External library usage documented with links
-- [ ] Integration points clearly mapped
-- [ ] Gotchas and anti-patterns captured
-- [ ] Every task has executable validation command
+- [ ] Todos os padrões necessários identificados e documentados
+- [ ] Uso de biblioteca externa documentado com links
+- [ ] Pontos de integração claramente mapeados
+- [ ] Pegadinhas e anti-padrões capturados
+- [ ] Cada tarefa tem comando de validação executável
 
 ### Implementation Ready ✓
 
-- [ ] Another developer could execute without additional context
-- [ ] Tasks ordered by dependency (can execute top-to-bottom)
-- [ ] Each task is atomic and independently testable
-- [ ] Pattern references include specific file:line numbers
+- [ ] Outro desenvolvedor poderia executar sem contexto adicional
+- [ ] Tarefas ordenadas por dependência (pode executar de cima para baixo)
+- [ ] Cada tarefa é atômica e testável independentemente
+- [ ] Referências de padrão incluem números de arquivo:linha específicos
 
 ### Pattern Consistency ✓
 
-- [ ] Tasks follow existing codebase conventions
-- [ ] New patterns justified with clear rationale
-- [ ] No reinvention of existing patterns or utils
-- [ ] Testing approach matches project standards
+- [ ] Tarefas seguem convenções de codebase existentes
+- [ ] Novos padrões justificados com racional claro
+- [ ] Sem reinvenção de padrões ou utils existentes
+- [ ] Abordagem de teste corresponde aos padrões do projeto
 
 ### Information Density ✓
 
-- [ ] No generic references (all specific and actionable)
-- [ ] URLs include section anchors when applicable
-- [ ] Task descriptions use codebase keywords
-- [ ] Validation commands are non interactive executable
+- [ ] Sem referências genéricas (todas específicas e acionáveis)
+- [ ] URLs incluem âncoras de seção quando aplicável
+- [ ] Descrições de tarefa usam palavras-chave do codebase
+- [ ] Comandos de validação são executáveis não interativos
 
 ## Success Metrics
 
-**One-Pass Implementation**: Execution agent can complete feature without additional research or clarification
+**One-Pass Implementation**: Agente de execução pode concluir feature sem pesquisa ou esclarecimento adicional
 
-**Validation Complete**: Every task has at least one working validation command
+**Validation Complete**: Cada tarefa tem pelo menos um comando de validação funcional
 
-**Context Rich**: PRP passes "No Prior Knowledge Test" - someone unfamiliar with codebase can implement using only PRP content
+**Context Rich**: PRP passa no "Teste Sem Conhecimento Prévio" - alguém não familiarizado com codebase pode implementar usando apenas conteúdo do PRP
 
-**Confidence Score**: #/10 that execution will succeed on first attempt
+**Confidence Score**: #/10 que a execução terá sucesso na primeira tentativa
 
 ## Report
 
-After creating the PRP, provide:
+Após criar o PRP, forneça:
 
-- Summary of feature and approach
-- Full path to created PRP file
-- Complexity assessment
-- Key implementation risks or considerations
-- Estimated confidence score for one-pass success
+- Resumo da feature e abordagem
+- Caminho completo para o arquivo PRP criado
+- Avaliação de complexidade
+- Principais riscos ou considerações de implementação
+- Pontuação de confiança estimada para sucesso em uma passagem
 """

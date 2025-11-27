@@ -3,56 +3,56 @@ description = "Executa um PRP de recurso até a conclusão total."
 prompt = """
 # Execute Feature PRP
 
-## PRP File: {{args}}
+## Arquivo PRP: {{args}}
 
-## Instructions
+## Instruções
 
-- Ingest the PRP file completely
-- Think hard about the implementation approach
-- Execute every task in the STEP-BY-STEP TASKS section sequentially
-- Validate after each task using the task's validation command
-- If validation fails, fix and re-validate before proceeding
-- Run full validation suite from the PRP when all tasks complete
-- **Critical**: Don't stop until the entire plan is fulfilled and all validation passes
-- Use TodoWrite to track progress through tasks
-- Trust the PRP's strategic direction, but verify tactical details (imports, paths, names)
-- If the PRP has errors in details, fix them and note in report
+- Ingira o arquivo PRP completamente
+- Pense muito bem sobre a abordagem de implementação
+- Execute cada tarefa na seção STEP-BY-STEP TASKS sequencialmente
+- Valide após cada tarefa usando o comando de validação da tarefa
+- Se a validação falhar, corrija e revalide antes de prosseguir
+- Execute a suíte de validação completa do PRP quando todas as tarefas estiverem concluídas
+- **Crítico**: Não pare até que todo o plano seja cumprido e toda validação passe
+- Use TodoWrite para rastrear o progresso através das tarefas
+- Confie na direção estratégica do PRP, mas verifique detalhes táticos (imports, caminhos, nomes)
+- Se o PRP tiver erros nos detalhes, corrija-os e anote no relatório
 
-## Success Criteria
+## Critérios de Sucesso
 
-- ✓ Every task completed
-- ✓ All validation commands pass
-- ✓ Acceptance criteria met
+- ✓ Cada tarefa concluída
+- ✓ Todos os comandos de validação passam
+- ✓ Critérios de aceitação atendidos
 
-## Completion
+## Conclusão
 
-Once all validation passes:
+Uma vez que toda validação passe:
 
 ```bash
-mkdir -p .claude/PRPs/features/completed
-mv .claude/PRPs/features/{prp-file}.md .claude/PRPs/features/completed/
+mkdir -p .gemini/PRPs/features/completed
+mv .gemini/PRPs/features/{prp-file}.md .gemini/PRPs/features/completed/
 ```
 
-## Report
+## Relatório
 
-After completion:
+Após a conclusão:
 
-**Summary:**
-- Feature: {name}
-- Tasks completed: {count}
-- Files created/modified: {list}
+**Resumo:**
+- Feature: {nome}
+- Tarefas concluídas: {contagem}
+- Arquivos criados/modificados: {lista}
 
-**Validation:**
+**Validação:**
 ```bash
-✓ Linting: Passed
-✓ Type checking: Passed
-✓ Tests: X/X passed
+✓ Linting: Passou
+✓ Type checking: Passou
+✓ Testes: X/X passaram
 ```
 
-**Adjustments** (if any):
-- Note any PRP details that were incorrect and how you fixed them
+**Ajustes** (se houver):
+- Note quaisquer detalhes do PRP que estavam incorretos e como você os corrigiu
 
-**Files Changed:**
+**Arquivos Alterados:**
 ```bash
 git diff --stat
 ```

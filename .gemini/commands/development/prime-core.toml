@@ -1,24 +1,24 @@
-description = "Comando para preparar o Claude Code com conhecimento essencial sobre o seu projeto."
+description = "Comando para preparar o Gemini Code com conhecimento essencial sobre o seu projeto."
 
 prompt = """
-> Command for priming Claude Code with core knowledge about your project
+> Comando para preparar o Gemini Code com conhecimento essencial sobre o seu projeto
 
-# Prime Context for Claude Code
+# Prime Context for Gemini Code
 
-Use the command `tree` to get an understanding of the project structure.
+Use o comando `tree` para obter um entendimento da estrutura do projeto.
 
-Start with reading the CLAUDE.md file if it exists to get an understanding of the project.
+Comece lendo o arquivo GEMINI.md se existir para obter um entendimento do projeto.
 
-Read the README.md file to get an understanding of the project.
+Leia o arquivo README.md para obter um entendimento do projeto.
 
-Read key files in the src/ directory
+Leia arquivos chave no diretório src/
 
-> List any additional files that are important to understand the project.
+> Liste quaisquer arquivos adicionais que são importantes para entender o projeto.
 
-Explain back to me:
-- Project structure
-- Project purpose and goals
-- Key files and their purposes
-- Any important dependencies
-- Any important configuration files
+Explique de volta para mim:
+- Estrutura do projeto
+- Propósito e objetivos do projeto
+- Arquivos chave e seus propósitos
+- Quaisquer dependências importantes
+- Quaisquer arquivos de configuração importantes
 """

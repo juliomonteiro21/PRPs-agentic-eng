@@ -3,57 +3,53 @@ description = "Cria um commit git atômico com uma mensagem de commit formatada 
 prompt = """
 # Create Git Commit
 
-Create an atomic git commit with a properly formatted commit message following best practices for the uncommited changes or these specific files if specified.
+Crie um commit git atômico com uma mensagem de commit formatada adequadamente seguindo as melhores práticas para as alterações não commitadas ou para estes arquivos específicos se especificado.
 
-Specific files (skip if not specified):
+Arquivos específicos (pule se não especificado):
 
-- File 1: $1
-- File 2: $2
-- File 3: $3
-- File 4: $4
-- File 5: $5
+{{args}}
 
-## Instructions
+## Instruções
 
-**Commit Message Format:**
+**Formato da Mensagem de Commit:**
 
-- Use conventional commits: `<type>: <description>`
-- Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
-- Present tense (e.g., "add", "fix", "update", not "added", "fixed", "updated")
-- 50 characters or less for the subject line
-- Lowercase subject line
-- No period at the end
-- Be specific and descriptive
+- Use conventional commits: `<tipo>: <descrição>`
+- Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+- Tempo presente (ex: "add", "fix", "update", não "added", "fixed", "updated")
+- 50 caracteres ou menos para a linha de assunto
+- Linha de assunto em minúsculas
+- Sem ponto no final
+- Seja específico e descritivo
 
-**Examples:**
+**Exemplos:**
 
 - `feat: add web search tool with structured logging`
 - `fix: resolve type errors in middleware`
 - `test: add unit tests for config module`
-- `docs: update CLAUDE.md with testing guidelines`
+- `docs: update GEMINI.md with testing guidelines`
 - `refactor: simplify logging configuration`
 - `chore: update dependencies`
 
-**Atomic Commits:**
+**Commits Atômicos:**
 
-- One logical change per commit
-- If you've made multiple unrelated changes, consider splitting into separate commits
-- Commit should be self-contained and not break the build
+- Uma mudança lógica por commit
+- Se você fez múltiplas mudanças não relacionadas, considere dividir em commits separados
+- O commit deve ser autocontido e não quebrar o build
 
-**IMPORTANT**
+**IMPORTANTE**
 
-- NEVER mention claude code, anthropic, co authored by or anything similar in the commit messages
+- NUNCA mencione claude code, anthropic, co authored by ou qualquer coisa similar nas mensagens de commit
 
-## Run
+## Executar
 
-1. Review changes: `git diff HEAD`
-2. Check status: `git status`
-3. Stage changes: `git add -A`
-4. Create commit: `git commit -m "<type>: <description>"`
+1. Revise alterações: `git diff HEAD`
+2. Verifique status: `git status`
+3. Adicione (Stage) alterações: `git add -A`
+4. Crie commit: `git commit -m "<tipo>: <descrição>"`
 
-## Report
+## Relatório
 
-- Output the commit message used
-- Confirm commit was successful with commit hash
-- List files that were committed
+- Exiba a mensagem de commit usada
+- Confirme que o commit foi bem-sucedido com o hash do commit
+- Liste arquivos que foram commitados
 """

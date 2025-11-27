@@ -1,64 +1,64 @@
 description = "Executa uma resolução inteligente de conflitos de merge com profundo conhecimento do código."
 
 prompt = """
-Perform an intelligent merge conflict resolution with deep understanding of our codebase.
+Realize uma resolução de conflitos de merge inteligente com profundo entendimento do nosso código.
 
-## Pre-resolution analysis:
+## Análise pré-resolução:
 
-1. Understand what each branch was trying to achieve:
+1. Entenda o que cada branch estava tentando alcançar:
 git log --oneline origin/main..HEAD
 git log --oneline HEAD..origin/main
 
-2. Check if there are any related issues or PRs:
+2. Verifique se há issues ou PRs relacionados:
 git log --grep="fix" --grep="feat" --oneline -20
-- use the github cli as needed
+- use a github cli conforme necessário
 
-3. Identify the type of conflicts (feature vs feature, fix vs refactor, etc.)
+3. Identifique o tipo de conflito (feature vs feature, fix vs refactor, etc.)
 
-4. Think hard about your findings and plan accordingly
+4. Pense muito bem sobre suas descobertas e planeje adequadamente
 
-## Resolution strategy:
+## Estratégia de resolução:
 
-### For different file types:
+### Para diferentes tipos de arquivo:
 
-**Source code conflicts (.js, .ts, .py, etc.)**:
-- Understand the business logic of both changes
-- Merge both features if they're complementary
-- If conflicting, check which has better test coverage
-- Look for related files that might need updates
+**Conflitos em código fonte (.js, .ts, .py, etc.)**:
+- Entenda a lógica de negócio de ambas as alterações
+- Faça o merge de ambas as features se forem complementares
+- Se conflitantes, verifique qual tem melhor cobertura de testes
+- Procure por arquivos relacionados que podem precisar de atualizações
 
-**Test file conflicts**:
-- Usually merge both sets of tests
-- Ensure no duplicate test names
-- Update test descriptions if needed
+**Conflitos em arquivos de teste**:
+- Geralmente faça o merge de ambos os conjuntos de testes
+- Garanta que não haja nomes de testes duplicados
+- Atualize as descrições dos testes se necessário
 
-**Configuration files**:
-- package.json: Merge dependencies, scripts
-- .env.example: Include all new variables
-- CI/CD configs: Merge all jobs unless duplicate
+**Arquivos de configuração**:
+- package.json: Merge dependências, scripts
+- .env.example: Inclua todas as novas variáveis
+- Configs de CI/CD: Merge todos os jobs a menos que duplicados
 
-**Documentation conflicts**:
-- Merge both documentation updates
-- Ensure consistency in terminology
-- Update table of contents if needed
+**Conflitos de documentação**:
+- Faça o merge de ambas as atualizações de documentação
+- Garanta consistência na terminologia
+- Atualize o índice (table of contents) se necessário
 
 **Lock files (package-lock.json, poetry.lock)**:
-- Delete and regenerate after resolving package.json/pyproject.toml
+- Delete e regenere após resolver package.json/pyproject.toml
 
-## Post-resolution verification:
+## Verificação pós-resolução:
 
-1. Run linters to check code style
-2. Run type checkers if applicable  
-3. Run test suite
-4. Check for semantic conflicts (code that merges but breaks functionality)
-5. Verify no debugging code was left in
+1. Execute linters para verificar estilo de código
+2. Execute verificadores de tipo se aplicável
+3. Execute a suíte de testes
+4. Verifique conflitos semânticos (código que faz merge mas quebra funcionalidade)
+5. Verifique se nenhum código de debug foi deixado para trás
 
-## Final steps:
+## Passos finais:
 
-1. Create a detailed summary of all resolutions
-2. If any resolutions are uncertain, mark them with TODO comments
-3. Suggest additional testing that might be needed
-4. Stage all resolved files
+1. Crie um resumo detalhado de todas as resoluções
+2. Se houver resoluções incertas, marque-as com comentários TODO
+3. Sugira testes adicionais que podem ser necessários
+4. Adicione (stage) todos os arquivos resolvidos
 
-Begin by analyzing the current conflict situation with git status and understanding both branches.
+Comece analisando a situação atual do conflito com git status e entendendo ambas as branches.
 """
